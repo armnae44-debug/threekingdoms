@@ -14538,7 +14538,7 @@ portrait85=function(key){
     sil.dataset.p85=p;
     const hero=!SEEN86[key]; SEEN86[key]=1;
     const h=(typeof SIZE90!=='undefined'&&SIZE90[key])||96;   // 인물마다 키 차이
-    sil.innerHTML=`<div style="position:absolute;left:0;right:0;bottom:0;height:${h}%;display:flex;justify-content:center;align-items:flex-end"><img class="${hero?'hero':'in'}" src="${p}" alt="" style="height:100%;width:auto;max-width:100%;object-fit:contain;object-position:50% 100%"></div>`;
+    sil.innerHTML=`<div style="position:absolute;left:0;right:0;bottom:0;height:${h}%;display:flex;justify-content:center;align-items:flex-end"><img class="${hero?'hero':'in'}" src="${p}" alt="" style="height:100%;width:auto;max-width:${(typeof WIDE90!=='undefined'&&WIDE90[key])?'none':'100%'};object-fit:contain;object-position:50% 100%"></div>`;
     dom.actor.classList.add('p86','show');
     if(hero) hero86(key);
   });
@@ -14790,7 +14790,8 @@ Object.assign(HERO86,{
   chengong:{hz:'陳宮',kr:'진궁',sub:'여포의 모사 · 공대'},
   liubei:{hz:'劉備',kr:'유비',sub:'예주목 · 현덕'}
 });
-Object.assign(SIZE90,{ lvbu:81, lvbu_free:104, liubei:94, chengong:94, xunyou:93, guojia:93 });
+const WIDE90={ lvbu_free:1 };   // 무기를 옆으로 넓게 든 그림은 폭 때문에 작아지지 않게
+Object.assign(SIZE90,{ lvbu:104, lvbu_free:104, liubei:94, chengong:94, xunyou:93, guojia:93 });
 
 /* ==========================================================
    v93 · 이름을 모르는 인물(???)은 실루엣으로, 이름을 아는 순간 그림이 드러난다
