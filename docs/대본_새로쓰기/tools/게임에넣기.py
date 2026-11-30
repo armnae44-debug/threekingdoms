@@ -65,6 +65,11 @@ save82Load=function(s){
   }
   return save82LoadMS0(s);
 };
+/* 서막: 지하철 대목부터 퇴근길 지하철 그림을 깐다 */
+const proNextMS=proNext;
+proNext=function(){ try{ const b=PRO[pi]; if(b&&/지하철/.test(String(b.sub||b.c||''))){ setBg('ch1_subway'); dom.black.style.transition='opacity 1.6s'; dom.black.style.opacity='.55'; } }catch(e){} return proNextMS.apply(this,arguments); };
+const proWakeMS=pro_wake;
+pro_wake=function(){ dom.black.style.opacity=''; return proWakeMS.apply(this,arguments); };   // 깨어날 때는 원래대로 검은 화면에서 불바다로
 /* 장 이동: 원고 재생기의 그 장 처음으로 간다. A선은 여포가 죽은 판, B선은 여포를 살린 판 */
 dev75Go=function(r,c){
   try{ abStop(); abMenu(false); }catch(e){}

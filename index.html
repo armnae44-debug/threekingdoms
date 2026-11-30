@@ -17362,6 +17362,8 @@ function formHTML120(){
   const EV=[
     {ch:4,  on:'전위의 넓은 등이 문간을 다 가린다', off:'조조가 빠져나갈 길은 아직 열려', img:'ev_dianwei_gate'},   // 극을 미리 되찾은 판
     {ch:4,  on:'극을 쥔 그가 문간을 다시 막아선다', off:'극을 쥔 그가 문간을 다시 막아선다', img:'ev_dianwei_gate'},   // 극을 가져다준 판
+    {ch:1,  on:'구멍에 물이 또 차 있다', off:'단면도가 그려지는', img:'ev_seep'},                       // 1장 땅 밑의 물길
+    {ch:5,  on:'붓을 받아 지도 위에 댔다', off:'붓을 받아 지도 위에 댔다', img:'ev_brush_map'},       // 4장 짚기
     {ch:7,  on:'문추의 손에서 고삐가 풀렸다', off:'문추가 죽었다는 고함이 들판에', img:'ev_wenchou'},
     {ch:9,  on:'그 틈에서 창날이 튀어나왔다', off:'구멍에서 나온 하나가', img:'ev_tunnel'},
     {ch:9,  on:'굴이 도랑으로 뚫렸다', off:'굴이 도랑으로 뚫렸다', img:'ev_tunnel'},
@@ -18330,7 +18332,7 @@ function fill(text){ if(TEST&&TEST.slots) return String(text).replace(/\{([^{}]+
 const BGK=[[/불|화염|불길/, 'fire'],[/강|물속|육수|나루|개울|둑/, 'river'],[/연회|술/, 'feast'],[/새벽|동틀/, 'dawn'],[/군막|막사|천막|막간|본영 안|처소/, 'tent'],[/궁|허도|대궐/, 'palace'],[/들|길|평원|백마|연진/, 'field'],[/싸움|전장|목책|토산|성벽|사다리|진지/, 'battlefield'],[/밤/, 'night']];
 /* 장면마다 따로 그린 배경. 장 번호(새 번호)와 장면 제목 → 그림 파일 이름 */
 const SCENEBG={ '1:3. 첫날 밤':'ch1_ditch_search', '1:6. 조(曹) 자 깃발':'ch1_cao_flag', '1:7. 책갈피':'ch1_road_back',
-  '2:2. 배급 줄의 덩치':'ch2_ration_line', '2:3. 지게':'ch2_earthwork', '4:1. 백 명':'ch5_drill' };
+  '2:2. 배급 줄의 덩치':'ch2_ration_line', '2:3. 지게':'ch2_earthwork', '4:1. 백 명':'ch5_drill', '4:3. 사다리':'ch5_ladder', '12:종점':'ch1_subway' };
 function bgOf(title,loc){ const sb=SCENEBG[S.ch+':'+(title||'')]; if(sb) return sb; const t=(title||'')+' '+(loc||''); for(const [re,k] of BGK) if(re.test(t)) return k; return 'camp'; }
 
 function run(){ const ev=MS_DATA[S.ch];
@@ -18451,6 +18453,11 @@ save82Load=function(s){
   }
   return save82LoadMS0(s);
 };
+/* 서막: 지하철 대목부터 퇴근길 지하철 그림을 깐다 */
+const proNextMS=proNext;
+proNext=function(){ try{ const b=PRO[pi]; if(b&&/지하철/.test(String(b.sub||b.c||''))){ setBg('ch1_subway'); dom.black.style.transition='opacity 1.6s'; dom.black.style.opacity='.55'; } }catch(e){} return proNextMS.apply(this,arguments); };
+const proWakeMS=pro_wake;
+pro_wake=function(){ dom.black.style.opacity=''; return proWakeMS.apply(this,arguments); };   // 깨어날 때는 원래대로 검은 화면에서 불바다로
 /* 장 이동: 원고 재생기의 그 장 처음으로 간다. A선은 여포가 죽은 판, B선은 여포를 살린 판 */
 dev75Go=function(r,c){
   try{ abStop(); abMenu(false); }catch(e){}
