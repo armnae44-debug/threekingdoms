@@ -18727,5 +18727,124 @@ dev75Go=function(r,c){
   }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<script>
+/* ==========================================================
+   v132 · 지도 (11월 30일)
+   - 장이 처음 열릴 때: 중원 행군로(지나온 길 + 지금 자리)
+   - 장면이 처음 열릴 때: 그 장면을 이해하는 데 필요한 지도(완성 영채, 하비, 백마·연진, 관도, 토산, 도랑, 원소 본진)
+   - 아래 단추 줄의 '지도': 지금까지 연 지도를 다시 본다
+   - 정답(하비 옛 물길, 완성 장작더미, 땅굴)은 얹지 않는다
+   ========================================================== */
+(function(){
+  if(/[?&]ui=[0-5]\b/.test(location.search)) return;
+  const OLD2NEW={1:1,2:2,4:3,5:4,6:5,7:6,8:7,9:8,10:9,12:10,13:11,14:12};
+  /* 지명: [글, x%, y%, 종류]  종류: r 강, a 구역, s 작은 표시 */
+  const MAPS={
+    route:{img:'map_route',t:'중원 · 지나온 길',p:[['黃河',18,35,'r'],['淮水',52,90,'r'],['鄴',38,9],['濮陽',57,24],['兗州',58,35,'a'],['白馬',45,25],['延津',28,37],['烏巢',37,44,'s'],['官渡',31,52],['許都',28,68],['宛',12,71],['下邳',89,64]]},
+    wancheng:{img:'map_wancheng',t:'완성 · 조조군 영채',p:[['조조의 큰 군막',45,30],['목책문',45,48,'s'],['조앙의 군막',69,25],['느릅나무',68,10,'s'],['대장간',20,26],['우리 막사',45,62],['흙담',7,40,'s'],['담 밑 틈',7,73,'s'],['성문',87,64],['강',55,93,'r']]},
+    xiapi:{img:'map_xiapi',t:'하비성과 두 강',p:[['下邳城',62,44],['사수(泗水)',4,50,'r'],['기수(沂水)',88,8,'r'],['나루',15,13,'s'],['버드나무 굽이',8,22,'s'],['방앗간',10,57,'s'],['남쪽 둑',22,74,'s'],['젖은 논',36,60,'s'],['북문',63,13,'s'],['남문',66,73,'s'],['두 강이 만나는 곳',56,86,'s']],dots:[[15,17],[8,30],[10,62],[22,78]]},
+    baima:{img:'map_baima',t:'백마 · 연진과 황하',p:[['黃河',40,22,'r'],['원소군',80,5,'a'],['白馬',82,46],['延津 나루',14,43],['연진 남쪽 언덕',22,62],['개울과 둑',45,84,'s'],['강을 따라가는 길',50,60,'s']]},
+    guandu:{img:'map_guandu',t:'관도 · 건안 5년',p:[['黃河',60,3,'r'],['나루',17,13,'s'],['원소군 진영',52,22],['토산',45,38,'s'],['烏巢',89,28],['빈 들판',50,46,'s'],['조조군 본영',50,62],['북문',52,53,'s'],['창고 구역',52,74,'s'],['동쪽 진지',66,61,'s'],['남문',52,86,'s'],['서쪽 진지',25,87],['둑길',40,90,'s']]},
+    tosan:{img:'map_ch7_tosan',t:'관도 동쪽 목책 · 토산',p:[['원소군 토산과 망루',52,22],['덮개 길',48,57,'s'],['끊긴 곳',30,62,'s'],['끊긴 곳',65,62,'s'],['우물',86,70,'s'],['작업장',14,78],['우리 부대',62,86]]},
+    trench:{img:'map_ch8_trench',t:'관도 동쪽 목책 · 도랑',p:[['원소군 진영',50,3,'a'],['흙더미 셋',50,23,'s'],['바깥 진지',50,30],['목책',88,46,'s'],['도랑',25,66],['우리 군막',80,78]]},
+    yuan:{img:'map_ch12_yuan',t:'원소 본진과 황하 나루',p:[['黃河 나루',70,4,'r'],['수레길',52,15,'s'],['원소의 큰 군막',52,36],['해자 물 빼는 도랑',68,48,'s'],['장합이 비운 진지',82,58,'s'],['남쪽 입구(뜯긴 문)',51,80],['남쪽에서 오는 길',51,94,'s']]}
+  };
+  /* 장마다 행군로의 지금 자리와 지나온 길 */
+  const ROUTE=['濮陽','兗州','許都','宛','下邳','白馬','延津','官渡'];
+  const NOWR={1:'濮陽',2:'兗州',3:'宛',4:'下邳',5:'白馬',6:'延津',7:'官渡',8:'官渡',9:'官渡',10:'官渡',11:'官渡',12:'官渡'};
+  const STEP={1:0,2:2,3:3,4:4,5:5,6:6,7:7,8:7,9:7,10:7,11:7,12:7};
+  /* 장면이 처음 열릴 때 띄울 지도: '장:제목' → [지도, 지금 자리] */
+  const SCENEMAP={'3:3. 해가 지기 전에':['wancheng','우리 막사'],'4:4. 순유의 막사':['xiapi','下邳城'],'4:6. 짚기':['xiapi','下邳城'],
+    '5:7. 백마 성 밖':['baima','白馬'],'6:3. 연진 남쪽 언덕':['baima','연진 남쪽 언덕'],'7:1. 흙이 올라가는 동안':['guandu','동쪽 진지'],'7:3. 남은 망루':['tosan','덮개 길'],
+    '8:발밑':['trench','도랑'],'9:본영 앞':['guandu','조조군 본영'],'10:동쪽 목책':['guandu','동쪽 진지'],'11:닫힌 문 앞':['guandu','북문'],'12:원소의 본진 앞':['yuan','남쪽 입구(뜯긴 문)']};
+  const TAB={route:'중원',wancheng:'완성',xiapi:'하비',baima:'백마·연진',guandu:'관도',tosan:'토산',trench:'도랑',yuan:'원소 본진'};
+  const UNLOCK={route:1,wancheng:3,xiapi:4,baima:5,guandu:7,tosan:7,trench:8,yuan:12};
+
+  const css=`
+  #map132{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(5,4,3,.9);font-family:var(--font120),serif;color:#eadfc7}
+  #map132.on{display:flex;animation:mapin132 .45s ease both}
+  @keyframes mapin132{from{opacity:0}to{opacity:1}}
+  #map132 h3{margin:0;font-weight:700;font-size:17px;letter-spacing:.28em;color:#e9dcc0}
+  #map132 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;max-width:94vw;font-size:12.5px;letter-spacing:.08em}
+  #map132 .tabs button{background:none;border:0;border-bottom:1px solid transparent;color:#9d917a;font:inherit;padding:3px 2px;cursor:pointer}
+  #map132 .tabs button.on{color:#eadfc7;border-bottom-color:#b5473b}
+  #map132 .vp{max-width:100vw;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;box-shadow:0 0 0 1px rgba(199,164,110,.22),0 18px 40px rgba(0,0,0,.6)}
+  #map132 .vp::-webkit-scrollbar{display:none}
+  #map132 .box{position:relative;height:min(64vh,calc(100vw * 9 / 16 * 1.9));aspect-ratio:1672/941;background:center/100% 100% no-repeat}
+  body.pc75 #map132 .box{height:min(78vh,calc(92vw * 9 / 16))}
+  #map132 .pl{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;pointer-events:none;
+    font-family:'Yuji Boku','Ma Shan Zheng',var(--font120),serif;font-size:15px;letter-spacing:.08em;color:#f3e6c8;text-shadow:0 0 3px #000,0 1px 6px #000,0 0 10px rgba(0,0,0,.8)}
+  #map132 .pl i{width:7px;height:7px;border-radius:50%;background:#e8d9b6;box-shadow:0 0 4px #000}
+  #map132 .pl.r{font-size:13px;letter-spacing:.5em;color:#cfe0ea;opacity:.85}
+  #map132 .pl.a{font-size:13px;opacity:.85}
+  #map132 .pl.s{font-family:var(--font120),serif;font-size:12px;letter-spacing:.04em}
+  #map132 .pl.s i{width:5px;height:5px}
+  #map132 .pl.now{color:#ffe9bd;font-size:17px}
+  #map132 .pl.now i{width:12px;height:12px;background:#b5473b;animation:pulse132 1.8s ease-out infinite}
+  @keyframes pulse132{0%{box-shadow:0 0 0 0 rgba(181,71,59,.75)}100%{box-shadow:0 0 0 18px rgba(181,71,59,0)}}
+  #map132 .dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle,#111 40%,rgba(17,17,17,.55) 62%,rgba(17,17,17,0) 72%);pointer-events:none}
+  #map132 svg.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #map132 svg.path polyline{fill:none;stroke:#3a2414;stroke-width:.55;stroke-dasharray:1.4 1;stroke-linecap:round;opacity:.85}
+  #map132 .hint{font-size:12px;letter-spacing:.2em;color:#8b816e}
+  #map132 .x{position:absolute;top:14px;right:18px;font-size:14px;color:#bdb196;cursor:pointer;letter-spacing:.2em}
+  `;
+  const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
+  const box=document.createElement('div'); box.id='map132'; document.body.appendChild(box);
+  try{ if(typeof OPEN86==='string') OPEN86+=',#map132.on'; }catch(e){}
+
+  let seen={}; try{ seen=JSON.parse(localStorage.getItem('map132')||'{}'); }catch(e){}
+  const mark=k=>{ seen[k]=1; try{ localStorage.setItem('map132',JSON.stringify(seen)); }catch(e){} };
+  const newCh=()=>OLD2NEW[state.chapter]||1;
+  let onClose=null;
+  function close(){ box.classList.remove('on'); const f=onClose; onClose=null; if(f) f(); }
+  box.addEventListener('click',e=>{ if(e.target.closest('.tabs button')) return; if(e.target===box||e.target.closest('.x')||e.target.closest('.hint')) close(); });
+  document.addEventListener('keydown',e=>{ if(box.classList.contains('on')&&(e.key==='Escape'||e.key===' '||e.key==='Enter')){ e.preventDefault(); e.stopImmediatePropagation(); close(); } },true);
+
+  function draw(id,now){
+    const M=MAPS[id], ch=newCh();
+    const unlocked=Object.keys(MAPS).filter(k=>UNLOCK[k]<=ch);
+    let h=`<span class="x">닫기</span><h3>${M.t}</h3>`;
+    if(unlocked.length>1) h+=`<div class="tabs">${unlocked.map(k=>`<button data-m="${k}" class="${k===id?'on':''}">${TAB[k]}</button>`).join('')}</div>`;
+    h+=`<div class="vp"><div class="box" style="background-image:url(assets/ui/${M.img}.webp)">`;
+    if(id==='route'){ const pts=ROUTE.slice(0,STEP[ch]+1).map(n=>M.p.find(x=>x[0]===n)).filter(Boolean);
+      if(pts.length>1) h+=`<svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts.map(q=>q[1]+','+q[2]).join(' ')}"/></svg>`;
+      now=now||NOWR[ch]; }
+    (M.dots||[]).forEach(([x,y])=>{ h+=`<i class="dot" style="left:${x}%;top:${y}%"></i>`; });
+    M.p.forEach(([t,x,y,k])=>{ const isNow=now&&t===now; h+=`<div class="pl ${k||''}${isNow?' now':''}" style="left:${x}%;top:${y}%">${k==='r'||k==='a'?'':'<i></i>'}${t}</div>`; });
+    h+=`</div></div><div class="hint">아무 데나 누르면 닫힌다</div>`;
+    box.innerHTML=h;
+    box.querySelectorAll('.tabs button').forEach(b=>b.onclick=e=>{ e.stopPropagation(); draw(b.dataset.m, b.dataset.m==='route'?null:(lastNow[b.dataset.m]||null)); });
+    requestAnimationFrame(()=>{ const vp=box.querySelector('.vp'), n=box.querySelector('.pl.now'); if(vp&&n) vp.scrollLeft=Math.max(0,n.offsetLeft-vp.clientWidth/2); else if(vp) vp.scrollLeft=(vp.scrollWidth-vp.clientWidth)/2; });
+  }
+  const lastNow={};
+  window.showMap132=function(id,now,cb){ id=id||'route'; if(now) lastNow[id]=now; draw(id,now||lastNow[id]); onClose=cb||null; box.classList.add('on'); };
+
+  /* 장면이 열릴 때: 장 첫 장면이면 행군로, 그다음 장면 지도 */
+  let lastCh=null;
+  if(typeof MSG!=='undefined'&&MSG.scene){
+    const sc132=MSG.scene;
+    MSG.scene=function(bg,title,cb){
+      return sc132.call(this,bg,title,function(){
+        const ch=newCh(), t=String(title||'').split('<br>')[0].trim(); const q=[];
+        if(ch!==lastCh){ lastCh=ch; if(!seen['r'+ch]) q.push(()=>new Promise(r=>{ mark('r'+ch); showMap132('route',null,r); })); }
+        const sm=SCENEMAP[ch+':'+t]; if(sm&&!seen['s'+ch+':'+t]) q.push(()=>new Promise(r=>{ mark('s'+ch+':'+t); showMap132(sm[0],sm[1],r); }));
+        const args=arguments, self=this;
+        (async()=>{ for(const f of q) await f(); cb.apply(self,args); })();
+      });
+    };
+  }
+
+  /* 아래 단추 줄: 지도 */
+  function addBtn(){
+    const qb=document.getElementById('qb123'); if(!qb||document.getElementById('qMap132')) return;
+    const b=document.createElement('button'); b.id='qMap132'; b.className='b123'; b.title='지도';
+    b.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span class="l">지도</span>';
+    b.onclick=e=>{ e.stopPropagation(); const ch=newCh(); const own=Object.values(SCENEMAP).length&&Object.entries(SCENEMAP).filter(([k])=>+k.split(':')[0]===ch).map(([,v])=>v)[0];
+      showMap132(own?own[0]:'route', own?own[1]:null); };
+    qb.appendChild(b);
+  }
+  addBtn(); setTimeout(addBtn,1500); setTimeout(addBtn,4000);
+})();
+</script>
 </body>
 </html>
