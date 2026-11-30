@@ -18680,6 +18680,13 @@ dev75Go=function(r,c){
   body.ui110 #stage #bottom #choices .ch:hover::after,body.ui110 #stage #bottom #choices .ch:focus-visible::after{opacity:.75!important}
   body.ui110 #stage #bottom #choices .ch.lock{background-image:url(${U}choice_locked.webp)!important;opacity:.62;filter:grayscale(.35) drop-shadow(0 3px 5px rgba(0,0,0,.45))}
   body.ui110 #stage #bottom #choices .ch.lock:hover{filter:grayscale(.35) drop-shadow(0 3px 5px rgba(0,0,0,.45))!important}
+  /* PC 화면: 옛 네모 상자 대신 같은 종이 띠 */
+  body.ui110.pc75 #stage #bottom #choices .ch,body.ui110.pc75 #stage #bottom #choices .ch:hover,body.ui110.pc75 #stage #bottom #choices .ch:focus-visible{
+    background:url(${U}choice_strip1.webp) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+  body.ui110.pc75 #stage #bottom #choices.show .ch{padding:14px 26px 14px 46px!important}
+  body.ui110.pc75 #stage #bottom #choices .ch:nth-child(3n+2),body.ui110.pc75 #stage #bottom #choices .ch:nth-child(3n+2):hover{background-image:url(${U}choice_strip2.webp)!important}
+  body.ui110.pc75 #stage #bottom #choices .ch:nth-child(3n),body.ui110.pc75 #stage #bottom #choices .ch:nth-child(3n):hover{background-image:url(${U}choice_strip3.webp)!important}
+  body.ui110.pc75 #stage #bottom #choices .ch.lock,body.ui110.pc75 #stage #bottom #choices .ch.lock:hover{background-image:url(${U}choice_locked.webp)!important}
   /* 장 번호: 주사 인장 틀 */
   #seal123{background:url(${U}chapter_seal.webp) center/100% 100% no-repeat!important;box-shadow:none!important;color:#c8473a!important;text-shadow:none!important}
   /* 의심 줄: 붓으로 그린 눈과 먹물 방울 */
@@ -18813,7 +18820,7 @@ dev75Go=function(r,c){
   const newCh=()=>OLD2NEW[state.chapter]||1;
   let onClose=null;
   function close(){ box.classList.remove('on'); const f=onClose; onClose=null; if(f) f(); }
-  box.addEventListener('click',e=>{ if(e.target.closest('.tabs button')) return; if(e.target===box||e.target.closest('.x')||e.target.closest('.hint')) close(); });
+  box.addEventListener('click',e=>{ if(e.target.closest('.tabs')) return; close(); });
   document.addEventListener('keydown',e=>{ if(box.classList.contains('on')&&(e.key==='Escape'||e.key===' '||e.key==='Enter')){ e.preventDefault(); e.stopImmediatePropagation(); close(); } },true);
 
   function draw(id,now){
