@@ -38,7 +38,8 @@ const MSG={
     const L=list.map(o=>({text:o.text, sub:o.sub, act:o.val, need:o.need||undefined, needMsg:o.lock||undefined}));
     choose(L, c=>cb(list.find(o=>o.val===c.act)));
   },
-  chapterEnd:(ch,cb)=>{ setActor(null); state.chapter=MS_OLD[ch+1]||state.chapter; render(); engrave([['','제'+MS_OLD[ch]+'장 끝']], cb); },
+  chapterEnd:(ch,cb)=>{ setActor(null); state.chapter=MS_OLD[ch+1]||state.chapter; render();   /* 장 끝 정리 카드(第N章 終)가 뜨면 그걸 닫은 뒤 다음 장으로 */
+    setTimeout(function w(){ const e=document.getElementById('end113'); if(e&&e.classList.contains('on')) return setTimeout(w,200); cb(); },400); },
   finish:()=>{ setActor(null); engrave([['','끝'],['','관도는 여기서 끝난다.']], ()=>{ try{ location.reload(); }catch(e){} }); },
   save:s=>{ state.chapter=MS_OLD[s.ch]; render(); try{ save82Mark({kind:MS_SAVE_KIND, ms:s}); }catch(e){} }
 };

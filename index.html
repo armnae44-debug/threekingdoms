@@ -16612,7 +16612,7 @@ ch2_road100=function(cb){
 
   /* ---- 장 끝 정리: 장이 바뀌는 순간, 앞 장의 처음과 끝을 견준다 ---- */
   const KN=['','一','二','三','四','五','六','七','八','九','十','十一','十二'];
-  const PL={1:'연주',2:'허도',3:'완성',4:'하비',5:'백마',6:'연진',7:'관도',8:'관도',9:'관도',10:'관도',11:'관도',12:'관도'};
+  const PL={1:'복양',2:'허도',3:'완성',4:'하비',5:'백마',6:'연진',7:'관도',8:'관도',9:'관도',10:'관도',11:'관도',12:'관도'};
   const lvT=(b,id)=>bondLv120(id,b);
   const lvN=b=> b>=12?4:b>=6?3:b>=1?2:b<=-3?0:1;
   const snap=n=>({ n, sq:(state.squad||[]).map(q=>({id:q.id,name:String(q.name||'').replace(/\(.*$/,''),bond:q.bond,alive:q.alive})),
@@ -17656,7 +17656,7 @@ function formHTML120(){
   const seal=document.createElement('div'); seal.id='seal123'; const place=document.createElement('div'); place.id='place123';
   if(hud){ hud.insertBefore(place,hud.firstChild); hud.insertBefore(seal,hud.firstChild); }
   const HZ={'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10,'十一':11,'十二':12};
-  const PL={1:'연주',2:'허도',3:'완성',4:'하비',5:'백마',6:'연진',7:'관도',8:'관도',9:'관도',10:'관도',11:'관도',12:'관도'};
+  const PL={1:'복양',2:'허도',3:'완성',4:'하비',5:'백마',6:'연진',7:'관도',8:'관도',9:'관도',10:'관도',11:'관도',12:'관도'};
   const nav=document.createElement('div'); nav.id='nav123';
   const bR=mk('nR123','명부','C','roster',()=>tabGo('roster'));
   const bS=mk('nS123','휘하','','squad',()=>tabGo('squad'));
@@ -18550,7 +18550,8 @@ const MSG={
     const L=list.map(o=>({text:o.text, sub:o.sub, act:o.val, need:o.need||undefined, needMsg:o.lock||undefined}));
     choose(L, c=>cb(list.find(o=>o.val===c.act)));
   },
-  chapterEnd:(ch,cb)=>{ setActor(null); state.chapter=MS_OLD[ch+1]||state.chapter; render(); engrave([['','제'+MS_OLD[ch]+'장 끝']], cb); },
+  chapterEnd:(ch,cb)=>{ setActor(null); state.chapter=MS_OLD[ch+1]||state.chapter; render();   /* 장 끝 정리 카드(第N章 終)가 뜨면 그걸 닫은 뒤 다음 장으로 */
+    setTimeout(function w(){ const e=document.getElementById('end113'); if(e&&e.classList.contains('on')) return setTimeout(w,200); cb(); },400); },
   finish:()=>{ setActor(null); engrave([['','끝'],['','관도는 여기서 끝난다.']], ()=>{ try{ location.reload(); }catch(e){} }); },
   save:s=>{ state.chapter=MS_OLD[s.ch]; render(); try{ save82Mark({kind:MS_SAVE_KIND, ms:s}); }catch(e){} }
 };
@@ -18659,11 +18660,11 @@ dev75Go=function(r,c){
   body.ui110:not(.pc75) #stage #topBar{background:url(${U}topbar.webp) center bottom/100% 100% no-repeat,linear-gradient(#0d0b09,#0d0b09) top/100% 60% no-repeat!important}
   /* 본문 칸: 검은 비단 */
   body.ui110 #stage #bottom{position:relative;isolation:isolate}
-  body.ui110 #stage #bottom::before{content:'';position:absolute;inset:-14px 0 0;z-index:-1;pointer-events:none;
+  #pan131{position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;pointer-events:none;
     background:url(${U}text_panel.webp) center top/100% 100% no-repeat,#0b0a0c;opacity:.97;
-    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26px);mask-image:linear-gradient(180deg,transparent 0,#000 26px)}
-  /* 선택지가 떠 있는 동안: 장면 그림을 어둡게 깔아 둔다 */
-  body.ui110 #stage:has(#choices.show) #bottom::before{background:linear-gradient(180deg,rgba(8,6,4,.78),rgba(8,6,4,.9)),var(--bg131,none) center/cover no-repeat;opacity:1}
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22px);mask-image:linear-gradient(180deg,transparent 0,#000 22px)}
+  body.pc75 #pan131{display:none}
+  body.ui110 #stage:has(#choices.show) #pan131{background:linear-gradient(180deg,rgba(8,6,4,.78),rgba(8,6,4,.9)),var(--bg131,none) center/cover no-repeat;opacity:1}
   /* 선택지: 종이 띠 */
   body.ui110 #stage #bottom #choices .ch{background:url(${U}choice_strip1.webp) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;
     padding:12px 16px 12px 42px!important;margin:5px 0!important;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
@@ -18712,6 +18713,16 @@ dev75Go=function(r,c){
   `;
   const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
   if(!/[?&]dev=1/.test(location.search)) document.body.classList.add('nodev131');
+  /* 프롤로그(지하철)가 도는 동안에는 1장 제목을 띄우지 않고, 1장이 실제로 열릴 때 띄운다 */
+  { let pro=false, pend=null;
+    const pn=proNext; proNext=function(){ pro=true; return pn.apply(this,arguments); };
+    const pw=pro_wake; pro_wake=function(){ const r=pw.apply(this,arguments); setTimeout(()=>{ pro=false; if(pend){ const n=pend; pend=null; window.title110(n); } },1500); return r; };
+    const stOn=()=>{ const st=document.getElementById('start110'); return st&&!st.classList.contains('off')&&getComputedStyle(st).display!=='none'; };
+    const tt=window.title110; if(typeof tt==='function') window.title110=function(n){ if(pro||stOn()){ pend=n; return; } return tt.apply(this,arguments); };
+    /* 첫 화면에서 '불러오기'로 들어가면 프롤로그 없이 바로 그 장 제목을 띄운다 */
+    const st=document.getElementById('start110');
+    if(st) new MutationObserver(()=>{ if(!stOn()) setTimeout(()=>{ if(!pro&&pend){ const n=pend; pend=null; window.title110(n); } },400); }).observe(st,{attributes:true,attributeFilter:['class','style']}); }
+  { const bt=document.getElementById('bottom'); if(bt&&!document.getElementById('pan131')){ const d=document.createElement('div'); d.id='pan131'; bt.insertBefore(d,bt.firstChild); } }
 
   /* 선택지 뒤에 깔 장면 그림 */
   const setBg131=setBg;
