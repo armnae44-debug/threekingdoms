@@ -18612,6 +18612,22 @@ dev75Go=function(r,c){
   add(6,[['장료에게 가는 길에 마구간 앞을','ch4_stable'],['출전 채비를 마쳤다고 아뢰러','ch6_camp'],['관우를 따라 군막 안으로','ch6_tent'],['장료의 군막에 들어서니','ch6_tent']]);
   add(7,[['잠시 뒤 군관 하나가 비탈을 따라','ch7_wagon_ambush']]);
   add(8,[['밤이 되자 원소군이 수리를','ch8_tower_repair'],['이튿날 새벽, 밤새 기둥을 덧댄','ch8_camp']]);
+  /* 원고의 본문 그림 줄 ![설명](img/파일.jpg): 글로 새지 않게 빼고, 그 그림을 장면 위에 띄운다(다음 줄에서 내린다) */
+  let ill130=false;
+  const say130=say;
+  say=function(who,text){
+    try{
+      const box=document.getElementById('ev121');
+      if(ill130&&box){ ill130=false; box.style.opacity='0'; document.body.classList.remove('ev121'); }
+      const re=/!\[([^\]]*)\]\((?:\.\.\/)?img\/([\w-]+)\.(?:jpg|png|webp)\)/g; const t=String(text||'');
+      if(re.test(t)){ re.lastIndex=0; const m=[...t.matchAll(re)]; re.lastIndex=0; const cap=m.map(x=>x[1]).join(' · ');
+        let rest=t.replace(re,'').replace(/(\n\s*){3,}/g,'\n\n').trim();
+        if(box){ box.style.backgroundImage=`url("assets/bg/ill_${m[m.length-1][2]}.webp")`; box.style.opacity='1'; document.body.classList.add('ev121'); ill130=true; }
+        text=rest||('<span style="font-size:.86em;opacity:.7;letter-spacing:.06em">'+cap+'</span>');
+        arguments[1]=text; }
+    }catch(e){}
+    return say130.apply(this,arguments);
+  };
   Object.assign(NAME85,{'석두':'seokdu'});
   Object.assign(PEOPLE101,{ seokdu:{n:'석두',hz:'石頭',fic:'이 게임에서 만든 인물이다. 연주 시절 십인대 편성 날 들어온 조원으로, 소칠 또래다. 말이 많고 배고프다는 소리를 입에 달고 산다. 고향 마을에서 박치기로 그를 이긴 사람이 없어 돌머리(石頭)라고 불렸다. 밤에 자주 나간다며 늘 문 쪽 자리를 쓴다.'} });
   Object.assign(WIDE90,{ seokdu:1, seokdu_new:1, xuchu:1 });
