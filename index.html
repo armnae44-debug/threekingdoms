@@ -14790,8 +14790,8 @@ Object.assign(HERO86,{
   chengong:{hz:'陳宮',kr:'진궁',sub:'여포의 모사 · 공대'},
   liubei:{hz:'劉備',kr:'유비',sub:'예주목 · 현덕'}
 });
-const WIDE90={ lvbu_free:1, jono:1, wangsam:1, sochil:1, dianwei:1, xunyou:1, liubei:1, caoang:1, caocao:1, hujuer:1, guojia:1, weilin:1, chengong:1 };   // 무기를 옆으로 넓게 든 그림은 폭 때문에 작아지지 않게
-Object.assign(SIZE90,{ lvbu:104, lvbu_free:104, jono:106, wangsam:99, sochil:91, liubei:95, chengong:94, xunyou:94, guojia:94, caoang:94, caocao:93, hujuer:96, weilin:93 });
+const WIDE90={ lvbu_free:1, jono:1, wangsam:1, sochil:1, dianwei:1, xunyou:1, liubei:1, caoang:1, caocao:1, hujuer:1, guojia:1, weilin:1, chengong:1, baekbu:1 };   // 무기를 옆으로 넓게 든 그림은 폭 때문에 작아지지 않게
+Object.assign(SIZE90,{ lvbu:104, lvbu_free:104, jono:106, wangsam:99, sochil:91, liubei:95, chengong:94, xunyou:94, guojia:94, caoang:94, caocao:93, hujuer:96, weilin:93, baekbu:95 });
 
 /* ==========================================================
    v93 · 이름을 모르는 인물(???)은 실루엣으로, 이름을 아는 순간 그림이 드러난다
@@ -17369,6 +17369,7 @@ function formHTML120(){
     {ch:12, on:'불을 놓은 자들은 밖으로 빠지지 않고', off:'불을 더 놓았다', img:'ev_wuchao_fire'},
     {ch:14, on:'군막이 걷혔다', off:'바퀴 자국 위로', img:'ev_farewell'}
   ];
+  const BOOKEV={img:'ev_book', off:[]};   // 책을 펴서 글귀를 읽는 동안 띄우는 그림
   const st=document.createElement('style');
   st.textContent='#ev121{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity .7s;pointer-events:none;z-index:1}'+
     'body.ev121 #actor{opacity:0!important;transition:opacity .4s}';
@@ -17383,10 +17384,13 @@ function formHTML120(){
   const say121b=say;
   say=function(who,text){
     try{
-      const t=String(text||'').replace(/<[^>]*>/g,'');
+      const raw=String(text||''), t=raw.replace(/<[^>]*>/g,'');
+      const isBook=raw.includes('msBook');                                   // 원고의 > 줄(책 글귀)
+      if(ev&&ev===BOOKEV&&isBook) evEnd=false;                               // 책 글귀가 이어지면 책 그림을 그대로 둔다
       if(ev&&evEnd) evHide();
-      if(!ev){ const ch=state.chapter||0; const e=EV.find(x=>x.ch===ch&&t.includes(x.on)); if(e){ evGuard=true; evShow(e); } }
-      if(ev&&[].concat(ev.off).some(o=>t.includes(o))) evEnd=true;
+      if(!ev){ const ch=state.chapter||0; const e=EV.find(x=>x.ch===ch&&t.includes(x.on)); if(e){ evGuard=true; evShow(e); } else if(isBook){ evGuard=true; evShow(BOOKEV); } }
+      if(ev===BOOKEV) evEnd=true;                                             // 책 글귀가 끝나면 다음 줄에서 내린다
+      else if(ev&&[].concat(ev.off).some(o=>t.includes(o))) evEnd=true;
     }catch(e){}
     try{ return say121b.apply(this,arguments); } finally{ evGuard=false; }
   };
