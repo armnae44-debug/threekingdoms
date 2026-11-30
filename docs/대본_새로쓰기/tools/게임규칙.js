@@ -47,12 +47,12 @@ V[3]['경고']=R=>{ if(!R.has('ca','warn')) return undefined; if(R.V('미행',3)
 V[3]['둘째 준비']=R=>{ const p=R.v('prep'); return Array.isArray(p)&&p[1]&&p[1]!=='stop'?p[1]:undefined; };
 L[3]['말을 얻음']=R=>R.has('ca','horse')&&(R.c('2장 use=hold',3)||R.c('2장 담판=성공',3)||R.V('말',3)==='성공');
 L[3]['말을 몰래 끌어냄']=R=>R.V('말',3)==='성공';
-L[3]['극 되찾음']=R=>(R.has('dw','tell')&&R.V('미행',3)==='성공')||(R.V('경고',3)==='성공'&&R.V('미행',3)==='성공')||(R.has('ca','horse')&&R.V('미행',3)==='성공'&&R.L('말을 얻음',3))||R.has('gate','fetch');
+L[3]['극 되찾음']=R=>(R.has('dw','tell')&&R.V('미행',3)==='성공')||(R.V('경고',3)==='성공'&&R.V('미행',3)==='성공')||(R.has('ca','horse')&&R.V('미행',3)==='성공'&&R.L('말을 얻음',3));
 L[3]['전위 맑음']=R=>R.V('물',3)==='성공'||R.V('경고',3)==='성공'||R.L('말을 얻음',3)||(R.has('dw','tell')&&R.V('미행',3)!=='성공');
 L[3]['아무것도 안 함']=R=>{ const p=R.v('prep'); return !p||(Array.isArray(p)&&p.filter(x=>x!=='stop').length===0); };
 L[3]['하나 이상 함']=R=>!R.L('아무것도 안 함',3);
 L[3]['prep 두 번을 다 쓴 뒤']=R=>{ const p=R.v('prep'); return Array.isArray(p)&&p.filter(x=>x!=='stop').length>=2; };
-L[3]['은 두 덩이 이상']=R=>(R.st().silver||0)>=2;
+L[3]['은 두 덩이 이상']=R=>(R.st().silver||0)>=2||!!(R.F&&R.F.ch3buyNow);   /* 은을 막 건넨 뒤의 문단도 보여야 한다 */
 L[3]['아직 안 한 준비가 있을 때']=R=>{ const p=R.v('prep')||[]; return ['dianwei','caoang','men'].some(x=>!p.includes(x)); };
 L[3]['전위 생존']=R=>{ if(R.L('극 되찾음',3)) return true;
   if(R.has('first','dianwei')){ const g=R.v('gate'); if(g==='fetch') return true; if(g==='spear') return R.L('전위 맑음',3); if(g==='stand') return R.L('전위 맑음',3)&&R.chance('3-stand',0.5); }
@@ -101,7 +101,7 @@ L[4]['못 살림']=R=>!R.L('살림',4);
 /* ---------- 5장 ---------- */
 V[5]['5장 성과']=R=>R.V('물길',4)==='ok'?'인정':(R.V('물길',4)==='half'?'부분':'미인정');
 V[5]['성과']=V[5]['5장 성과'];
-L[5]['장료가 불러 세움']=R=>R.V('5장 성과',5)==='인정'&&R.susp()>=4;
+L[5]['장료가 불러 세움']=R=>R.V('5장 성과',5)==='인정'&&R.susp()>=2;   /* 5장까지 의심은 많아야 2칸(2장 숫자, 4장 우물)이라 2칸으로 둔다 */
 L[5]['호거아를 앎']=R=>R.V('미행',3)==='성공';
 V[5]['밤손님']=R=>{ if(!R.L('호거아를 앎',5)) return undefined;
   if(R.L('전위 생존',3)) return R.c('3장 dw=tell',5)?'전위':undefined; return '전만'; };
@@ -114,7 +114,7 @@ G['장수 군 앙금']=R=>R.has('well','defend',5)||R.has('dq_go','go',5);
 G['2장 소칠 가르침']=R=>R.L('소칠 가르침',2);
 
 /* ---------- 7장 ---------- */
-G['꿈이라 함']=R=>R.has('c1',4,7)||R.v('c1',7)==='4';
+G['꿈이라 함']=R=>R.has('c1',4,7)||R.v('c1',7)==='4'||!!(R.F&&R.F.c1dream7);
 G['4장 물길=ok']=R=>R.V('물길',4)==='ok';
 
 /* ---------- 8장 ---------- */
@@ -179,13 +179,14 @@ G['원소 안의 일']=R=>R.has('a10_warn','name',9)||R.has('b11_warn','name',9)
 G['감춤']=R=>R.has('dr','plain',7)||R.has('gjLend','tear',8)||R.has('gjtest','slow',8);
 G['말 바뀜']=R=>TWO(R)||String(R.v('c1',7))==='3';
 G['말 바꾼 기록']=R=>R.has('origin','lie',1)||R.L('꿈이라 함',7)||TWO(R)||R.has('simaSrc','lie',12);
-G['편지 병사 있음']=R=>R.has('b9_rescue','hold',8)||R.has('b9_letter','report',8);
+G['편지 병사 있음']=R=>R.has('b9_rescue','hold',8)||R.has('b9_letter','report',8)||R.has('reward','prisoner',12);   /* 12장 A선(조 사마)에는 8장 B선 선택이 없으므로, 치료소 두 병사 집에 글을 보내자고 한 판을 넣는다 */
 G['도망']=R=>R.L('만총 조사',12)&&R.has('who','read',12)&&R.L('말 바꾼 기록',12)&&!R.L('조노 유대 8 이상',12);
 
 /* ---------- 선택했을 때 ---------- */
 function on(ch,key,val,R){
   const F=R.F, b=(id,n,m)=>R.bond(id,n,m);
   const k=ch+':'+key+'='+val;
+  if(ch===3&&key==='prep') F.ch3buyNow=false;   /* 은을 건넨 문단은 다음 준비를 고르기 전까지만 */
   switch(k){
     /* 1장 */
     case '1:night=cover': b('jono',1,'수색 기병이 지날 때 내가 그의 기침을 막았다'); F.ch1_night='cover'; break;
@@ -219,7 +220,7 @@ function on(ch,key,val,R){
     case '2:silver=meat': R.st().silver=Math.max(0,(R.st().silver||0)-1); b('sochil',2,'앓아누웠을 때 고기를 사다 먹였다'); break;
     case '2:silver=none': b('sochil',-2,'앓아누웠을 때 아무것도 해 주지 않았다'); break;
     /* 3장 */
-    case '3:buy=buy': R.st().silver=Math.max(0,(R.st().silver||0)-2); return {again:'prep'};
+    case '3:buy=buy': R.st().silver=Math.max(0,(R.st().silver||0)-2); F.ch3buyNow=true; return {again:'prep'};
     case '3:river=dive': case '3:river=reach': R.alive().forEach(x=>b(x,2,'육수에서 물에 빠진 사람을 건져 냈다')); break;
     case '3:river=leave': R.alive().forEach(x=>b(x,-2,'육수에서 떠내려가는 사람을 돌아보지 않았다')); break;
     case '3:men=armed': F.armed=true; break;
@@ -243,7 +244,7 @@ function on(ch,key,val,R){
     case '5:question=ready': case '5:a6_granary=why': R.rec('yuanCav'); break;
     case '5:zlSeat=front': R.rec('zlSeat'); break;
     case '6:early6=go': R.rec('early6'); break;
-    case '7:c1=4': R.rec('dream'); break;
+    case '7:c1=4': R.rec('dream'); F.c1dream7=true; break;   /* 곧 c1을 다시 고르므로 처음 꿈이라 한 것을 따로 남긴다 */
     case '7:dr=know': R.rec('drawKnow'); break;
     case '7:dr=plain': R.rec('withheld'); break;
     case '8:b9_stir=make': R.rec('stirrup'); break;

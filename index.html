@@ -18052,12 +18052,12 @@ V[3]['경고']=R=>{ if(!R.has('ca','warn')) return undefined; if(R.V('미행',3)
 V[3]['둘째 준비']=R=>{ const p=R.v('prep'); return Array.isArray(p)&&p[1]&&p[1]!=='stop'?p[1]:undefined; };
 L[3]['말을 얻음']=R=>R.has('ca','horse')&&(R.c('2장 use=hold',3)||R.c('2장 담판=성공',3)||R.V('말',3)==='성공');
 L[3]['말을 몰래 끌어냄']=R=>R.V('말',3)==='성공';
-L[3]['극 되찾음']=R=>(R.has('dw','tell')&&R.V('미행',3)==='성공')||(R.V('경고',3)==='성공'&&R.V('미행',3)==='성공')||(R.has('ca','horse')&&R.V('미행',3)==='성공'&&R.L('말을 얻음',3))||R.has('gate','fetch');
+L[3]['극 되찾음']=R=>(R.has('dw','tell')&&R.V('미행',3)==='성공')||(R.V('경고',3)==='성공'&&R.V('미행',3)==='성공')||(R.has('ca','horse')&&R.V('미행',3)==='성공'&&R.L('말을 얻음',3));
 L[3]['전위 맑음']=R=>R.V('물',3)==='성공'||R.V('경고',3)==='성공'||R.L('말을 얻음',3)||(R.has('dw','tell')&&R.V('미행',3)!=='성공');
 L[3]['아무것도 안 함']=R=>{ const p=R.v('prep'); return !p||(Array.isArray(p)&&p.filter(x=>x!=='stop').length===0); };
 L[3]['하나 이상 함']=R=>!R.L('아무것도 안 함',3);
 L[3]['prep 두 번을 다 쓴 뒤']=R=>{ const p=R.v('prep'); return Array.isArray(p)&&p.filter(x=>x!=='stop').length>=2; };
-L[3]['은 두 덩이 이상']=R=>(R.st().silver||0)>=2;
+L[3]['은 두 덩이 이상']=R=>(R.st().silver||0)>=2||!!(R.F&&R.F.ch3buyNow);   /* 은을 막 건넨 뒤의 문단도 보여야 한다 */
 L[3]['아직 안 한 준비가 있을 때']=R=>{ const p=R.v('prep')||[]; return ['dianwei','caoang','men'].some(x=>!p.includes(x)); };
 L[3]['전위 생존']=R=>{ if(R.L('극 되찾음',3)) return true;
   if(R.has('first','dianwei')){ const g=R.v('gate'); if(g==='fetch') return true; if(g==='spear') return R.L('전위 맑음',3); if(g==='stand') return R.L('전위 맑음',3)&&R.chance('3-stand',0.5); }
@@ -18106,7 +18106,7 @@ L[4]['못 살림']=R=>!R.L('살림',4);
 /* ---------- 5장 ---------- */
 V[5]['5장 성과']=R=>R.V('물길',4)==='ok'?'인정':(R.V('물길',4)==='half'?'부분':'미인정');
 V[5]['성과']=V[5]['5장 성과'];
-L[5]['장료가 불러 세움']=R=>R.V('5장 성과',5)==='인정'&&R.susp()>=4;
+L[5]['장료가 불러 세움']=R=>R.V('5장 성과',5)==='인정'&&R.susp()>=2;   /* 5장까지 의심은 많아야 2칸(2장 숫자, 4장 우물)이라 2칸으로 둔다 */
 L[5]['호거아를 앎']=R=>R.V('미행',3)==='성공';
 V[5]['밤손님']=R=>{ if(!R.L('호거아를 앎',5)) return undefined;
   if(R.L('전위 생존',3)) return R.c('3장 dw=tell',5)?'전위':undefined; return '전만'; };
@@ -18119,7 +18119,7 @@ G['장수 군 앙금']=R=>R.has('well','defend',5)||R.has('dq_go','go',5);
 G['2장 소칠 가르침']=R=>R.L('소칠 가르침',2);
 
 /* ---------- 7장 ---------- */
-G['꿈이라 함']=R=>R.has('c1',4,7)||R.v('c1',7)==='4';
+G['꿈이라 함']=R=>R.has('c1',4,7)||R.v('c1',7)==='4'||!!(R.F&&R.F.c1dream7);
 G['4장 물길=ok']=R=>R.V('물길',4)==='ok';
 
 /* ---------- 8장 ---------- */
@@ -18184,13 +18184,14 @@ G['원소 안의 일']=R=>R.has('a10_warn','name',9)||R.has('b11_warn','name',9)
 G['감춤']=R=>R.has('dr','plain',7)||R.has('gjLend','tear',8)||R.has('gjtest','slow',8);
 G['말 바뀜']=R=>TWO(R)||String(R.v('c1',7))==='3';
 G['말 바꾼 기록']=R=>R.has('origin','lie',1)||R.L('꿈이라 함',7)||TWO(R)||R.has('simaSrc','lie',12);
-G['편지 병사 있음']=R=>R.has('b9_rescue','hold',8)||R.has('b9_letter','report',8);
+G['편지 병사 있음']=R=>R.has('b9_rescue','hold',8)||R.has('b9_letter','report',8)||R.has('reward','prisoner',12);   /* 12장 A선(조 사마)에는 8장 B선 선택이 없으므로, 치료소 두 병사 집에 글을 보내자고 한 판을 넣는다 */
 G['도망']=R=>R.L('만총 조사',12)&&R.has('who','read',12)&&R.L('말 바꾼 기록',12)&&!R.L('조노 유대 8 이상',12);
 
 /* ---------- 선택했을 때 ---------- */
 function on(ch,key,val,R){
   const F=R.F, b=(id,n,m)=>R.bond(id,n,m);
   const k=ch+':'+key+'='+val;
+  if(ch===3&&key==='prep') F.ch3buyNow=false;   /* 은을 건넨 문단은 다음 준비를 고르기 전까지만 */
   switch(k){
     /* 1장 */
     case '1:night=cover': b('jono',1,'수색 기병이 지날 때 내가 그의 기침을 막았다'); F.ch1_night='cover'; break;
@@ -18224,7 +18225,7 @@ function on(ch,key,val,R){
     case '2:silver=meat': R.st().silver=Math.max(0,(R.st().silver||0)-1); b('sochil',2,'앓아누웠을 때 고기를 사다 먹였다'); break;
     case '2:silver=none': b('sochil',-2,'앓아누웠을 때 아무것도 해 주지 않았다'); break;
     /* 3장 */
-    case '3:buy=buy': R.st().silver=Math.max(0,(R.st().silver||0)-2); return {again:'prep'};
+    case '3:buy=buy': R.st().silver=Math.max(0,(R.st().silver||0)-2); F.ch3buyNow=true; return {again:'prep'};
     case '3:river=dive': case '3:river=reach': R.alive().forEach(x=>b(x,2,'육수에서 물에 빠진 사람을 건져 냈다')); break;
     case '3:river=leave': R.alive().forEach(x=>b(x,-2,'육수에서 떠내려가는 사람을 돌아보지 않았다')); break;
     case '3:men=armed': F.armed=true; break;
@@ -18248,7 +18249,7 @@ function on(ch,key,val,R){
     case '5:question=ready': case '5:a6_granary=why': R.rec('yuanCav'); break;
     case '5:zlSeat=front': R.rec('zlSeat'); break;
     case '6:early6=go': R.rec('early6'); break;
-    case '7:c1=4': R.rec('dream'); break;
+    case '7:c1=4': R.rec('dream'); F.c1dream7=true; break;   /* 곧 c1을 다시 고르므로 처음 꿈이라 한 것을 따로 남긴다 */
     case '7:dr=know': R.rec('drawKnow'); break;
     case '7:dr=plain': R.rec('withheld'); break;
     case '8:b9_stir=make': R.rec('stirrup'); break;
@@ -18417,7 +18418,7 @@ const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:
   '11:막간 · 북 세 통':'ch13_yuan_court',
   '11:막간 · 추격대':'ch13_zhanghe_empty',
   '11:닫힌 문 앞':'ch13_gate',
-  '11:문밖 · 장합의 행렬':'ch13_outside',
+  '11:문밖 · 장합의 행렬':'ch13_stretcher_gate',
   '11:막간 · 저수의 그림':'ch13_outside',
   '11:문 앞':'ch13_outside',
   '11:문 안':'ch13_infirmary',
@@ -18629,6 +18630,34 @@ dev75Go=function(r,c){
     }catch(e){}
     return say130.apply(this,arguments);
   };
+  /* 음악: 장면마다 따로 그린 배경(ch10_yuan 같은 긴 이름)은 곡 표에 없다. 그때는 장면 제목으로 예전처럼 장소 곡을 고른다 */
+  /* 장면 곡을 직접 정한 곳 (새 장 번호:장면 제목, 같은 제목이 또 나오면 #순번) */
+  const MUS130={ '2:13. 출정 전날 밤':'ch2_camp','4:3. 사다리':'ch5_siege','4:14. 하비를 떠나기 전날 밤':'ch2_camp','5:10. 승전의 밤':'ch4_feast','6:1. 백마를 떠나는 아침':'ch2_camp','11:아침':'ch2_camp','11:삼백 명':'ch2_camp',
+    '6:6. 반격':'ch5_siege','6:5. 쓰러진 군기':'ch5_siege','6:7. 누구의 군사인가':'ch5_lvbu','6:8. 관우의 군막 앞':'guanyu','6:막간 · 강동에서 온 소식':'ch5_council',
+    '7:막간 · 원소군':'ch3_probe','7:막간 · 조조군 군사의 자리':'ch5_council',
+    '8:바깥 진지':'ch5_siege','8:흙더미 셋':'ch5_council','8:고시로 가는 길':'ch5_siege','8:막간 · 다른 손':'ch3_probe','8:목책 위':'guanyu',
+    '9:본영 앞':'ch3_probe','9:본영 목책#1':'ch1_ditch','9:군막 밖':'ch3_probe',
+    '10:가후의 군막':'ch5_council','10:두 번째 말뚝':'ch5_siege','10:내 진지 뒤':'ch5_siege',
+    '11:막간 · 북 세 통':'ch3_probe','11:막간 · 병부':'ch3_probe','11:막간 · 추격대':'ch3_probe','11:닫힌 문 앞':'ch1_ditch','11:문밖 · 장합의 행렬':'ch1_ditch',
+    '11:부대 천막 앞':'ch4_dawn','11:본영 문 앞':'ch5_council','11:장합':'ch5_council','11:떠나는 사람':'ch5_council','11:조평의 부대':'ch4_dawn',
+    '12:막간 · 강을 등진 본진':'ch3_probe','12:막간 · 마지막 부대':'ch4_dawn','12:새벽의 북문':'ch3_probe','12:원소군 진영 입구':'ch5_siege','12:아홉 이름':'ch3_probe',
+    '12:큰 군막 앞':'ch5_siege','12:승전':'ch5_siege','12:조조의 군막 앞':'ch5_council','12:갇힌 밤':'ch4_dawn','12:빈 막사':'ch4_dawn','12:군의의 천막 앞':'ch4_dawn','12:종점':'epilogue' };
+  const BGK130=[[/불|화염|불길/, 'fire'],[/강|물속|육수|나루|개울|둑/, 'river'],[/연회|술/, 'feast'],[/새벽|동틀/, 'dawn'],[/군막|막사|천막|막간|본영 안|처소/, 'tent'],[/궁|허도|대궐/, 'palace'],[/들|길|평원|백마|연진/, 'field'],[/싸움|전장|목책|토산|성벽|사다리|진지/, 'battlefield'],[/밤/, 'night']];   /* 엔진의 BGK와 같다 */
+  let musForce130=null;
+  let mus130=null;
+  const scMus130=MSG.scene;
+  MSG.scene=function(bg,title,cb){ try{ const t=String(title||'').replace(/<br>/g,' ').replace(/<[^>]*>/g,''); mus130='camp'; for(const [re,k] of BGK130) if(re.test(t)){ mus130=k; break; }
+      const S=MS.state(), nm=String(title||'').split('<br>')[0].trim(), ev=MS_DATA[S.ch]; let n=0; for(let j=0;j<S.i;j++) if(ev[j].t==='scene'&&ev[j].title===nm) n++;
+      musForce130=MUS130[S.ch+':'+nm+'#'+n]||MUS130[S.ch+':'+nm]||null; }catch(e){ musForce130=null; } return scMus130.apply(this,arguments); };
+  const bfb130=bgm85ForBg;
+  bgm85ForBg=function(k){
+    try{ if(musForce130&&!trig96){ if(typeof theme96!=='undefined'&&theme96!==null) return; return bgm85(musForce130); } }catch(e){}
+    try{ const ch=state.chapter||1;
+      if(BGM85['ch'+ch+'_'+k]===undefined && /^(ch\d+_|ill_|ev_)/.test(String(k))){
+        if(BGM85[k]!==undefined) return bgm85(BGM85[k]);
+        if(mus130&&!trig96) return bfb130.call(this,mus130);
+        return; } }catch(e){}
+    return bfb130.apply(this,arguments); };
   Object.assign(NAME85,{'석두':'seokdu'});
   Object.assign(PEOPLE101,{ seokdu:{n:'석두',hz:'石頭',fic:'이 게임에서 만든 인물이다. 연주 시절 십인대 편성 날 들어온 조원으로, 소칠 또래다. 말이 많고 배고프다는 소리를 입에 달고 산다. 고향 마을에서 박치기로 그를 이긴 사람이 없어 돌머리(石頭)라고 불렸다. 밤에 자주 나간다며 늘 문 쪽 자리를 쓴다.'} });
   Object.assign(WIDE90,{ seokdu:1, seokdu_new:1, xuchu:1 });

@@ -132,7 +132,7 @@ const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:
   '11:막간 · 북 세 통':'ch13_yuan_court',
   '11:막간 · 추격대':'ch13_zhanghe_empty',
   '11:닫힌 문 앞':'ch13_gate',
-  '11:문밖 · 장합의 행렬':'ch13_outside',
+  '11:문밖 · 장합의 행렬':'ch13_stretcher_gate',
   '11:막간 · 저수의 그림':'ch13_outside',
   '11:문 앞':'ch13_outside',
   '11:문 안':'ch13_infirmary',
