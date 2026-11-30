@@ -68,7 +68,8 @@ function fill(text){ if(TEST&&TEST.slots) return String(text).replace(/\{([^{}]+
 const BGK=[[/불|화염|불길/, 'fire'],[/강|물속|육수|나루|개울|둑/, 'river'],[/연회|술/, 'feast'],[/새벽|동틀/, 'dawn'],[/군막|막사|천막|막간|본영 안|처소/, 'tent'],[/궁|허도|대궐/, 'palace'],[/들|길|평원|백마|연진/, 'field'],[/싸움|전장|목책|토산|성벽|사다리|진지/, 'battlefield'],[/밤/, 'night']];
 /* 장면마다 따로 그린 배경. 장 번호(새 번호)와 장면 제목 → 그림 파일 이름 */
 const SCENEBG={ '1:3. 첫날 밤':'ch1_ditch_search', '1:6. 조(曹) 자 깃발':'ch1_cao_flag', '1:7. 책갈피':'ch1_road_back',
-  '2:2. 배급 줄의 덩치':'ch2_ration_line', '2:3. 지게':'ch2_earthwork', '4:1. 백 명':'ch5_drill', '4:3. 사다리':'ch5_ladder', '12:종점':'ch1_subway' };
+  '2:2. 배급 줄의 덩치':'ch2_ration_line', '2:3. 지게':'ch2_earthwork', '4:1. 백 명':'ch5_drill', '4:3. 사다리':'ch5_ladder', '12:종점':'ch1_subway',
+  '4:11. 백문루':'ch5_baimen', '5:1. 동쪽 문':'ch6_east_gate', '6:7. 누구의 군사인가':'ch7_lvbu_halt' };
 function bgOf(title,loc){ const sb=SCENEBG[S.ch+':'+(title||'')]; if(sb) return sb; const t=(title||'')+' '+(loc||''); for(const [re,k] of BGK) if(re.test(t)) return k; return 'camp'; }
 
 function run(){ const ev=MS_DATA[S.ch];
