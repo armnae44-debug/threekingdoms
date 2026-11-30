@@ -14790,7 +14790,7 @@ Object.assign(HERO86,{
   chengong:{hz:'陳宮',kr:'진궁',sub:'여포의 모사 · 공대'},
   liubei:{hz:'劉備',kr:'유비',sub:'예주목 · 현덕'}
 });
-const WIDE90={ lvbu_free:1, jono:1, wangsam:1, sochil:1 };   // 무기를 옆으로 넓게 든 그림은 폭 때문에 작아지지 않게
+const WIDE90={ lvbu_free:1, jono:1, wangsam:1, sochil:1, dianwei:1 };   // 무기를 옆으로 넓게 든 그림은 폭 때문에 작아지지 않게
 Object.assign(SIZE90,{ lvbu:104, lvbu_free:104, jono:106, wangsam:99, sochil:91, liubei:94, chengong:94, xunyou:93, guojia:93 });
 
 /* ==========================================================
@@ -17360,7 +17360,8 @@ function formHTML120(){
 
   /* ---------- 사건 그림 ---------- */
   const EV=[
-    {ch:4,  on:'그가 나를 알아봤다', off:'몇이 쓰러졌는지는', img:'ev_dianwei_gate'},          // 쌍극을 찾아 준 판만
+    {ch:4,  on:'전위의 넓은 등이 문간을 다 가린다', off:'조조가 빠져나갈 길은 아직 열려', img:'ev_dianwei_gate'},   // 극을 미리 되찾은 판
+    {ch:4,  on:'극을 쥔 그가 문간을 다시 막아선다', off:'극을 쥔 그가 문간을 다시 막아선다', img:'ev_dianwei_gate'},   // 극을 가져다준 판
     {ch:7,  on:'문추의 손에서 고삐가 풀렸다', off:'문추가 죽었다는 고함이 들판에', img:'ev_wenchou'},
     {ch:9,  on:'그 틈에서 창날이 튀어나왔다', off:'구멍에서 나온 하나가', img:'ev_tunnel'},
     {ch:9,  on:'굴이 도랑으로 뚫렸다', off:'굴이 도랑으로 뚫렸다', img:'ev_tunnel'},
