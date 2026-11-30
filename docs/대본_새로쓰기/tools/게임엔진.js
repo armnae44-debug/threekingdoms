@@ -69,7 +69,12 @@ const BGK=[[/불|화염|불길/, 'fire'],[/강|물속|육수|나루|개울|둑/,
 /* 장면마다 따로 그린 배경. 장 번호(새 번호)와 장면 제목 → 그림 파일 이름 */
 const SCENEBG={ '1:3. 첫날 밤':'ch1_ditch_search', '1:6. 조(曹) 자 깃발':'ch1_cao_flag', '1:7. 책갈피':'ch1_road_back',
   '2:2. 배급 줄의 덩치':'ch2_ration_line', '2:3. 지게':'ch2_earthwork', '4:1. 백 명':'ch5_drill', '4:3. 사다리':'ch5_ladder', '12:종점':'ch1_subway',
-  '4:11. 백문루':'ch5_baimen', '5:1. 동쪽 문':'ch6_east_gate', '6:7. 누구의 군사인가':'ch7_lvbu_halt' };
+  '4:11. 백문루':'ch5_baimen', '5:1. 동쪽 문':'ch6_east_gate', '6:7. 누구의 군사인가':'ch7_lvbu_halt',
+  '2:9. 가벼운 자루':'ch2_tuntian', '2:12. 품 안의 종이':'ch2_sleepless', '4:14. 하비를 떠나기 전날 밤':'ch5_pot_night',
+  '5:5. 물 긷는 곳':'ch6_well_clash', '5:10. 승전의 밤':'ch6_victory_night',
+  '6:1. 백마를 떠나는 아침':'ch7_medic_morning', '6:6. 반격':'ch7_charge', '6:8. 관우의 군막 앞':'ch7_guanyu_pack', '6:5. 쓰러진 군기':'ch7_banner_fight', '6:8. 공을 아뢰는 자리':'ch7_merit',
+  '7:막간 · 원소군':'ch8_yuan_tosan', '8:바깥 진지':'ch9_outpost_retreat', '8:목책 위':'ch9_wall_guanyu', '8:막간 · 다른 손':'ch9_jushou_desk',
+  '10:두 번째 말뚝':'ch12_second_stakes', '11:아침':'ch13_covered', '11:삼백 명':'ch13_three_hundred', '12:갇힌 밤':'ch14_bound' };
 function bgOf(title,loc){ const sb=SCENEBG[S.ch+':'+(title||'')]; if(sb) return sb; const t=(title||'')+' '+(loc||''); for(const [re,k] of BGK) if(re.test(t)) return k; return 'camp'; }
 
 function run(){ const ev=MS_DATA[S.ch];
