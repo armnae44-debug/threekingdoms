@@ -17373,12 +17373,24 @@ function formHTML120(){
     {ch:13, on:'허리의 칼을 풀어 두 손으로 받쳐 들었다', off:'허리의 칼을 풀어 두 손으로 받쳐 들었다', img:'ev_zhanghe_sword'},   // 11장 문 앞
     {ch:8,  on:'나뭇조각을 집어 흙 위에', off:'유엽이 내민 손에 나뭇조각을 건넸다', img:'ev_sketch'},                // 7장 흙바닥 낙서
     {ch:12, on:'그 위로 말 한 필이 뛰어넘어 왔다', off:'창과 사람이 따로 진흙에 떨어졌다', img:'ev_lvbu_charge'},    // 10장 여포 돌입
-    {ch:7,  on:'문추의 손에서 고삐가 풀렸다', off:'문추가 죽었다는 고함이 들판에', img:'ev_wenchou'},
-    {ch:9,  on:'그 틈에서 창날이 튀어나왔다', off:'구멍에서 나온 하나가', img:'ev_tunnel'},
+    {ch:7,  on:'문추의 군기가 한 번 크게 흔들리더니', off:'문추의 군기가 한 번 크게 흔들리더니', img:'ev_wenchou'},
+    {ch:7,  on:'문추의 군기가 넘어가고', off:'문추의 군기가 넘어가고', img:'ev_wenchou'},
+    {ch:9,  on:'그 구멍에서 창날이 튀어나왔다', off:'그 구멍에서 창날이 튀어나왔다', img:'ev_tunnel'},
     {ch:9,  on:'굴이 도랑으로 뚫렸다', off:'굴이 도랑으로 뚫렸다', img:'ev_tunnel'},
-    {ch:12, on:'첫 충격에 흙이 튀었다', off:'발판이 무너지', img:'ev_wall_fall'},
+    {ch:12, on:'첫 충격에 흙이 튀었다', off:'발판이 기울자', img:'ev_wall_fall'},
     {ch:12, on:'불을 놓은 자들은 밖으로 빠지지 않고', off:'불을 더 놓았다', img:'ev_wuchao_fire'},
-    {ch:14, on:'군막이 걷혔다', off:'바퀴 자국 위로', img:'ev_farewell'}
+    {ch:14, on:'군막이 걷혔다', off:'조노는 짐을 하나 더 밀어 넣고', img:'ev_farewell'},
+    /* 1~12장 그림 점검(11월 30일) */
+    {ch:2,  on:'나뭇가지로 흙바닥에 무게를 적고', off:'흙바닥의 숫자를 발로 문질러', img:'ev_numbers'},       // 2장 지렁이 같은 것
+    {ch:5,  on:'한때 조조를 버리고 여포에게 간 책사', off:'손을 거두고 길만 가리켰다', img:'ev_chengong'},      // 4장 진궁
+    {ch:6,  on:'관우가 상자에서 옷 한 벌을 꺼내', off:'내 소매는 겨우내', img:'ch6_gift'},                       // 5장 지급소
+    {ch:6,  on:'여포가 쪼그려 앉아 말의 앞다리를', off:'고개를 돌리던 여포와', img:'ch6_lvbu_stable'},          // 5장 마구간 앞
+    {ch:6,  on:'밝은 달빛 아래, 전위는', off:'그의 손이 어깨 너머 극 자루로', img:'ch6_dianwei_moon'},          // 5장 출정 전날 밤
+    {ch:6,  on:'연진에 닿아 하루를 기다렸는데', off:'연진에 닿아 하루를 기다렸는데', img:'ch6_torches_across'},  // 5장 연진 강가
+    {ch:9,  on:'차가운 흙에 귀를 대자', off:'귀를 떼고 일어섰다', img:'ev_listen'},                             // 8장 발밑
+    {ch:14, on:'조조가 원소의 본진에 들어오자', off:'우리 병사들이 그 깃발 아래서', img:'ev_flag_change'},      // 12장 승전
+    {ch:14, on:'술자리에서 가장 크게 웃는 사람은 허유', off:'아만이 웃고 있는데', img:'ev_xuyou_laugh'},       // 12장 승전의 잔치
+    {ch:14, on:'품의 책을 꺼내 맨 뒷장을 폈다', off:'품의 책을 꺼내 맨 뒷장을 폈다', img:'ev_lastpage'}         // 12장 맨 뒷장
   ];
   const BOOKEV={img:'ev_book', off:[]};   // 책을 펴서 글귀를 읽는 동안 띄우는 그림
   const st=document.createElement('style');
@@ -18348,8 +18360,104 @@ const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:
   '5:5. 물 긷는 곳':'ch6_well_clash', '5:10. 승전의 밤':'ch6_victory_night',
   '6:1. 백마를 떠나는 아침':'ch7_medic_morning', '6:6. 반격':'ch7_charge', '6:8. 관우의 군막 앞':'ch7_guanyu_pack', '6:5. 쓰러진 군기':'ch7_banner_fight', '6:8. 공을 아뢰는 자리':'ch7_merit',
   '7:막간 · 원소군':'ch8_yuan_tosan', '8:바깥 진지':'ch9_outpost_retreat', '8:목책 위':'ch9_wall_guanyu', '8:막간 · 다른 손':'ch9_jushou_desk',
-  '10:두 번째 말뚝':'ch12_second_stakes', '11:아침':'ch13_covered', '11:삼백 명':'ch13_three_hundred', '12:갇힌 밤':'ch14_bound' };
-function bgOf(title,loc){ const sb=SCENEBG[S.ch+':'+(title||'')]; if(sb) return sb; const t=(title||'')+' '+(loc||''); for(const [re,k] of BGK) if(re.test(t)) return k; return 'camp'; }
+  '10:두 번째 말뚝':'ch12_second_stakes', '11:아침':'ch13_covered', '11:삼백 명':'ch13_three_hundred', '12:갇힌 밤':'ch14_bound',
+  /* 1~12장 그림 점검(11월 30일): 그림이 없거나 맞지 않던 장면. 같은 제목이 여러 번 나오는 장면은 #순번 */
+  '2:1. 연주의 겨울':'ch3_camp',
+  '2:7. 목책':'ch2_palisade_work',
+  '2:13. 출정 전날 밤':'ch2_eve_march',
+  '3:1. 항복한 성':'ch4_surrender',
+  '4:2. 하비':'ch5_field',
+  '4:5. 이틀':'ch5_paddy',
+  '4:6. 짚기':'ch5_tent',
+  '4:7. 물':'ch5_river',
+  '4:8. 성 안':'ch5_flooded',
+  '4:9. 성문':'ch5_gate',
+  '4:10. 파수':'ch5_night',
+  '4:12. 진궁':'ch5_baimen',
+  '4:15. 막간 · 허도':'ch13_xuchang',
+  '5:2. 봄 배급':'ch6_spring_ration',
+  '5:4. 장료의 군막':'ch6_camp',
+  '5:8. 안량의 군기':'ch6_battlefield',
+  '5:11. 관우의 군막':'ch6_night2',
+  '6:2. 행렬과 수레':'ch7_cart_stuck',
+  '6:5. 말에서 내린 기병들':'ch7_battlefield',
+  '6:6. 문추':'ch7_battlefield',
+  '6:10. 길 위의 송별':'ch7_farewell',
+  '6:10. 병사들 곁으로':'ch7_battlefield2',
+  '6:막간 · 강동에서 온 소식':'ch7_envoy',
+  '7:4. 첫 돌을 기다리는 사람들':'ch8_catapult',
+  '7:막간 · 조조군 군사의 자리':'ch8_guojia_doc',
+  '8:도랑':'ch9_trench',
+  '8:원소군 본영':'ch9_jushou',
+  '8:마구간 앞':'ch9_stable',
+  '8:흙더미 셋':'ch9_council_mound',
+  '8:고시로 가는 길':'ch9_ford_ambush',
+  '9:본영 앞':'ch10_xuyou_arrive',
+  '9:군막 밖':'ch10_xuyou_night',
+  '9:원소의 군막':'ch10_yuan',
+  '9:저수의 막사':'ch12_yuan',
+  '9:본영 목책#1':'ch10_road',
+  '9:본영 목책#2':'ch12_wall',
+  '10:동쪽 목책':'ch12_wall',
+  '10:막간 · 같은 밤, 맞은편':'ch10_yuan',
+  '10:무너진 목책과 창고 앞':'ch12_assault',
+  '10:빈 진영':'ch12_decoy',
+  '10:내 진지#1':'ch12_wall',
+  '10:내 진지#2':'ch12_wall',
+  '10:내 진지#3':'ch12_flag',
+  '10:막간 · 마구간':'ch12_stable',
+  '10:막간 · 삽과 도끼':'ch12_yuan',
+  '10:가후의 군막':'ch12_jiaxu_tent',
+  '10:막간 · 오소가 습격받았다':'ch12_yuan',
+  '10:목책 위':'ch12_redsky',
+  '10:막간 · 서쪽 진지':'ch12_west',
+  '10:막간 · 같은 밤, 오소':'ch12_wuchao',
+  '10:내 진지 뒤':'ch12_second_stakes',
+  '10:막간 · 고람의 언덕':'ch12_hill',
+  '11:막간 · 북 세 통':'ch13_yuan_court',
+  '11:막간 · 추격대':'ch13_zhanghe_empty',
+  '11:닫힌 문 앞':'ch13_gate',
+  '11:문밖 · 장합의 행렬':'ch13_outside',
+  '11:막간 · 저수의 그림':'ch13_outside',
+  '11:문 앞':'ch13_outside',
+  '11:문 안':'ch13_infirmary',
+  '11:부대 천막 앞':'ch13_squad_tent',
+  '11:진류의 깃발':'ch13_fire',
+  '11:막간 · 저수의 아침':'ch10_yuan',
+  '11:막간 · 병부':'ch13_yuan_court',
+  '11:본영 문 앞':'ch14_base',
+  '11:장합':'ch13_surrender',
+  '11:떠나는 사람':'ch13_map_council',
+  '11:조평의 부대':'ch13_march_out',
+  '11:막간 · 허도':'ch13_xuchang',
+  '12:막간 · 강을 등진 본진':'ch14_yuan_retreat',
+  '12:새벽의 북문':'ch14_north_dawn',
+  '12:막간 · 나루':'ch14_ford',
+  '12:원소군 진영 입구':'ch14_yuan_gate',
+  '12:막간 · 마지막 부대':'ch14_ford_last',
+  '12:낮의 귀환':'ch14_battlefield2',
+  '12:치료소 앞':'ch13_infirmary',
+  '12:부대 천막':'ch14_base',
+  '12:아홉 이름':'ch14_nine_names',
+  '12:조조의 군막':'ch14_hall',
+  '12:큰 군막 앞':'ch14_retreat',
+  '12:승전':'ch14_retreat',
+  '12:저수의 죽간':'ch14_slip',
+  '12:공을 적다':'ch14_hall',
+  '12:승전의 잔치':'ch14_feast',
+  '12:조조의 군막 앞':'ch10_night',
+  '12:저수의 막사':'ch14_prison',
+  '12:천거':'ch14_hall',
+  '12:자네는 누군가':'ch14_hall',
+  '12:조 사마':'ch12_camp',
+  '12:빈 막사':'ch14_prison_empty',
+  '12:떠나는 날':'ch14_leave',
+  '12:맨 뒷장':'ch7_night',
+  '12:부대의 천막 · 밤':'ch12_camp',
+  '12:군의의 천막 앞':'ch14_medic_dawn',
+  '12:떠나는 날 · 본진':'ch14_camp_cao',
+  '12:후일담':'ch14_epilogue' };
+function bgOf(title,loc,idx){ let n=1; if(idx!==undefined){ const ev=MS_DATA[S.ch]; for(let j=0;j<idx;j++) if(ev[j].t==='scene'&&ev[j].title===title) n++; } const sb=SCENEBG[S.ch+':'+(title||'')+'#'+n]||SCENEBG[S.ch+':'+(title||'')]; if(sb) return sb; const t=(title||'')+' '+(loc||''); for(const [re,k] of BGK) if(re.test(t)) return k; return 'camp'; }
 
 function run(){ const ev=MS_DATA[S.ch];
   while(S.i<ev.length){
@@ -18365,7 +18473,7 @@ function run(){ const ev=MS_DATA[S.ch];
     S.i++;
     if(!ok(e)) continue;
     if(e.t==='page') continue;
-    if(e.t==='scene'){ game.save&&game.save(JSON.parse(JSON.stringify(Object.assign({},S,{i:idx})))); if(e.title){ return game.scene(bgOf(e.title,e.loc), e.title+(e.loc?'<br><small>'+e.loc+'</small>':''), run); } continue; }
+    if(e.t==='scene'){ game.save&&game.save(JSON.parse(JSON.stringify(Object.assign({},S,{i:idx})))); if(e.title){ return game.scene(bgOf(e.title,e.loc,idx), e.title+(e.loc?'<br><small>'+e.loc+'</small>':''), run); } continue; }
     if(e.t==='line'){
       let text=fill(e.text);
       if(e.who===''&&!e.book){ /* 이어지는 서술 문단은 한 화면에 모은다 */
@@ -18489,5 +18597,34 @@ dev75Go=function(r,c){
 
 </script>
 <!--MS_END-->
+<script>
+/* ==========================================================
+   v130 · 1~12장 그림 점검 반영 (11월 30일)
+   - 장면 중간에 장소가 바뀌는 줄(서술 줄 첫머리) → 배경. 장 번호는 옛 번호(state.chapter)
+   - 새 초상: 석두(갑옷 판, 2장 십장 장면은 갓 들어온 봇짐 판), 허저
+   ========================================================== */
+(function(){
+  const add=(ch,list)=>{ const L=TRIG96[ch]=TRIG96[ch]||[]; list.forEach(([h,k])=>{ const r=L.find(x=>x[0]===h); if(r) r[1]=k; else L.push([h,k]); }); };
+  add(2,[['배급을 하루 앞둔 밤, 옆 십인대에','ch2_side_gate'],['다음 순찰이 돌아오기까지 반 시진','ch2_storehouse_in'],
+         ['품에 넣고 샛문을 빠져나오자마자','ch2_side_gate'],['흙먼지만 뒤집어쓴 채 샛문으로','ch2_side_gate'],['조노는 새벽까지 붙들려 있다가','ch2_camp'],
+         ['해가 바뀌고 들어온 신병 하나가 훈련장에서','ch2_sochil_drill']]);
+  add(5,[['닷새째 밤, 성벽 밑 물 위로','ch5_rescue_night'],['포로들을 데리고 곧장 순유의 막사로','ch5_tent']]);
+  add(6,[['장료에게 가는 길에 마구간 앞을','ch4_stable'],['출전 채비를 마쳤다고 아뢰러','ch6_camp'],['관우를 따라 군막 안으로','ch6_tent'],['장료의 군막에 들어서니','ch6_tent']]);
+  add(7,[['잠시 뒤 군관 하나가 비탈을 따라','ch7_wagon_ambush']]);
+  add(8,[['밤이 되자 원소군이 수리를','ch8_tower_repair'],['이튿날 새벽, 밤새 기둥을 덧댄','ch8_camp']]);
+  Object.assign(NAME85,{'석두':'seokdu'});
+  Object.assign(PEOPLE101,{ seokdu:{n:'석두',hz:'石頭',fic:'이 게임에서 만든 인물이다. 연주 시절 십인대 편성 날 들어온 조원으로, 소칠 또래다. 말이 많고 배고프다는 소리를 입에 달고 산다. 고향 마을에서 박치기로 그를 이긴 사람이 없어 돌머리(石頭)라고 불렸다. 밤에 자주 나간다며 늘 문 쪽 자리를 쓴다.'} });
+  Object.assign(WIDE90,{ seokdu:1, seokdu_new:1, xuchu:1 });
+  Object.assign(SIZE90,{ seokdu:94, seokdu_new:94, xuchu:104, lvbu:112 });
+  const cand130=cand85;
+  cand85=function(dir,names){
+    if(dir==='portrait'){
+      try{ const loc=(document.getElementById('a74Location')||{}).textContent||'';
+        if((state.chapter||0)===2&&/십장/.test(loc)) names=names.flatMap(n=>n==='seokdu'?['seokdu_new','seokdu']:[n]); }catch(e){}
+    }
+    return cand130(dir,names);
+  };
+})();
+</script>
 </body>
 </html>
