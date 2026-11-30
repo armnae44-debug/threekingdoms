@@ -10,7 +10,7 @@
 | 종류 | 폴더 | 파일 이름 | 예 |
 |---|---|---|---|
 | 배경 | `assets/bg/` | `ch{장}_{배경키}.webp` (없으면 `{배경키}.webp`) | `ch1_ditch_day.webp` |
-| 초상 | `assets/portrait/` | `{인물키}.webp` (배경 투명, 무릎 위까지) | `jono.webp` |
+| 초상 | `assets/portrait/` | `{인물키}.webp` (배경 투명, 머리부터 발끝까지 전신) | `jono.webp` |
 | 음악 | `assets/bgm/` | `{곡이름}.ogg` / `.m4a` / `.mp3` | `title.m4a` |
 
 ### 지금 들어 있는 것
