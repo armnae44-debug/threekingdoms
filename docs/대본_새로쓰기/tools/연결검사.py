@@ -104,7 +104,7 @@ def main():
                 continue
             for p in re.finditer(r"\[" + STR + r"\s*,\s*" + STR + r"\]", lst):
                 trig.append((int(cm.group(1)), p.group(1), p.group(2)))
-    for am in re.finditer(r"addT\((\d+)\s*,\s*\[", src):
+    for am in re.finditer(r"\badd(?:T)?\((\d+)\s*,\s*\[", src):
         lst = block(src, am.end() - 1)
         for p in re.finditer(r"\[" + STR + r"\s*,\s*" + STR + r"\]", lst):
             trig.append((int(am.group(1)), p.group(1), p.group(2)))
