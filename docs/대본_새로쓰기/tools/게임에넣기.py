@@ -113,6 +113,9 @@ def main():
     assert NEW_WAKE in html, "시작 화면 연결 자리를 못 찾았다"
     HTML.write_text(html, encoding="utf-8")
     print("index.html 갱신:", len(block) // 1024, "KB")
+    sys.path.insert(0, str(T))
+    import 연결검사
+    연결검사.main()
 
 
 if __name__ == "__main__":
