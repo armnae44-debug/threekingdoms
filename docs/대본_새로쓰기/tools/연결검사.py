@@ -117,6 +117,11 @@ def main():
         seen.add((old, head))
         if not find(OLD_NEW[old], head):
             probs.append(f"{OLD_NEW[old]}장 장면 중간 배경({k}): '{head}' 문장을 원고에서 못 찾는다")
+        have_bg = {p.stem for p in BG.glob("*.webp")}
+        alias = dict(re.findall(r"(ch\d+_\w+):'(ch\d+_\w+)'", src[src.find("const BGALIAS96"):]))
+        cands = [f"ch{old}_{k}", k]
+        if not any(c in have_bg or alias.get(c) in have_bg for c in cands) and not re.search(r"\b" + re.escape(k) + r"\s*:\s*BG\.", src):
+            probs.append(f"{OLD_NEW[old]}장 장면 중간 배경 '{head}': 그림 {k} 를 찾을 수 없다")
 
     evs = []
     m = re.search(r"const EV\s*=\s*\[", src)

@@ -14897,16 +14897,10 @@ Object.assign(BG,{ hill:BG.field, vista:BG.night, catapult:BG.camp, workshop:BG.
 
 /* 한 장면 안에서 장소가 바뀌는 줄 (서술 줄의 첫머리) */
 const TRIG96={
-  8:[['처음에는 적진의 끝을 찾아보려','vista'],['나도 적진에서 눈을 떼고','camp'],
-     ['그날 밤 우리 부대는 출격하지 않았다','raid'],['동이 트기 전에 나는 입구 밖으로','camp'],
-     ['발석거를 처음 본 것은','workshop'],['사흘 뒤, 발석거들이 진지 안으로','catapult'],
-     ['그날 오후 조홍이 나를 불렀다','workshop'],['그날 밤 유엽과 그림을 다시 펼쳤다','workshop'],
-     ['나는 입구로 달려갔다','raid'],['부대로 돌아가니 조노가 내 창을','camp'],['다음 날 어둠이 내리자 진영을 나섰다','raid'],
-     ['아침 작업장으로 갔다','workshop'],['시험장의 일은 장인들이 맡았다','camp'],
-     ['조공은 시험에 쓰고 남은 돌을','workshop'],['그날 밤 병기가 옮겨졌다','catapult'],
-     ['왕삼은 새 병기가 오는지부터','camp'],['마지막 두 대의 시험이 끝난 밤','catapult'],
-     ['유엽은 군막보다 그 곁에','workshop'],['적진에도 불이 켜졌다','vista']],
-  9:[['그날 밤 목책 위에서 그것을 봤다','wall_fire']]
+  8:[['사흘 뒤, 발석거들이 진지 안으로','catapult'],
+     ['그날 오후 조홍이 나를 불렀다','workshop'],['부대로 돌아가니 조노가 내 창을','camp'],
+     ['아침 작업장으로 갔다','workshop'],['그날 밤 병기가 옮겨졌다','catapult'],['적진에도 불이 켜졌다','vista']],
+  9:[]
 };
 let trig96=false;
 const say96=say;
@@ -16929,28 +16923,19 @@ ch2_road100=function(cb){
   Object.assign(BG,{ workshop_old:BG.camp, catapult_night:BG.night, camp_cao:BG.camp });
   Object.assign(BGM85,{ ch8_workshop_old:'byeokryeok', ch8_catapult_night:'byeokryeok' });
   const T8=TRIG96[8]||[]; const setT=(head,k)=>{ const r=T8.find(x=>x[0]===head); if(r) r[1]=k; else T8.push([head,k]); };
-  setT('발석거를 처음 본 것은','workshop_old');      // 아직 추를 달기 전, 줄을 당기는 틀
   setT('그날 오후 조홍이 나를 불렀다','workshop_old');
-  setT('그날 밤 유엽과 그림을 다시 펼쳤다','tent');    // 밤, 군막 안에서 그림을 다시 편다
   setT('그날 밤 병기가 옮겨졌다','catapult_night');
   setT('아침 사격이 시작되자','catapult');
-  setT('마지막 두 대의 시험이 끝난 밤','catapult_night');
-  setT('세 대가 자리를 잡고도','catapult');
   TRIG96[8]=T8;
   /* 밤에 일어난 일을 낮 그림 위에 쓰던 자리 */
   const addT=(ch,list)=>{ const L=TRIG96[ch]=TRIG96[ch]||[]; list.forEach(([h,k])=>{ const r=L.find(x=>x[0]===h); if(r) r[1]=k; else L.push([h,k]); }); };
   Object.assign(BGALIAS96,{ ch8_camp_night:'ch9_night', ch14_camp_night:'ch9_night' });
   Object.assign(BG,{ camp_night:BG.night });
-  addT(1,[['자정이 지나자 뼛속까지','ditch_night'],['셋째 날 밤에는 말발굽','ditch_night']]);
-  addT(4,[['그날 밤 전위는 여느 때처럼','night']]);
   Object.assign(BGALIAS96,{ ch2_night:'ch4_night' });
   addT(8,[['며칠 뒤, 원소군이 흙을 나르기','tosan_build']]);
   addT(9,[['천막 밖에서 기침 소리가 났다','guojia_visit']]);   // 8장 곽가가 찾아옴   // 7장 원소군의 흙산
-  addT(2,[['그날 밤, 소칠이 혼자 우는 소리가','night'],['여름 내내 소칠은 뒷줄에서','camp']]);
-  addT(5,[['백 명의 명부를 받은 날 밤','tent'],['그날 밤 명부에서 이름을 지웠다','tent'],['그날 밤, 막사 바닥에 사수를','tent'],['그날 밤 조노가 모닥불 앞에','night'],['그날 밤, 조노가 내 옆에 와 앉았다','night']]);
-  addT(6,[['그날 밤 진영 동쪽이 소란스러웠다','night'],['그날 밤 왕삼은 등을 대고','night'],['그날 밤 조노는 술 한 동이를','night'],['출정 전야라 불을 일찍 껐다','night'],['아침에 가후가 조공의 군막으로','camp']]);
-  addT(8,[['그날 밤에도 작업장에서는 망치 소리','camp_night'],['동이 트자 목책에 올라갔다','camp'],['그날 밤 조노의 기침이 길었다','camp_night']]);
-  addT(14,[['그날 밤, 장오가 이석의 다리를','camp_night'],['수색대가 마지막으로 돌아왔을 때는 횃불을','camp_night'],['나는 부장에게 수색대 명부를 넘기고','hall']]);
+  addT(6,[['그날 밤 조노는 술 한 동이를','night']]);
+  addT(8,[['동이 트자 목책에 올라갔다','camp']]);
   /* 12장 B: 깃발을 바꿔 단 뒤의 원소 본진 */
   Object.assign(BGALIAS96,{ ch14_camp_cao:'ch14_camp' });
 
@@ -17330,8 +17315,30 @@ function formHTML120(){
   fixS(C67_DATA,'6A',e=>e.bg==='night'&&e.location==='관우의 숙소','night2');
   { let n=0; (C67_DATA['6B']||[]).forEach(e=>{ if(e.type==='scene'&&e.bg==='night'&&e.location==='관우의 숙소'&&++n===2) e.bg='night2'; }); }
   const addT=(ch,list)=>{ const L=TRIG96[ch]=TRIG96[ch]||[]; list.forEach(([h,k])=>{ const r=L.find(x=>x[0]===h); if(r) r[1]=k; else L.push([h,k]); }); };
-  addT(14,[['큰 군막 앞에 새로운 부대가 모이고 있었다','battlefield2']]);
-  addT(9,[['다음 날 아침 장부가 돌아왔다','tent2']]);
+
+  /* v133: 원고를 새로 쓰며 끊긴 장면 중간 배경을 지금 원고 문장에 다시 붙임 (옛 장 번호) */
+  addT(1,[['밤새 눈을 뜨고 말발굽 소리에','ditch_night'],['새벽에 조노가 몸을 일으키는','ditch_dawn'],['못 참겠어. 도랑물을 퍼 마신 그날 밤부터','ditch_night'],['도랑 밖으로 기어 나오자','cao_flag']]);
+  addT(2,[['봄이 와도 조조와 여포는','ch2_camp_spring'],['그날 밤 수레 밑에 누워','night'],['여름엔 흙을 나르고 가을엔','ch2_camp_autumn'],
+          ['그날 밤 화톳불에 빗을','night'],['그날 저녁 쉬는 참에 소칠을','ch2_camp_dusk'],['사흘째 밤, 물지게를 내려놓고','night'],['여름 끝 무렵, 조조가 낙양에서','camp'],['며칠 뒤 배급날','ch2_ration_line'],
+          ['그날 밤 품의 책을 꺼내 맨 뒷장','night'],['열하루째에 보인 허도는','ch2_field'],['들어가고 나가는 수레를 세어 보니','ch3_store'],
+          ['배급을 하루 앞둔 밤','ch2_side_gate'],['다음 순찰이 돌아오기까지 반 시진','ch2_storehouse_in'],['품에 넣고 샛문을 빠져나오자마자','ch2_side_gate'],['흙먼지만 뒤집어쓴 채 샛문으로','ch2_side_gate']]);
+  addT(4,[['책대로라면 지금쯤 전위는 문간을','fire'],['극은 대장간 뒤 장작더미 밑에 있다','camp'],['전위 막사 앞부터 가 보니','camp'],['전위는 대답 대신 막사로 걸어가','smithy'],['전위는 극을 어깨에 걸친 채 막사로','camp'],
+          ['책에서 조조의 말은 그 밤','stable'],['해가 완전히 지기 직전','ch2_camp_dusk']]);
+  addT(5,[['그날 밤, 새 명부를 펴 놓고','tent'],['그날 밤, 앞 권에서 읽은 하비 싸움','tent'],['그날 밤 막사에서 장부를 정리하는데','tent'],['둘째 날 밤, 모닥불 앞에서 조노가','night'],
+          ['닷새째 밤, 성벽 밑 물 위로','rescue_night']]);
+  addT(6,[['그날 밤 조조는 장수를 위해 잔치를','night'],['그날 밤 여섯 해째 품고 다닌 책을','night'],['그날 밤 왕삼은 첫 불침번을','night']]);
+  addT(7,[['먼지 속에서 원소군 기병이 쏟아져 나왔다','wagon_ambush']]);
+  addT(8,[['적진이 들어선 첫날','vista'],['그날 밤 우리 부대는 출격하지 않고','raid'],['그날 밤 조노는 기침 때문에','camp_night'],
+          ['밤이 되자 원소군이 수리를 시작했다','tower_repair'],['이튿날 새벽, 밤새 기둥을 덧댄','camp'],['이튿날 교대를 마치고 작업장으로','workshop'],
+          ['그날 오후, 내가 작업장에 있는 사이','workshop'],['그날 밤 어두워지자 왕삼과 둘이','camp_night'],['이튿날 교대를 마치자마자 작업장으로','workshop'],
+          ['그날 오후, 적의 작업장에 목재가','camp'],['그날 밤 유엽과 그림을 다시 펼치고','tent'],['다음 날 밤 적진에 불이 났을 때도','workshop'],['입구로 달려가 보니 내 자리에는','raid'],
+          ['다음 날 어둠이 내리자 부대를 이끌고','raid'],['다음 날 아침 작업장으로 갔다','workshop'],['그날 밤부터 적은 남은 망루의 위층을','tower_repair']]);
+  addT(9,[['그날 밤 목책 위에서 원소 진영 앞에 불길','wall_fire'],['그날 밤늦게 장료의 막사 앞을','tent'],['다음 날 조조는 여포 대신 장료를','council_mound'],
+          ['수레 타는 연기가 멀리서도 보였다','field'],['내 부대가 마지막에 빠졌','outpost_retreat']]);
+  addT(10,[['창고에서 꺼낸 원소군 깃발은','depart'],['그 밤 본영은 잠들지 않았다','depart'],['책에서 이 밤의 장합은','road'],['책에서는 둘이 본영을 뚫지 못한 뒤','ch12_wall']]);
+  addT(12,[['창고 앞에 닿았을 때','store']]);
+  addT(13,[['들것이 움직이기 시작했을 때 장합이','sword'],['조노가 방패병을 하나 더 불러','outside']]);
+  addT(14,[['입구를 지키던 원소군이 끝내 물러났다','breach'],['큰 군막 앞에 새 부대가 모이고','battlefield2']]);
 
   /* ---------- 단역 초상 ---------- */
   const GEN={ '군관':'officer','문 안의 군관':'officer','강가에서 온 군관':'officer','공병 군관':'officer','방패병 십장':'officer','십장':'officer',
@@ -18357,13 +18364,17 @@ function fill(text){ if(TEST&&TEST.slots) return String(text).replace(/\{([^{}]+
 const BGK=[[/불|화염|불길/, 'fire'],[/강|물속|육수|나루|개울|둑/, 'river'],[/연회|술/, 'feast'],[/새벽|동틀/, 'dawn'],[/군막|막사|천막|막간|본영 안|처소/, 'tent'],[/궁|허도|대궐/, 'palace'],[/들|길|평원|백마|연진/, 'field'],[/싸움|전장|목책|토산|성벽|사다리|진지/, 'battlefield'],[/밤/, 'night']];
 /* 장면마다 따로 그린 배경. 장 번호(새 번호)와 장면 제목 → 그림 파일 이름 */
 const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:5. 땅 밑의 물길':'ch1_ditch_dawn', '6:3. 연진 남쪽 언덕':'ch7_hill',
-  '1:3. 첫날 밤':'ch1_ditch_search', '1:6. 조(曹) 자 깃발':'ch1_cao_flag', '1:7. 책갈피':'ch1_road_back',
+  '2:4. 빗':'ch2_ration_line', '2:5. 소칠':'ch2_sochil_drill', '2:6. 십장':'ch2_camp_autumn',
+  '3:10. 모닥불':'ch4_campfire', '4:4. 순유의 막사':'ch3_tent',
+  '7:2. 벽력':'ch8_workshop_old', '8:발밑':'ch9_wall', '8:조조의 군막':'ch9_tent2',
+  '10:새벽':'ch14_dawn', '11:함께 나가는 길':'ch14_tent', '12:원소의 본진 앞':'ch14_battlefield',
+  '1:3. 첫날 밤':'ch1_ditch_search', '1:6. 조(曹) 자 깃발':'ch1_ditch_dawn', '1:7. 책갈피':'ch1_road_back',
   '2:2. 배급 줄의 덩치':'ch2_ration_line', '2:3. 지게':'ch2_earthwork', '4:1. 백 명':'ch5_drill', '4:3. 사다리':'ch5_ladder', '12:종점':'ch1_subway',
   '4:11. 백문루':'ch5_baimen', '5:1. 동쪽 문':'ch6_east_gate', '6:7. 누구의 군사인가':'ch7_lvbu_halt',
   '2:9. 가벼운 자루':'ch2_tuntian', '2:12. 품 안의 종이':'ch2_sleepless', '4:14. 하비를 떠나기 전날 밤':'ch5_pot_night',
   '5:5. 물 긷는 곳':'ch6_well_clash', '5:10. 승전의 밤':'ch6_victory_night',
   '6:1. 백마를 떠나는 아침':'ch7_medic_morning', '6:6. 반격':'ch7_charge', '6:8. 관우의 군막 앞':'ch7_guanyu_pack', '6:5. 쓰러진 군기':'ch7_banner_fight', '6:8. 공을 아뢰는 자리':'ch7_merit',
-  '7:막간 · 원소군':'ch8_yuan_tosan', '8:바깥 진지':'ch9_outpost_retreat', '8:목책 위':'ch9_wall_guanyu', '8:막간 · 다른 손':'ch9_jushou_desk',
+  '7:막간 · 원소군':'ch8_yuan_tosan', '8:바깥 진지':'ch9_battlefield', '8:목책 위':'ch9_wall_guanyu', '8:막간 · 다른 손':'ch9_jushou_desk',
   '10:두 번째 말뚝':'ch12_second_stakes', '11:아침':'ch13_covered', '11:삼백 명':'ch13_three_hundred', '12:갇힌 밤':'ch14_bound',
   /* 1~12장 그림 점검(11월 30일): 그림이 없거나 맞지 않던 장면. 같은 제목이 여러 번 나오는 장면은 #순번 */
   '2:1. 연주의 겨울':'ch3_camp',
@@ -18399,7 +18410,7 @@ const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:
   '9:본영 앞':'ch10_xuyou_arrive',
   '9:군막 밖':'ch10_xuyou_night',
   '9:원소의 군막':'ch10_yuan',
-  '9:저수의 막사':'ch12_yuan',
+  '9:저수의 막사':'ch11_tent',
   '9:본영 목책#1':'ch10_road',
   '9:본영 목책#2':'ch12_wall',
   '10:동쪽 목책':'ch12_wall',
@@ -18410,7 +18421,7 @@ const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:
   '10:내 진지#2':'ch12_wall',
   '10:내 진지#3':'ch12_flag',
   '10:막간 · 마구간':'ch12_stable',
-  '10:막간 · 삽과 도끼':'ch12_yuan',
+  '10:막간 · 삽과 도끼':'ch8_night',
   '10:가후의 군막':'ch12_jiaxu_tent',
   '10:막간 · 오소가 습격받았다':'ch12_yuan',
   '10:목책 위':'ch12_redsky',
@@ -18441,9 +18452,9 @@ const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:
   '12:막간 · 마지막 부대':'ch14_ford_last',
   '12:낮의 귀환':'ch14_battlefield2',
   '12:치료소 앞':'ch13_infirmary',
-  '12:부대 천막':'ch14_base',
+  '12:부대 천막':'ch14_camp',
   '12:아홉 이름':'ch14_nine_names',
-  '12:조조의 군막':'ch14_hall',
+  '12:조조의 군막':'ch14_hall_day',
   '12:큰 군막 앞':'ch14_retreat',
   '12:승전':'ch14_retreat',
   '12:저수의 죽간':'ch14_slip',
