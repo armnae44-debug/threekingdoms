@@ -14903,12 +14903,15 @@ const TRIG96={
   9:[]
 };
 let trig96=false;
+/* 원고 재생기가 서술 문단을 한 화면에 묶을 때, 배경이 바뀌는 문단 앞에서 끊게 한다 */
+function MS_BREAK(text){ try{ const L=TRIG96[state.chapter]||[]; const t=String(text||'').replace(/<[^>]*>/g,'').trim(); return L.some(([h])=>t.startsWith(h)); }catch(e){ return false; } }
 const say96=say;
 say=function(who,text){
   try{
     if(!String(who||'').trim()){
       const list=TRIG96[state.chapter];
-      if(list){ const t=String(text||'').replace(/<[^>]*>/g,'').trim(); for(const [h,k] of list){ if(t.startsWith(h)||t.includes('\n\n'+h)){   /* 이어진 서술 문단이 한 화면에 묶여도 잡는다 */ trig96=true; try{ setBg(k); } finally{ trig96=false; } break; } } }
+      if(list){ const t=String(text||'').replace(/<[^>]*>/g,'').trim(); let best=null, bp=-1; for(const [h,k] of list){ const p=t.startsWith(h)?0:t.indexOf('\n\n'+h); if(p>bp){ bp=p; best=k; } }   /* 한 화면에 문단이 여럿이면 맨 뒤 문단의 배경을 쓴다(다음 화면까지 이어지므로) */
+        if(best!==null){ trig96=true; try{ setBg(best); } finally{ trig96=false; } } }
     }
   }catch(e){}
   return say96.apply(this,arguments);
@@ -17362,6 +17365,38 @@ function formHTML120(){
   addT(14,[['막사를 나와 조조의 군막으로 갔다','hall'],['목책에 등을 대고 앉았다. 흔들림은','ch12_wall'],['이튿날 전만과 함께 조조 앞에','hall'],['이튿날 전위와 함께 조조 앞에','hall'],
            ['천막 밖으로 나오자 목책 곁에 여포가','ch12_wall'],['천막에 들어가 자리에 누웠다가','tent']]);
 
+  /* v135: 모든 갈래 계산에서 앞 갈래 그림이 남던 자리 */
+  addT(2,[['군수 창고에서 장부 베낄 사람을','camp'],['조노를 앞세워 창고 인부들과','camp']]);
+  addT(4,[['막사로 돌아가 조원들을 불러 모았다','camp'],['첫날 봐 둔 서쪽 담 길을','camp'],['해가 질 때까지 막사 앞에 앉아','camp'],['갑옷을 벗는 놈은 하나도 없었다','night'],['길만 외우게 했지, 갑옷은','night']]);
+  addT(5,[['왕삼과 조노한테만은 끝내','drill'],['강가에서 성 쪽으로 난 길을','paddy'],['마을 넷을 돌았는데','paddy'],['마을 어귀의 노인들은','paddy'],['포로 막사에서 소칠이 성 안에서','tent']]);
+  addT(6,[['이튿날 아침, 진흙투성이 전령이','camp']]);
+  addT(8,[['병사들은 해가 진 뒤 갈석 대신','camp'],['그 길목을 내려다보는 망루는','camp_night'],['병사들이 눕는 걸 보고 작업장으로','workshop'],['두 번째 야습에서 기병들은','raid'],
+          ['며칠 뒤, 유엽이 조홍에게 사람을','workshop'],['나도 부대로 돌아가 교대를 다시','camp'],['나는 계속 부대를 맡았다','camp']]);
+  addT(9,[['비단을 들고 조홍에게 먼저 갔더니','tent'],['등잔불에 비단 모서리를 댔는데','tent'],['그날 밤 왕삼이 여포의 마구간 앞에서','tent'],['재를 긁어모아 흙에 묻고','camp'],['장오가 기다리고 있어서 편지를','camp']]);
+  addT(10,[['목책 아래로 조홍이 지나가고 있었다. 내가','road'],['여포가 안장을 끌어와 말 등에','ch11_stable'],['여포가 안장에서 손을 떼고 나를','ch11_stable'],['여포는 나를 보지도 않고 말했다','ch11_stable'],['여포가 떠나는 쪽을 본 채로','ch11_stable']]);
+  addT(8,[['토산의 흙더미는 그대로 남고','catapult']]);
+  addT(10,[['말에 오르려던 조조가 조홍을 불렀다','road']]);
+  addT(12,[['창고 앞에 돌아가니 왕삼이','store']]);
+  addT(14,[['날이 희부옇게 밝을 무렵 책을 다시','dawn'],['다음 날부터 내 곁에 허도에서','base']]);
+
+  /* v136: 전체 재검토(모든 갈래 계산)에서 찾은 자리 */
+  addT(2,[['저녁 죽이 날마다 묽어져','camp'],['저녁밥을 받기 전, 물을 길으러','camp'],['그날 밤 장부 여백의 석 달','night'],['그날 밤 적어 둔 무게를 산가지로','night'],['이튿날 아침, 솥 앞에 모인 조원들에게','camp'],
+          ['해가 진 뒤에도 횃불을 켜고 말뚝을','night'],['그날 밤 명부에서 석두','night'],['그날 저녁 솥 바닥을 긁는 소리','camp'],['새벽에 성 밖 거름 구덩이 옆에서','ch2_field'],['사흘째 밤, 조노가 그날 내가 맡긴','night']]);
+  addT(4,[['목책을 세우고 우물을 파는 며칠','camp'],['이레째 밤, 조노와 순찰을 돌다','night'],['그날 밤 막사 구석에 누워 완성 대목','night'],['두 필에 안장을 얹어 조앙의 막사 뒤','camp'],
+          ['막사 앞 호위병한테 몇 번이나 사정한','camp'],['막사를 나오자 다리가 풀렸다','camp'],['우리 막사로 돌아오니 왕삼이 솥에','camp']]);
+  addT(5,[['부상자 막사에서 그 가운데 셋을','tent'],['한 달째 되던 밤','night'],['막사로 돌아오자마자 왕삼과 조노와','camp'],['그날 저녁, 사다리를 손보던 병사들이','camp']]);
+  addT(7,[['성문 쪽에서는 백마 사람들이 쏟아져','ch7_field']]);
+  addT(8,[['유엽이 판을 내 쪽으로 밀었다','tent'],['저녁을 먹으러 가는 길에 전','camp']]);
+  addT(9,[['뒷장 두 장을 떼어 옷 속에 넣고','tent2']]);
+  addT(12,[['물러나는 길에 치료소를 들여다봤다','ch12_camp'],['치료소에 들르자 왕삼이 부은 발목','ch12_camp'],['진지로 돌아오는 길 내내 첫마디를','ch12_wall']]);
+  addT(13,[['조조의 군막에서 사자가 장합의 글을','ch13_tent'],['사자를 동쪽 진지 포로들의 천막으로','three_hundred'],['조조가 먼저 군막을 나서고 관우가 뒤따랐다','farewell'],
+           ['다리를 끌던 병사들에게 본영에 남으라고','squad_tent'],['오늘 내 부대에서 창을 들 수 있는 병사는','squad_tent'],['아침에 순유의 군관이 구하러 간 천막','squad_tent'],
+           ['누구부터 볼지 천막 앞에서 잠깐 섰다','squad_tent'],['마구간 앞에서 기병 부장이 발굽과','march_out']]);
+  addT(8,[['어느 저녁에는 왕삼이 내 몫의 밥을','workshop']]);
+  addT(12,[['천막에서 죽을 받았는데, 내 숟가락이','dawn']]);
+  addT(13,[['기병 부장과 보병 군관이 나를 기다리고','ch13_tent']]);
+  addT(14,[['군막을 나와 왕삼에게 전했다','tent'],['치료소에 가자 장합군 병사 하나가','ch13_infirmary']]);
+
   /* ---------- 단역 초상 ---------- */
   const GEN={ '군관':'officer','문 안의 군관':'officer','강가에서 온 군관':'officer','공병 군관':'officer','방패병 십장':'officer','십장':'officer',
     '병사':'soldier','병졸':'soldier','초병':'soldier','경비병':'soldier','보초':'soldier','호위':'soldier','순찰병':'soldier','고참':'soldier','노병':'soldier','공병':'soldier',
@@ -18387,7 +18422,7 @@ const BGK=[[/불|화염|불길/, 'fire'],[/강|물속|육수|나루|개울|둑/,
 /* 장면마다 따로 그린 배경. 장 번호(새 번호)와 장면 제목 → 그림 파일 이름 */
 const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:5. 땅 밑의 물길':'ch1_ditch_dawn', '6:3. 연진 남쪽 언덕':'ch7_hill',
   '2:4. 빗':'ch2_ration_line', '2:8. 지렁이 같은 것':'ch2_camp_dusk', '2:6. 십장':'ch2_camp_autumn',
-  '3:10. 모닥불':'ch4_campfire', '5:12. 장료의 군막 앞':'ch6_night', '10:빈 군막':'ch12_decoy', '3:6. 새벽':'ch4_campfire', '6:7. 숙영지':'ch7_night', '4:4. 순유의 막사':'ch3_tent',
+  '3:10. 모닥불':'ch4_campfire', '6:11. 철단':'ch7_medic_morning', '5:7. 백마 성 밖':'ch6_battlefield', '5:12. 장료의 군막 앞':'ch6_night', '10:빈 군막':'ch12_decoy', '3:6. 새벽':'ch4_campfire', '6:7. 숙영지':'ch7_night', '4:4. 순유의 막사':'ch3_tent',
   '7:2. 벽력':'ch8_workshop_old', '8:발밑':'ch9_night',
  '12:원소의 본진 앞':'ch14_battlefield',
   '1:3. 첫날 밤':'ch1_ditch_search', '1:6. 조(曹) 자 깃발':'ch1_ditch_dawn', '1:7. 책갈피':'ch1_road_back',
@@ -18514,7 +18549,7 @@ function run(){ const ev=MS_DATA[S.ch];
     if(e.t==='line'){
       let text=fill(e.text);
       if(e.who===''&&!e.book){ /* 이어지는 서술 문단은 한 화면에 모은다 */
-        let n=0; while(S.i<ev.length&&n<2){ if((S.loop&&S.i===S.loop.end)||(S.again&&S.i===S.again.at)) break; const f=ev[S.i]; if(f.t!=='line'||f.who!==''||f.book) break; if(!ok(f)){ S.i++; continue; } text+='\n\n'+fill(f.text); S.i++; n++; }
+        let n=0; while(S.i<ev.length&&n<2){ if((S.loop&&S.i===S.loop.end)||(S.again&&S.i===S.again.at)) break; const f=ev[S.i]; if(f.t!=='line'||f.who!==''||f.book) break; if(typeof MS_BREAK==='function'&&MS_BREAK(f.text)) break;   /* 배경이 바뀌는 문단은 새 화면에서 시작한다 */ if(!ok(f)){ S.i++; continue; } text+='\n\n'+fill(f.text); S.i++; n++; }
       }
       if(e.book){ return game.say('', '<span class="msBook">'+text+'</span>', run, 'book'); }
       return game.say(e.who, text, run);

@@ -69,7 +69,7 @@ const BGK=[[/불|화염|불길/, 'fire'],[/강|물속|육수|나루|개울|둑/,
 /* 장면마다 따로 그린 배경. 장 번호(새 번호)와 장면 제목 → 그림 파일 이름 */
 const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:5. 땅 밑의 물길':'ch1_ditch_dawn', '6:3. 연진 남쪽 언덕':'ch7_hill',
   '2:4. 빗':'ch2_ration_line', '2:8. 지렁이 같은 것':'ch2_camp_dusk', '2:6. 십장':'ch2_camp_autumn',
-  '3:10. 모닥불':'ch4_campfire', '5:12. 장료의 군막 앞':'ch6_night', '10:빈 군막':'ch12_decoy', '3:6. 새벽':'ch4_campfire', '6:7. 숙영지':'ch7_night', '4:4. 순유의 막사':'ch3_tent',
+  '3:10. 모닥불':'ch4_campfire', '6:11. 철단':'ch7_medic_morning', '5:7. 백마 성 밖':'ch6_battlefield', '5:12. 장료의 군막 앞':'ch6_night', '10:빈 군막':'ch12_decoy', '3:6. 새벽':'ch4_campfire', '6:7. 숙영지':'ch7_night', '4:4. 순유의 막사':'ch3_tent',
   '7:2. 벽력':'ch8_workshop_old', '8:발밑':'ch9_night',
  '12:원소의 본진 앞':'ch14_battlefield',
   '1:3. 첫날 밤':'ch1_ditch_search', '1:6. 조(曹) 자 깃발':'ch1_ditch_dawn', '1:7. 책갈피':'ch1_road_back',
@@ -196,7 +196,7 @@ function run(){ const ev=MS_DATA[S.ch];
     if(e.t==='line'){
       let text=fill(e.text);
       if(e.who===''&&!e.book){ /* 이어지는 서술 문단은 한 화면에 모은다 */
-        let n=0; while(S.i<ev.length&&n<2){ if((S.loop&&S.i===S.loop.end)||(S.again&&S.i===S.again.at)) break; const f=ev[S.i]; if(f.t!=='line'||f.who!==''||f.book) break; if(!ok(f)){ S.i++; continue; } text+='\n\n'+fill(f.text); S.i++; n++; }
+        let n=0; while(S.i<ev.length&&n<2){ if((S.loop&&S.i===S.loop.end)||(S.again&&S.i===S.again.at)) break; const f=ev[S.i]; if(f.t!=='line'||f.who!==''||f.book) break; if(typeof MS_BREAK==='function'&&MS_BREAK(f.text)) break;   /* 배경이 바뀌는 문단은 새 화면에서 시작한다 */ if(!ok(f)){ S.i++; continue; } text+='\n\n'+fill(f.text); S.i++; n++; }
       }
       if(e.book){ return game.say('', '<span class="msBook">'+text+'</span>', run, 'book'); }
       return game.say(e.who, text, run);
