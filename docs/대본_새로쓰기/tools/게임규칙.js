@@ -255,6 +255,7 @@ function on(ch,key,val,R){
     case '8:gjLend=give': F.gjNoVisit8=true; R.rec('gjLedger'); break;
     case '8:gjLend=tear': F.gjNoVisit8=true; break;
     case '9:a10_warn=name': case '9:b11_warn=name': R.rec('zhanghe'); break;
+    case '10:lvgate=test': R.rec('lvTest'); break;   /* 여포에게 조조의 시험이라고 말한 판: 여포가 조조 앞에서 꺼내 의심 1칸 */
     case '11:vouch=neck': R.rec('neck'); break;
     case '11:vouch=seen': R.rec('jiaxu'); break;
     case '12:plead2=sima': case '12:plead=sima': R.rec('sima'); break;
