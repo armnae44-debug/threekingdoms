@@ -118,7 +118,7 @@ G['꿈이라 함']=R=>R.has('c1',4,7)||R.v('c1',7)==='4'||!!(R.F&&R.F.c1dream7);
 G['4장 물길=ok']=R=>R.V('물길',4)==='ok';
 
 /* ---------- 8장 ---------- */
-G['곽가가 찾아옴']=R=>R.susp()>=7;
+G['곽가가 찾아옴']=R=>!(R.F&&R.F.gjNoVisit8)&&R.susp()>=7;   /* 곽가가 오지 않은 판(장부를 전령에게 넘긴 판)은 그 뒤 의심이 올라도 찾아온 판이 되지 않는다 */
 
 /* ---------- 10장 ---------- */
 G['왕삼 왼팔']=R=>R.has('fall','carry',6)||R.has('fall','wang',6);
@@ -252,7 +252,8 @@ function on(ch,key,val,R){
     case '8:a9_map=give': case '8:b9_map=give': R.rec('map'); break;
     case '8:gjtest=fast': R.rec('gjFast'); break;
     case '8:gjtest=slow': case '8:gjtest=dunno': R.rec('gjHide'); break;
-    case '8:gjLend=give': R.rec('gjLedger'); break;
+    case '8:gjLend=give': F.gjNoVisit8=true; R.rec('gjLedger'); break;
+    case '8:gjLend=tear': F.gjNoVisit8=true; break;
     case '9:a10_warn=name': case '9:b11_warn=name': R.rec('zhanghe'); break;
     case '11:vouch=neck': R.rec('neck'); break;
     case '11:vouch=seen': R.rec('jiaxu'); break;
