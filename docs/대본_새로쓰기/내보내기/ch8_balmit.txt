@@ -38,8 +38,7 @@
         a9_wuchao=point·quiet / a9_jinqi=save·law
     -   B선: b9_credit=self·sochil / b9_tunnel=ditch·raid /
         b9_rescue=ask·hold / b9_letter=report·persuade·burn /
-        b9_stir=make·quiet / b9_map=give·talk / b9_wuchao=point·quiet /
-        b9_gy=say·quiet
+        b9_stir=make·quiet / b9_map=give·talk / b9_wuchao=point·quiet
     -   같이: gjtest=fast·slow·dunno(곽가가 찾아온 판) /
         gjLend=give·tear(안 찾아온 판)
 -   말투: 조조 → 여포 하오체, 아랫사람 해라체. 조홍 → 나 해라체.
@@ -1916,19 +1915,6 @@ jw≠deny〕
 어려워지자 떠난 꼴이 되오. 조공께도 그렇게 말씀드렸소.” 관우: “그때까지
 이 목책은 내가 맡았으니 내가 지키오. 다만 연진 뒤로 조공께서는 나를 앞에
 세우지 않으시오. 목책만 맡기시지.”
-
-앞에 세우지 않는 까닭을 나는 짐작하고 있었다.
-
-[선택] (값 이름: b9_gy) - ▸ 조공이 관우를 보내기 싫은 거라고 말한다 — 입
-밖에 낸다 (say) - ▸ 입을 다문다 — 내 짐작일 뿐이라 입 밖에 내지 않는다
-(quiet)
-
-나: “조공께서는, 장군을 보내기 싫으신 겁니다.” 〔b9_gy=say〕
-
-관우가 오래 말이 없었다. 〔b9_gy=say〕
-
-관우: “나도 그리 짐작하오. 차라리 내게 그렇게 말씀해 주셨으면 좋겠소.”
-〔b9_gy=say〕
 
 곁에 서 있다가 먼저 목책을 내려왔다.
 
