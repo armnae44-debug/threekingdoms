@@ -53,7 +53,9 @@ L[3]['아무것도 안 함']=R=>{ const p=R.v('prep'); return !p||(Array.isArray
 L[3]['하나 이상 함']=R=>!R.L('아무것도 안 함',3);
 L[3]['prep 두 번을 다 쓴 뒤']=R=>{ const p=R.v('prep'); return Array.isArray(p)&&p.filter(x=>x!=='stop').length>=2; };
 L[3]['은 두 덩이 이상']=R=>(R.st().silver||0)>=2||!!(R.F&&R.F.ch3buyNow);   /* 은을 막 건넨 뒤의 문단도 보여야 한다 */
-L[3]['아직 안 한 준비가 있을 때']=R=>{ const p=R.v('prep')||[]; return ['dianwei','caoang','men'].some(x=>!p.includes(x)); };
+L[3]['아직 안 한 준비가 있을 때']=R=>{ const p=R.v('prep')||[];   /* 전위 준비는 494·495 버튼이 뜨는 조건과 같게 센다 */
+  const dw=!p.includes('dianwei')&&R.V('경고',3)!=='성공'&&!(R.V('미행',3)==='성공'&&R.L('말을 얻음',3));
+  return dw||!p.includes('caoang')||!p.includes('men'); };
 L[3]['전위 생존']=R=>{ if(R.L('극 되찾음',3)) return true;
   if(R.has('first','dianwei')){ const g=R.v('gate'); if(g==='fetch') return true; if(g==='spear') return R.L('전위 맑음',3); if(g==='stand') return R.L('전위 맑음',3)&&R.chance('3-stand',0.5); }
   return false; };
