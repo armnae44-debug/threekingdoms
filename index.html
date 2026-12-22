@@ -15323,7 +15323,7 @@ const fate101=fate; fate=function(lines,cb){ return fate101.call(this,(lines||[]
   .p101.bub.out{align-self:flex-end;background:#2c4a6b;color:#eef4fb;border-bottom-right-radius:4px;}
   .clock101{display:block;font-family:'IBM Plex Sans KR',sans-serif;font-size:40px;font-weight:500;color:#7fa7d6;letter-spacing:.12em;text-shadow:0 0 24px rgba(127,167,214,.35);animation:clk101 1.2s steps(2) infinite;margin-bottom:6px;}
   @keyframes clk101{50%{opacity:.3}}
-  .p101.phone101{width:310px;padding:30px 24px;border:2px solid #3a3f46;border-radius:28px;background:#efe9dd;color:#2b2620;font-size:16px;line-height:1.95;text-align:left;box-shadow:0 0 70px rgba(150,180,220,.16);}
+  .p101.phone101{width:min(400px,84vw);box-sizing:border-box;padding:34px 30px;border:0;border-left:7px solid #b9ac90;border-radius:2px 5px 5px 2px;background:#efe6d2;color:#2b2620;font-size:16px;line-height:1.95;text-align:left;box-shadow:0 0 70px rgba(150,180,220,.16);}
   .p101.burn{font-size:30px;color:#e8dccb;}
   .p101.burn b{color:#e2563d;text-shadow:0 0 20px rgba(226,86,61,.55);}
   `;
@@ -15334,16 +15334,17 @@ const fate101=fate; fate=function(lines,cb){ return fate101.call(this,(lines||[]
 PRO.length=0;
 PRO.push(
   { clock:'23:40', sub:'금요일 밤 열한 시 사십 분.\n모니터 오른쪽 아래 시계가 23:40을 가리키고 있었다.', key:'나는 아직 회사에 있었다.' },
-  { sub:'화면에는 오후 네 시에 받은 자료가 떠 있었다.', files:['수정본_최종','수정본_최종2','수정본_최종3'], post:'그리고 방금 팀장이 보낸 파일 이름은,', last:'진짜최종.' },
+  { sub:'화면에는 오후 네 시에 받은 도면이 떠 있었다.', files:['수정본_최종','수정본_최종2','수정본_최종3'], post:'그리고 방금 팀장이 보낸 파일 이름은,', last:'진짜최종.' },
   { msg:'전체적으로 조금만 더 다듬어주세요.', mid:'어디를 말하는지는 묻지 않았다.\n묻는다고 답이 오는 것도 아니었다.', reply:'네. 알겠습니다.' },
   { key:'일곱 해 동안 가장 많이 한 말이었다.' },
-  { sub:'막차를 앞둔 지하철에는 자리가 없었다.\n문 옆에 기대어 휴대폰을 꺼냈다.', key:'읽다 만 소설을 다시 켰다.' },
+  { sub:'막차를 앞둔 지하철은 텅 비어 있었다.\n의자 끝자리에 앉아 가방에서 책부터 꺼냈다.', key:'《삼국지연의》, 관도대전이 실린 권.' },
   { sub:'나는 역사소설을 좋아했다.\n영웅이 되고 싶어서는 아니었다.', key:'자기 손으로 무언가를 정하는 사람들을 보는 게 좋았다.', tail:'현실의 나는 그런 일이 거의 없었으니까.' },
   { sub:'회의에서 누가 말을 바꾸면 바뀐 대로 했고,\n위에서 방향을 틀면 그쪽으로 틀었다.\n\n그래서인지 소설 속 사람들은 이상할 만큼 부러웠다.\n한마디로 군대를 움직이고, 한 번의 선택으로 사람을 살리고 죽였다.', key:'소설 속 사람들은 적어도 자기 일을 자기가 정했다.', tail:'잘되든 망하든, 그건 그 사람이 정한 결과였다.' },
-  { sub:'그날 밤 읽던 대목은 완성(宛城)이었다.', key:'손가락이 멈췄다.' },
-  { book:'건안 2년 정월.\n장수(張繡)는 항복한 지 열흘 만에 다시 칼을 들었다.\n조조는 그 밤 맏아들 조앙과 호위장 전위를 잃었다.' },
+  { sub:'전위가 완성에서 죽고 여포가 하비에서 매달리는 건 앞 권에서 끝났다.', key:'이제 남은 건 관도였다.' },
+  { book:'조조는 정예 오천에게 원소군의 깃발을 들게 했다.\n말은 입을 묶고, 병사는 입에 나무를 물었다.\n그 밤, 오소의 군량이 모두 탔다.' },
   { sub:'짧게 웃었다.', key:'"이걸 왜 못 막았지."', tail:'누구에게 하는 말도 아니었다.' },
-  { sub:'장수의 낯빛을 조금만 의심했어도 됐다.\n전위의 무기가 사라졌다는 것을 한 번만 확인했어도 됐다.', key:'적어도 나는 그렇게 생각했다.', tail:'소설 속에서는 늘 그렇다. 일이 끝난 뒤에는 답이 너무 쉽게 보인다.' },
+  { sub:'창고에 군사를 조금만 더 보냈어도 됐다.\n장합의 말을 한 번만 들었어도.', key:'적어도 나는 그렇게 생각했다.', tail:'소설 속에서는 늘 그렇다. 일이 끝난 뒤에는 답이 너무 쉽게 보인다.' },
+  { sub:'책갈피를 끼운 책을 무릎에 펴 두고 벽에 머리를 기댔다.\n같은 줄을 세 번째 읽고 있었다.', key:'종점까지는 아직 멀었으니까.' },
   { flash:true }
 );
 function proEl101(cls,txt,t){ return '<div class="p101 '+cls+'" style="animation-delay:'+t.toFixed(2)+'s">'+fmt(txt)+'</div>'; }
@@ -15363,11 +15364,16 @@ proNext=function(){
   if(b.key){ h+=proEl101('key',b.key,t); t+=1.2; }
   if(b.tail){ h+=proEl101('tail',b.tail,t); t+=0.8; }
   dom.center.innerHTML='<div class="ct pro101">'+h+'</div>';
-  const g=proGen101; setTimeout(()=>{ if(g!==proGen101) return; dom.cont.classList.add('show'); contCB=()=>{ dom.center.innerHTML=''; proNext(); }; }, Math.min(t*1000+300, 6000));
+  const g=proGen101, my=pi; let rdy=false;
+  const ready=()=>{ if(rdy||g!==proGen101||my!==pi) return; rdy=true; dom.cont.classList.add('show'); contCB=()=>{ dom.center.innerHTML=''; proNext(); }; };
+  setTimeout(ready, Math.min(t*1000+300, 6000));
+  /* 글이 나오는 동안 누르면 그 화면의 글을 한꺼번에 보여 준다 */
+  dom.center.firstElementChild.__fast101=()=>{ if(rdy) return false; dom.center.querySelectorAll('.p101').forEach(e=>{ e.style.animation='none'; e.style.opacity='1'; }); setTimeout(ready,150); return true; };
 };
+document.addEventListener('click',e=>{ if(!e.isTrusted||(e.target.closest&&e.target.closest('button'))) return; const b=dom.center.querySelector('.pro101'); if(b&&b.__fast101&&b.__fast101()){ e.stopPropagation(); e.preventDefault(); } },true);
 function proFlash101(){
   const g=proGen101; const ok=()=>g===proGen101;
-  dom.center.innerHTML='<div class="ct pro101">'+proEl101('sub','화면을 넘기려던 엄지 끝이 저릿했다.',0.1)+'</div>';
+  dom.center.innerHTML='<div class="ct pro101">'+proEl101('sub','책장을 넘기려던 엄지 끝이 저릿했다.',0.1)+'</div>';
   setTimeout(()=>{ if(!ok()) return;
     dom.center.innerHTML='<div class="ct pro101"></div>';   /* 비워 두면 비단 창 숨김이 풀린다 */
     flashOn(110);
@@ -15377,7 +15383,7 @@ function proFlash101(){
   setTimeout(()=>{ if(!ok()) return;
     dom.center.innerHTML='<div class="ct pro101">'
       +proEl101('sub','덜컹, 하는 소리와 함께 형광등이 꺼졌다.',0)
-      +proEl101('sub','다시 눈을 깜빡였을 때,\n코를 찌른 것은 에어컨 바람이 아니라',1.6)
+      +proEl101('sub','다시 눈을 떴을 때,\n코를 찌른 것은 에어컨 바람이 아니라',1.6)
       +'<div class="p101 burn" style="animation-delay:3.2s"><b>살이 타는 냄새</b>였다.</div></div>';
   },2600);
   setTimeout(()=>{ if(!ok()) return; dom.center.innerHTML=''; proNext(); },2600+6400);
@@ -17734,7 +17740,7 @@ function formHTML120(){
     const ch=$i('hudCh75'), t=(ch&&ch.textContent||'').trim(); const m=t.match(/^第(.+)章$/); const hz=m?m[1]:'';
     if(seal.textContent!==hz){ seal.textContent=hz; seal.classList.toggle('two',hz.length>1); }
     const n=HZ[hz]||0, loc=(($i('hudLoc75')||{}).textContent||'').trim();
-    const pt=(loc.split(' · ').pop()||'').trim()||PL[n]||'';
+    const pt=(loc.split(' · ').pop()||'').trim().replace(/^\d+\.\s*/,'')||PL[n]||'';
     if(place.textContent!==pt) place.textContent=pt;
     const pb=$i('pplBtn110'); if(pb){ bR.hidden=pb.style.display==='none'; bR.classList.toggle('new',pb.classList.contains('new')); }
     const sqn=(state.squad||[]).length; bS.hidden=!sqn && !(state.flags&&(state.flags.memories75||[]).length);
@@ -19025,6 +19031,207 @@ dev75Go=function(r,c){
     qb.appendChild(b);
   }
   addBtn(); setTimeout(addBtn,1500); setTimeout(addBtn,4000);
+})();
+</script>
+<script>
+/* ==========================================================
+   v138 · 그림이 보이는 화면 (12월 22일)
+   - PC: 오른쪽 족자를 걷고 글을 화면 아래 자막 칸으로. 그림이 화면 전체에 보인다
+   - 휴대폰: 위쪽 나무판을 걷어 그림을 맨 위까지 올리고, 아래 글 칸은 글 양만큼만
+   - 왼쪽 위 = 지금 있는 곳, 오른쪽 위 = 명부 · 아는 것 · 사서 · 메뉴 한 묶음
+   - '그림' 단추(H 키): 글을 걷고 그림만 본다. PC는 바퀴를 위로 굴리면 지나간 본문
+   - 서막: 건너뛰기 단추
+   ========================================================== */
+(function(){
+  if(/[?&]ui=[0-5]\b/.test(location.search)) return;
+  const $i=id=>document.getElementById(id);
+  document.body.classList.add('v138');
+  const P='body.v138.ui110.pc75', M='body.v138.ui110:not(.pc75)', A='body.v138.ui110';
+  const css=`
+  body.v138{--fs138:19px;--lh138:1.7;--k138:1}
+  body.v138.pc75{--fs138:clamp(21px,1.72vw,30px);--lh138:1.72;--w110:0px;--col138:calc(var(--fs138) * 42);--side138:max(48px,calc((100vw - var(--col138)) / 2))}
+  body.v138.fs-s{--k138:.9} body.v138.fs-l{--k138:1.15}
+
+  /* ---- 글 ---- */
+  ${A} #stage #bottom #narr #body{font-size:calc(var(--fs138) * var(--k138))!important;line-height:var(--lh138)!important;min-height:calc(var(--fs138) * var(--k138) * var(--lh138) * 3);max-height:none!important;
+    color:#fbf7ee!important;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.7)!important;overflow:visible!important}
+  ${A}:has(#choices.show) #stage #bottom #narr #body{min-height:0}
+  ${A} #stage #bottom #narr #who{font-size:calc(var(--fs138) * .84)!important;color:#ecc98a!important;margin:0 0 4px!important;text-shadow:0 1px 2px #000!important}
+  ${A} #stage #bottom #narr{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+
+  /* ---- 글 칸 바탕: 글 뒤는 짙게, 위쪽 끝은 그림으로 풀린다 ---- */
+  ${A} #stage #bottom #pan131,${A} #stage:has(#choices.show) #bottom #pan131{display:block!important;top:-64px!important;left:0;right:0;bottom:0;opacity:0;transition:opacity .3s;-webkit-mask-image:none!important;mask-image:none!important;
+    background:linear-gradient(180deg,rgba(7,6,5,0) 0,rgba(7,6,5,.5) 34px,rgba(7,6,5,.84) 72px,rgba(7,6,5,.93) 100%)!important}
+  ${A} #stage:has(#narr.show) #bottom #pan131,${A} #stage:has(#choices.show) #bottom #pan131{opacity:1!important}
+  ${A}:has(#center .pro101) #stage #bottom #pan131{opacity:0!important}
+
+  /* ---- PC 배치 ---- */
+  ${P} #silk110{display:none!important}
+  ${P} #visual::after{background:linear-gradient(180deg,rgba(6,5,4,.66) 0,rgba(6,5,4,.3) 9%,rgba(6,5,4,0) 17%)!important}
+  ${P} #stage #bottom,${P}:not(:has(#choices.show)) #stage #bottom,${P}:has(#choices.show) #stage #bottom{position:fixed!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;height:auto!important;max-height:none!important;
+    padding:8px var(--side138) 14px!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;overflow:visible!important}
+  ${P} #stage #bottom #trail75{display:none!important}
+  ${P} #stage #bottom #narr{margin:0!important;padding:0!important}
+  ${P} #stage #bottom #ctl75{position:static!important;margin:10px 0 0!important;padding:0!important;border:0!important}
+  ${P} #stage #cont{position:absolute!important;right:var(--side138)!important;left:auto!important;bottom:18px!important;top:auto!important;transform:none!important;margin:0!important;width:auto!important}
+  ${P} #actor{left:50%!important}
+  ${P} #title110{padding-right:0}
+  ${P} #title110::before{background:radial-gradient(ellipse 45% 48% at 50% 50%,rgba(0,0,0,.6),rgba(0,0,0,0))}
+  ${P} #card86{bottom:42%}
+  ${P} #mark75{top:112px!important;left:28px!important}
+  ${P} #mode123{right:28px;bottom:auto;top:84px}
+
+  /* ---- PC 선택지: 글 바로 아래, 셋부터는 두 줄로 나란히 ---- */
+  ${P} #stage #bottom #choices.show{position:static!important;display:grid!important;grid-template-columns:1fr;gap:8px 14px!important;background:none!important;padding:0 0 10px!important;margin:14px 0 0!important;max-height:60vh!important;overflow-y:auto!important}
+  ${P} #stage #bottom #choices.show:has(.ch:nth-child(3)){grid-template-columns:1fr 1fr}
+  ${P} #stage #bottom #choices.show .ch{width:auto!important;max-width:none!important;margin:0!important;font-size:calc(var(--fs138) * .88)!important;color:#fff0cf!important;padding:13px 28px 13px 48px!important}
+  ${P} #stage #bottom #choices.show .ch::before{display:block!important;left:24px!important;top:15px!important;color:#e2c48f!important;font-size:15px!important}
+  ${P} #stage #bottom #choices.show .ch .sub{font-size:15.5px!important;color:#e6d8b8!important}
+  ${P} #stage #bottom #choices.show .ch.lock{color:#b3a789!important}
+
+  /* ---- 휴대폰 배치 ---- */
+  ${M} #stage{--cap138:calc(var(--fs138) * var(--k138) * var(--lh138) * 3 + 100px)}
+  ${M} #stage #visual{position:absolute!important;left:0;right:0;top:0;bottom:calc(var(--cap138) - 20px);height:auto!important}
+  ${M} #visual::after{content:'';position:absolute;inset:0;z-index:30;pointer-events:none;background:linear-gradient(180deg,rgba(6,5,4,.78) 0,rgba(6,5,4,.5) 60px,rgba(6,5,4,0) 124px,rgba(7,6,5,0) 94%,rgba(7,6,5,.95) 100%)}
+  ${M} #stage #visual{z-index:0!important;isolation:isolate}
+  ${M} #stage #bottom #pan131{top:-46px!important}
+  ${M} #card86{top:104px!important}
+
+  ${M} #stage #bottom{position:absolute!important;left:0;right:0;bottom:0;top:auto!important;height:auto!important;min-height:var(--cap138)!important;padding:4px 20px 0!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;overflow:visible!important;background:none!important}
+  ${M} #stage #bottom::before,${M} #stage #bottom::after{display:none!important}
+  ${M} #stage #bottom #narr{padding:0!important}
+  ${M} #stage #bottom #ctl75{margin:6px 0 0!important;border-top:1px solid rgba(199,164,110,.22)!important}
+  ${M} #stage #cont{position:absolute!important;right:12px!important;left:auto!important;top:auto!important;bottom:calc(52px + env(safe-area-inset-bottom))!important;transform:none!important}
+  ${M}:has(#choices.show) #stage #bottom #trail75 .tr75:not(:nth-last-child(-n+2)){display:none!important}
+  ${M}:has(#choices.show) #stage #bottom #trail75{-webkit-mask-image:none!important;mask-image:none!important;margin:0!important}
+  ${M}:has(#choices.show) #stage #bottom #trail75 .tr75{font-size:16px!important;color:#ddd2b8!important}
+  ${M} #stage #bottom #choices.show{max-height:56dvh!important;overflow-y:auto!important;padding-bottom:calc(12px + env(safe-area-inset-bottom))!important}
+  ${M} #stage #bottom #choices .ch{color:#fff0cf!important}
+  ${M} #stage #bottom #choices .ch .sub{color:#e6d8b8!important;font-size:15px!important}
+
+  /* 그림만 볼 때, 서막, 제목 화면에서는 그림이 화면 끝까지 */
+  ${M}.hide110 #stage #visual,${M}:has(#center .pro101) #stage #visual,${M}:not(:has(#narr.show,#choices.show)) #stage #visual{bottom:0}
+  ${A}:has(#choices.show) #stage #cont{display:none!important}
+
+  /* ---- 위쪽: 왼쪽은 있는 곳 ---- */
+  ${A} #stage #topBar{position:absolute!important;left:0!important;right:0!important;top:0!important;width:auto!important;height:auto!important;background:none!important;display:flex;align-items:flex-start!important;justify-content:space-between;gap:12px;border:0!important;pointer-events:none}
+  ${P} #stage #topBar{position:fixed!important;padding:20px 28px 0!important;z-index:40!important}
+  ${M} #stage #topBar{padding:calc(10px + env(safe-area-inset-top)) 12px 6px!important;flex-wrap:nowrap!important}
+  ${A} #hud75{flex:1 1 auto!important;min-width:0;width:auto!important;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"seal place" "seal eye" "tip tip"!important;column-gap:12px;row-gap:2px;align-items:center;pointer-events:none}
+  ${A} #hudCh75{display:none!important}
+  ${A} #place123{max-width:none!important;font-size:25px;letter-spacing:.06em;line-height:1.2;color:#fff6e2;text-shadow:0 1px 3px #000,0 0 10px rgba(0,0,0,.85)}
+  ${A} #seal123{width:46px;height:46px;font-size:22px;color:#ff7a68!important;filter:drop-shadow(0 1px 4px rgba(0,0,0,.8))}
+  ${A} #stage #eye110{margin:0!important;font-size:13px!important;letter-spacing:.06em!important;color:#eadfc4!important;text-shadow:0 1px 3px #000,0 0 6px #000;justify-self:start}
+  ${A} #eyeTip117{justify-self:start;max-width:min(420px,80vw);padding:8px 12px;background:rgba(10,8,6,.88);border:1px solid var(--line123)}
+  ${M} #place123{font-size:18px;white-space:normal;letter-spacing:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  ${M} #seal123{width:38px;height:38px;font-size:18px}
+  ${M} #hud75{column-gap:9px;grid-template-areas:"seal place" "eye eye" "tip tip"!important;row-gap:12px}
+  ${M} #stage #eye110{font-size:12px!important;gap:3px!important}
+
+  /* ---- 위쪽: 오른쪽은 단추 한 묶음 ---- */
+  ${A} #nav123{position:static!important;flex:none;display:flex;gap:0;pointer-events:auto;background:rgba(12,10,8,.72);border:1px solid rgba(217,191,138,.34);border-radius:4px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  ${A} #nav123 .b123{opacity:1;border-radius:0;color:#f3e6c8;margin:0}
+  ${A} #nav123 .b123+.b123{border-left:1px solid rgba(217,191,138,.2)}
+  ${A} #nav123 .b123 .ic131{width:22px;height:22px;filter:invert(.92) sepia(.28)}
+  ${A} #nav123 .b123:hover,${A} #nav123 .b123:focus-visible{background:rgba(217,191,138,.2)!important;color:#fff}
+  ${A} #nav123 .b123[hidden]{display:none}
+  ${P} #nav123 .b123{flex-direction:row;gap:7px;height:44px;padding:0 16px}
+  ${P} #nav123 .b123 .l{font-size:15.5px;letter-spacing:.02em}
+  ${P} #nav123 .b123 .dot{top:7px;right:6px;width:7px;height:7px}
+  ${P} #nav123 .b123 .k{display:none}
+  ${M} #nav123 .b123{min-width:44px;height:46px;padding:0 3px;gap:4px}
+  ${M} #nav123 .b123 .l{font-size:11.5px;letter-spacing:-.02em}
+  ${M} #nav123 .b123 .dot{top:4px;right:5px}
+
+  /* ---- 아래 작은 단추 줄 ---- */
+  ${A} #stage #bottom #ctl75 #qb123 .b123,${A} #stage #bottom #ctl75 #qb123 .b123 .l{color:#e2d6b8!important;opacity:1}
+  ${A} #stage #bottom #ctl75 #qb123 .b123.on,${A} #stage #bottom #ctl75 #qb123 .b123.on .l{color:#ffd58a!important}
+  ${A}:has(#choices.show) #stage #bottom #ctl75{display:none!important}
+  ${A} #contBtn{font-size:0!important;padding:0!important;width:0;height:0;border-left:7px solid transparent!important;border-right:7px solid transparent!important;border-top:9px solid #ecc98a!important;background:none!important}
+  ${A} #card86 .sub{color:#f0d9a8;font-size:14px;letter-spacing:.1em}
+  ${P} #qb123{justify-content:flex-start;gap:4px}
+  ${P} #qb123 .b123{flex-direction:row;gap:6px;min-width:0;height:32px;padding:0 12px 0 6px}
+  ${P} #qb123 .b123 .l{font-size:13.5px;letter-spacing:.02em}
+  ${P} #qb123 .b123 svg,${P} #qb123 .b123 .ic131{width:18px!important;height:18px!important}
+  ${M} #qb123{gap:0;justify-content:space-between}
+  ${M} #qb123 .b123{min-width:58px;flex:1 1 0}
+  ${M} #qb123 .b123 .l{font-size:11.5px;letter-spacing:-.01em}
+
+  /* 그림 밑 이름표는 글 칸의 이름과 겹치니 걷는다. 그 구실(설명 · 인물 창)은 글 칸의 이름이 맡는다 */
+  body.v138 #tag120{display:none!important}
+  ${A} #who.p138{cursor:help;pointer-events:auto;width:fit-content}
+  ${A} #who.p138:hover{color:#fff1cf!important}
+  /* ---- 서막 글씨 ---- */
+  body.v138 .p101.sub{font-size:clamp(17px,1.45vw,24px);color:#d3cdc0;text-shadow:0 1px 4px #000}
+  body.v138 .p101.tail{color:#d3cdc0}
+  body.v138 .p101.key{font-size:clamp(24px,2.2vw,38px);text-shadow:0 1px 6px #000}
+  body.v138 .p101.phone101{width:min(520px,86vw);font-size:18px;text-shadow:none!important}
+
+  /* ---- 그림만 보기 ---- */
+  body.v138.hide110 #stage #topBar,body.v138.hide110 #stage #bottom,body.v138.hide110 #tag120{opacity:0!important;pointer-events:none!important}
+  body.v138.hide110 #stage #topBar *,body.v138.hide110 #stage #bottom *{pointer-events:none!important}
+  body.v138.hide110 #visual::after{opacity:0!important}
+  body.v138 #hideHint110{color:#f3e6c8;font-size:14px;background:rgba(10,8,6,.6);padding:6px 12px}
+
+  /* ---- 서막 건너뛰기 ---- */
+  #skip138{position:fixed;right:max(20px,env(safe-area-inset-right));top:calc(20px + env(safe-area-inset-top));z-index:80;display:none;height:44px;padding:0 18px;background:rgba(12,10,8,.72);border:1px solid rgba(217,191,138,.4);border-radius:4px;
+    color:#f3e6c8;font-family:var(--font120),serif;font-size:15.5px;cursor:pointer}
+  #skip138:hover,#skip138:focus-visible{background:rgba(60,48,28,.85);color:#fff}
+  body:has(#center .pro101) #skip138{display:block}
+  `;
+  const st=document.createElement('style'); st.id='css138'; st.textContent=css; document.head.appendChild(st);
+
+  /* 한 화면에 담는 글: PC 넉 줄, 휴대폰 석 줄 */
+  splitPages=function(who,text){
+    const el=dom.body, prev=el.innerHTML, mh=el.style.minHeight; el.style.setProperty('min-height','0','important');
+    const lh=parseFloat(getComputedStyle(el).lineHeight)||34, lim=lh*(PC75()?4:3)+3;
+    const fits=t=>{ el.innerHTML=fmt(t); return el.scrollHeight<=lim; };
+    const pages=[]; let buf='';
+    for(const p of String(text).split(/\n\n+/)){
+      const test=buf?buf+'\n\n'+p:p;
+      if(fits(test)){ buf=test; continue; }
+      if(buf){ pages.push(buf); buf=''; }
+      if(fits(p)){ buf=p; continue; }
+      let c='';
+      for(const s of p.split(/(?<=[.!?]["”’]?)\s+/).filter(Boolean)){ const t2=c?c+' '+s:s; if(fits(t2)) c=t2; else { if(c) pages.push(c); c=s; } }
+      buf=c;
+    }
+    if(buf) pages.push(buf);
+    el.innerHTML=prev; el.style.minHeight=mh;
+    return pages.length?pages:[String(text)];
+  };
+
+  /* '그림' 단추 */
+  const hideOn=()=>document.body.classList.add('hide110');
+  const addPic=()=>{ const qb=$i('qb123'); if(!qb||$i('qP138')) return;
+    const b=document.createElement('button'); b.type='button'; b.id='qP138'; b.className='b123'; b.setAttribute('aria-label','그림만 보기'); b.title='그림만 보기 · H 키';
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 16l5-5 4 4 3-3 6 5"/><circle cx="16.5" cy="9" r="1.4"/></svg><span class="l">그림</span>';
+    b.onclick=e=>{ e.stopPropagation(); hideOn(); }; qb.appendChild(b); };
+  addPic(); setTimeout(addPic,1600);
+
+  /* PC: 바퀴를 위로 굴리면 지나간 본문 */
+  document.addEventListener('wheel',e=>{
+    if(e.deltaY>-20||!PC75()||!LOG.length) return;
+    if(document.querySelector('.ov.show,#logWrap.show,#start110:not(.off),#map132.on,#set110.on,#roster110.on,#jump88:not([hidden])')||document.body.classList.contains('tab123')||document.body.classList.contains('hide110')) return;
+    if(e.target.closest&&e.target.closest('#choices')) return;
+    if(!e.target.closest||!e.target.closest('#stage')||!dom.narr.classList.contains('show')) return;
+    window.tabGo123&&tabGo123('log');
+  },{passive:true});
+
+  /* 글 칸의 이름: 올리면 한 줄 설명, 누르면 인물 창 */
+  const who=$i('who'), tag=$i('tag120'), tip=$i('tip120');
+  if(who&&tag&&tip){
+    const on=()=>dom.actor.classList.contains('show')&&who.textContent.trim()&&tag.textContent&&who.textContent.includes(tag.textContent);
+    setInterval(()=>who.classList.toggle('p138',!!on()),300);
+    who.addEventListener('mouseenter',()=>{ if(!on()) return; tag.dispatchEvent(new MouseEvent('mouseenter')); const r=who.getBoundingClientRect(); tip.style.left=r.left+'px'; tip.style.top=Math.max(8,r.top-tip.offsetHeight-10)+'px'; });
+    who.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+    who.addEventListener('click',e=>{ if(!on()) return; e.stopPropagation(); tip.classList.remove('on'); tag.click(); });
+  }
+
+  /* 서막 건너뛰기 */
+  const sk=document.createElement('button'); sk.type='button'; sk.id='skip138'; sk.textContent='건너뛰기'; document.body.appendChild(sk);
+  sk.onclick=e=>{ e.stopPropagation(); if(proGen101<0||!document.querySelector('#center .pro101')) return;
+    proGen101++; pi=PRO.length; contCB=null; dom.cont.classList.remove('show'); dom.center.innerHTML=''; proNext(); };
 })();
 </script>
 </body>
