@@ -68,13 +68,15 @@ L[3]['위험']=R=>!(R.has('first','men')||R.has('men','route'));
 const SQ3=R=>{ const fm=R.v('first'); const risky=fm==='dianwei'?['sochil','wangsam']:fm==='caoang'?['jono','sochil']:['sochil','jono','wangsam'];
   return risky.slice().sort((a,b)=>R.b(a)-R.b(b))[0]; };
 const NM={jono:'조노',wangsam:'왕삼',sochil:'소칠'};
-V[3]['빠진 사람']=R=>R.L('위험',3)?NM[SQ3(R)]:undefined;
+/* 사건이 처음 계산될 때 사람을 정해 저장한다. 그 뒤 유대가 바뀌어도 같은 사람이다 */
+const FIX3=(R,key,f)=>{ const F=R.F||{}; if(F[key]) return F[key]; const v=f(); if(v&&R.F) R.F[key]=v; return v; };
+V[3]['빠진 사람']=R=>R.L('위험',3)?FIX3(R,'ch3_fallen_person',()=>NM[SQ3(R)]):undefined;
 L[3]['다치는 사람 있음']=R=>R.has('first','men')&&!R.has('men','armed')&&!R.has('men','route');
-V[3]['다친 사람']=R=>{ if(!(R.v('men')!=='armed'&&R.v('men')!=='route')) return undefined; const o=['wangsam','jono','sochil'].sort((a,b)=>R.b(a)-R.b(b)); return NM[o[0]]; };
+V[3]['다친 사람']=R=>{ if(!R.L('다치는 사람 있음',3)) return undefined; return FIX3(R,'ch3_injured_person',()=>{ const o=['wangsam','jono','sochil'].sort((a,b)=>R.b(a)-R.b(b)); return NM[o[0]]; }); };
 L[3]['조원 죽음']=R=>R.has('river','leave')&&R.L('석두 생존',2);
 L[3]['빠진 사람 다침']=R=>R.has('river','leave')&&R.L('석두 죽음',2);
 L[3]['조원 다 삶']=R=>!R.L('조원 죽음',3);
-V[3]['부축']=R=>{ const hurt=R.V('다친 사람',3), fell=R.L('빠진 사람 다침',3)?R.V('빠진 사람',3):null;
+V[3]['부축']=R=>{ const hurt=R.V('다친 사람',3), fell=(R.L('빠진 사람 다침',3)||R.L('조원 죽음',3))?R.V('빠진 사람',3):null;
   return ['왕삼','조노','소칠'].find(n=>n!==hurt&&n!==fell); };
 L[3]['군후 됨']=R=>R.L('전위 생존',3)||R.L('조앙 생존',3);
 L[3]['바꿈']=R=>R.L('전위 생존',3)||R.L('조앙 생존',3);
@@ -214,10 +216,11 @@ function on(ch,key,val,R){
     case '2:fence=push': R.alive().forEach(x=>b(x,1,'첫 명령을 사흘 밤을 새워 지켰다')); break;
     case '2:fence=buy': R.st().silver=Math.max(0,(R.st().silver||0)-1); break;
     case '2:count=num': R.rec('lit2'); break;
-    case '2:use=report': R.alive().forEach(x=>b(x,4,'우리 밥그릇을 위해 위쪽을 물고 늘어졌다')); break;
-    case '2:use=deal': R.alive().forEach(x=>b(x,2,'우리 조만은 굶지 않게 해 주었다')); R.st().silver=(R.st().silver||0)+2; break;
+    /* 보고·담판은 판정이 난 뒤에만 유대가 붙는다. 실패하면 0. 담판·기다림 판에는 은을 받는 장면이 없으니 은도 없다 */
+    case '2:how=proof': case '2:how=men': case '2:how=trade':
+      if(R.V('설득',2)==='성공') R.alive().forEach(x=>b(x,4,'우리 밥그릇을 위해 위쪽을 물고 늘어졌다')); break;
+    case '2:use=deal': if(R.V('담판',2)==='성공') R.alive().forEach(x=>b(x,2,'우리 조만은 굶지 않게 해 주었다')); break;
     case '2:use=bribe': R.alive().forEach(x=>b(x,-4,'우리가 굶는 동안 뒷돈을 받았다')); R.st().silver=(R.st().silver||0)+3; break;
-    case '2:use=hold': R.st().silver=(R.st().silver||0)+2; break;
     case '2:silver=doc': R.st().silver=Math.max(0,(R.st().silver||0)-2); b('sochil',3,'앓아누웠을 때 의원을 불러 주었다'); break;
     case '2:silver=meat': R.st().silver=Math.max(0,(R.st().silver||0)-1); b('sochil',2,'앓아누웠을 때 고기를 사다 먹였다'); break;
     case '2:silver=none': b('sochil',-2,'앓아누웠을 때 아무것도 해 주지 않았다'); break;

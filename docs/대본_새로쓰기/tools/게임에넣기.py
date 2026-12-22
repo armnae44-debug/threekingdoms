@@ -27,11 +27,13 @@ const MSG={
   rec:(id,n)=>{ try{ rec(id,n); render(); }catch(e){} }, susp:()=>state.suspicion||0,
   alive:()=>alive().map(s=>s.id), addSq:(id,n,t)=>{ addSquad(id,n,t); render(); }, sq:id=>sq(id),
   warn:w=>console.warn('[원고 재생기] 조건을 못 풀었다:',w),
-  say:(who,text,cb,kind)=>{
+  say:(who,text,cb,kind,label)=>{   /* label: 이름을 아직 모르는 사람은 '???'로 띄운다(그림은 그 사람 그대로) */
     const act = who==='나' ? 'me' : (who ? (AB_ACTORS[who]||'general') : null);
-    setActor(act, who||'');
-    say(who, kind==='book'?text:q96(who,text), ()=>read74Ready(cb));
+    setActor(act, label||who||'');
+    say(label||who, kind==='book'?text:q96(who,text), ()=>read74Ready(cb));
   },
+  render:()=>render(),
+  death:(epitaph,note,cb)=>{ setActor(null); deathScene('', [], epitaph||'여기서 끝났다.', cb); },
   engrave:(lines,cb)=>{ setActor(null); engrave(lines.map(l=>['',l]), cb); },
   scene:(bg,title,cb)=>{ setActor(null); document.getElementById('a74Location').textContent=title.replace(/<[^>]+>/g,' · ').replace(/\s+·\s+$/,''); scene(bg,title,()=>read74Ready(cb)); },
   choose:(list,timer,cb)=>{

@@ -9,6 +9,7 @@
     {"t":"scene","title":..,"loc":..,"c":[..]}      ## 절 제목
     {"t":"line","who":..,"text":..,"c":[..]}         서술(who="") · 대사 · 책 인용(book=1)
     {"t":"page","c":[..]}                             `/` 화면 끊기
+    {"t":"death","epitaph":..,"text":..,"c":[..]}     죽는 판("→ 다시 하기…" 줄). 마지막 선택으로 되돌아간다
     {"t":"choice","key":..,"mode":..,"c":[..],"opts":[{"text","sub","val","c","need","lock"}]}
 c 는 조건 문자열 목록이고, 모두 참이어야 그 사건이 나온다. 조건 문법은 route.py 와 같다.
 소제목(###, #### …)의 조건은 그 묶음 안의 사건마다 앞에 붙는다.
@@ -156,6 +157,13 @@ def convert(path):
             elif text.startswith('"') and text.endswith('"'):
                 text = text[1:-1]
             ev.append({"t": "line", "who": who, "text": text, "c": c})
+            continue
+        if body.startswith("→ 다시 하기"):
+            # 죽는 판: 바로 앞 기울임 줄(묘비 글)을 사망 화면으로 옮기고, 재생기는 마지막 선택으로 되돌린다
+            epi = ""
+            if ev and ev[-1]["t"] == "line" and ev[-1]["who"] == "" and ev[-1]["text"].startswith("*") and ev[-1]["text"].endswith("*"):
+                epi = ev.pop()["text"].strip("*").strip()
+            ev.append({"t": "death", "epitaph": epi, "text": body.lstrip("→ ").strip(), "c": c})
             continue
         if body.startswith(">"):
             ev.append({"t": "line", "who": "", "text": body.lstrip("> ").strip(), "book": 1, "c": c})

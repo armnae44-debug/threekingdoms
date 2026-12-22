@@ -11,6 +11,15 @@ for(const ch in MS_DATA){ const ev=MS_DATA[ch];
     let j=i+1; while(j<ev.length&&(ev[j].c||[]).some(c=>re.test(c))) j++; LOOP[ch+':'+i]={start:i,end:j}; }); }
 
 let S=null, game=null, warnSet=new Set();
+/* 이름을 듣기 전에는 말하는 사람을 '???'로 띄운다. 그 장에서 이름이 처음 나오는 줄부터 이름을 쓴다 */
+const MASK={'조노':{ch:1,id:'jono',full:'조노(趙老)'},'왕삼':{ch:2,id:'wangsam',full:'왕삼(王三)'},'소칠':{ch:2,id:'sochil',full:'소칠(小七)'}};
+function known(n){ const m=MASK[n]; return !m||S.ch>m.ch||!!(S.seen&&S.seen['name:'+n]); }
+function reveal(n){ S.seen=S.seen||{}; S.seen['name:'+n]=true; const m=MASK[n]; const q=game.sq&&game.sq(m.id); if(q&&q.name!==m.full){ q.name=m.full; game.render&&game.render(); } }
+function syncNames(){ for(const n in MASK){ const m=MASK[n], q=game.sq&&game.sq(m.id); if(!q) continue; const nm=known(n)?m.full:'???'; if(q.name!==nm){ q.name=nm; game.render&&game.render(); } } }
+function revealIn(text){ for(const n in MASK) if(!known(n)&&String(text).includes(n)) reveal(n); }
+/* 죽는 판에서 되돌아갈 자리: 마지막 선택 직전의 재생기 상태와 게임 상태 */
+let SNAP=null;
+const clone=o=>JSON.parse(JSON.stringify(o));
 function fresh(){ return {ch:1,i:0,choices:{},rnd:{},loop:null,seen:{}}; }
 function M(){ return S; }
 
@@ -85,6 +94,8 @@ const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:
   '2:7. 목책':'ch2_palisade_work',
   '2:13. 출정 전날 밤':'ch2_eve_march',
   '3:1. 항복한 성':'ch4_surrender',
+  '3:2. 항복 잔치':'ch4_feast',
+  '8:풀지 않은 짐':'ch9_camp',
   '4:2. 하비':'ch5_field',
   '4:5. 이틀':'ch5_paddy',
   '4:6. 짚기':'ch5_tent',
@@ -192,20 +203,33 @@ function run(){ const ev=MS_DATA[S.ch];
     S.i++;
     if(!ok(e)) continue;
     if(e.t==='page') continue;
-    if(e.t==='scene'){ game.save&&game.save(JSON.parse(JSON.stringify(Object.assign({},S,{i:idx})))); if(e.title){ return game.scene(bgOf(e.title,e.loc,idx), e.title+(e.loc?'<br><small>'+e.loc+'</small>':''), run); } continue; }
+    if(e.t==='scene'){ syncNames(); if(e.title) revealIn(e.title); game.save&&game.save(JSON.parse(JSON.stringify(Object.assign({},S,{i:idx})))); if(e.title){ return game.scene(bgOf(e.title,e.loc,idx), e.title+(e.loc?'<br><small>'+e.loc+'</small>':''), run); } continue; }
     if(e.t==='line'){
       let text=fill(e.text);
       if(e.who===''&&!e.book){ /* 이어지는 서술 문단은 한 화면에 모은다 */
         let n=0; while(S.i<ev.length&&n<2){ if((S.loop&&S.i===S.loop.end)||(S.again&&S.i===S.again.at)) break; const f=ev[S.i]; if(f.t!=='line'||f.who!==''||f.book) break; if(typeof MS_BREAK==='function'&&MS_BREAK(f.text)) break;   /* 배경이 바뀌는 문단은 새 화면에서 시작한다 */ if(!ok(f)){ S.i++; continue; } text+='\n\n'+fill(f.text); S.i++; n++; }
       }
       if(e.book){ return game.say('', '<span class="msBook">'+text+'</span>', run, 'book'); }
-      return game.say(e.who, text, run);
+      revealIn(text);
+      return game.say(e.who, text, run, undefined, known(e.who)?undefined:'???');
     }
     if(e.t==='engrave'){ const ls=e.lines.filter(ok).map(x=>fill(x.text)); if(!ls.length) continue; return game.engrave(ls, run); }
     if(e.t==='card') return game.scene('camp', e.text, run);
     if(e.t==='choice') return doChoice(e,idx);
+    if(e.t==='death') return doDeath(e,idx);
   }
   endCh(); }
+
+function doDeath(e,idx){
+  const back=()=>{
+    if(SNAP&&SNAP.s.ch===S.ch){ const sn=SNAP; SNAP=null; S=clone(sn.s); const st=game.state(); for(const k of Object.keys(st)) delete st[k]; Object.assign(st, clone(sn.g)); API.F=game.flags(); syncNames(); game.render&&game.render(); return run(); }
+    /* 불러온 뒤라 되돌릴 자리가 없으면, 이 장에서 마지막으로 고른 선택으로 간다 */
+    const ev=MS_DATA[S.ch]; let j=idx; while(j>=0&&!(ev[j].t==='choice'&&(S.choices[S.ch]||{})[ev[j].key]!==undefined)) j--;
+    if(j<0){ S.i=0; S.choices[S.ch]={}; } else { delete S.choices[S.ch][ev[j].key]; S.i=j; }
+    S.loop=null; S.again=null; run(); };
+  if(game.death) return game.death(e.epitaph||'', e.text||'', back);
+  return game.say('', e.epitaph||e.text||'', back);
+}
 
 function remaining(L0){ const e=MS_DATA[L0.ch][L0.start]; return e.opts.filter(o=>o.val!=='stop'&&!L0.picked.includes(o.val)&&(!o.c||expr(o.c,S.ch))); }
 
@@ -221,6 +245,7 @@ function doChoice(e,idx){
   const list=opts.map(o=>({text:o.text, sub:o.sub, val:o.val, need:o.need?(()=>expr(o.need,ch)):null, lock:o.lock}));
   game.choose(list, e.mode==='timer', pick=>{
     const val=pick.val;
+    if(!rep) SNAP={s:clone(Object.assign({},S,{i:idx})), g:clone(game.state())};
     S.choices[ch]=S.choices[ch]||{};
     if(rep){ const arr=S.choices[ch][key]=Array.isArray(S.choices[ch][key])?S.choices[ch][key]:[]; arr.push(val); L0.picked.push(val); L0.cur=val; L0.count++; }
     else S.choices[ch][key]=val;
@@ -236,11 +261,11 @@ function doChoice(e,idx){
 function endCh(){ const ch=S.ch;
   RU.end(ch,API);
   if(ch>=12){ game.save&&game.save(S); return game.finish(); }
-  game.chapterEnd(ch, ()=>{ S.ch=ch+1; S.i=0; S.loop=null; RU.start(S.ch,API); game.save&&game.save(S); run(); });
+  game.chapterEnd(ch, ()=>{ S.ch=ch+1; S.i=0; S.loop=null; SNAP=null; RU.start(S.ch,API); syncNames(); game.save&&game.save(S); run(); });
 }
 
 return {
-  start(g,saved,ch){ game=g; API.F=g.flags(); S=saved||fresh(); if(ch){ S.ch=ch; S.i=0; S.loop=null; } if(!saved||ch){ if(ch&&ch>1){ RU.start(1,API); RU.start(2,API); } RU.start(S.ch,API); } run(); },
+  start(g,saved,ch){ game=g; API.F=g.flags(); S=saved||fresh(); if(ch){ S.ch=ch; S.i=0; S.loop=null; } if(!saved||ch){ if(ch&&ch>1){ RU.start(1,API); RU.start(2,API); } RU.start(S.ch,API); } syncNames(); run(); },
   stopAtEnd:false,
   test(spec){ TEST=spec?{flags:new Set(spec.flags),vals:spec.vals,slots:spec.slots}:null; },
   state:()=>S, expr:(s,ch)=>expr(s,ch||S.ch), label, value, warns:()=>[...warnSet]
