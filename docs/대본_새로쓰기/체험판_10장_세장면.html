@@ -21,14 +21,14 @@ nav{display:flex;border-bottom:1px solid #2b2722;flex:none}nav button{flex:1;pad
 #in{position:absolute;inset:0;overflow:auto;background:rgba(8,8,10,.95);z-index:5;padding:26px max(20px,calc(50vw - 330px))}
 #in h1{font-size:25px;margin-bottom:12px;color:#f0d9a6}#in h2{font-size:15px;color:#d8b36a;margin:15px 0 4px}#in p{font-size:17px;line-height:1.6}#in .b{margin:22px 8px 0 0}
 #in table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5}#in td,#in th{border-bottom:1px solid #3a3226;padding:10px 8px;text-align:left;vertical-align:top}#in th{color:#d8b36a;font-weight:600}#in .me{background:#241d11}
-#act{position:absolute;left:0;right:0;top:54px;display:flex;justify-content:center;gap:12px;z-index:2}#act svg{width:92px;height:92px;filter:drop-shadow(0 3px 8px #000)}#act .g{animation:hit .4s}@keyframes hit{0%{transform:scale(1.35)}}
+#act{position:absolute;left:0;right:0;top:54px;display:flex;justify-content:center;gap:12px;z-index:2}#act.n{justify-content:flex-end;padding-right:40px}#act svg{width:92px;height:92px;filter:drop-shadow(0 3px 8px #000)}#act .g{animation:hit .4s}@keyframes hit{0%{transform:scale(1.35)}}
 #pad{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding-top:8px}#pad:empty{display:none}#pad button{width:104px;padding:8px 6px;border:1px solid #5b4d36;border-radius:8px;background:#17140f;font-size:15px}#pad svg{width:42px;height:42px;display:block;margin:0 auto 4px}
 .tok{cursor:grab;touch-action:none}[hidden]{display:none!important}
-@media(max-width:640px){#tx{min-height:262px;padding-top:12px}#say{font-size:18px}nav button{font-size:14px}#pad button{width:78px;font-size:14px}#act svg{width:58px;height:58px}#act{top:96px}#lg{font-size:13px;gap:9px}#now{top:50px;left:10px;right:auto;font-size:13px;max-width:92%}#ft .b{flex:1 1 auto}}
+@media(max-width:640px){#tx{min-height:262px;padding-top:12px}#say{font-size:18px}nav button{font-size:14px}#pad button{width:78px;font-size:14px}#act svg{width:58px;height:58px}#act{top:80px}#act.n{justify-content:center;padding:0}#act svg{width:50px!important;height:50px!important}#lg{font-size:13px;gap:9px}#now{top:50px;left:10px;right:auto;font-size:13px;max-width:92%}#ft .b{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <nav><button data-t="map">지도 띄우기</button><button data-t="sig">신호 외우기</button><button data-t="emp">병력패 옮기기</button></nav>
-<div id="st"><div id="cam"><img id="bg" alt="진지 지도"><svg id="ov" viewBox="0 0 2000 1125"><g id="ex"></g><g id="us"></g></svg></div>
+<div id="st"><div id="cam"><img id="bg" alt="진지 지도"><svg id="ov" viewBox="0 0 2000 1125"><g id="ba"></g><g id="ex"></g><g id="us"></g></svg></div>
 <div id="lg"><span><i style="background:var(--us)"></i><b>우리</b></span><span><i style="background:var(--en)"></i><b>적</b></span><span id="lgq"><i style="background:var(--un)"></i><b>정체 모름</b></span></div><div id="now"></div><div id="act"></div><div id="in"></div></div>
 <div id="tx"><div id="who"></div><div id="say" aria-live="polite"></div><div id="pad"></div><div id="ft"></div></div>
 <script>
@@ -37,8 +37,8 @@ const st=$('st'),cam=$('cam');let tab,run=0;const rs=()=>cam.style.setProperty('
 const C={u:'#6cc0f5',e:'#ff6b5c',q:'#f2c14e'},DK={u:'#0d3551',e:'#571610',q:'#503b09'},GL={u:'曹',e:'袁',q:'?'};
 const WHO={조홍:'u',순유:'u',왕삼:'u',덕배:'u',마오:'u',조노:'u',나:'u',전령:'u','문 안의 군관':'u','앞의 병사':'q'};
 const INFO={
-map:['지도 띄우기','어디가 뚫렸고 누가 어디 서 있는지, 글만 읽으면 머릿속에 안 그려집니다.','파란 부대가 우리, 빨간 부대가 적입니다. 글이 넘어갈 때마다 부대가 실제로 움직입니다. 마지막에 우리가 어떤 꼴로 갇혔는지가 한눈에 보이는 게 목표입니다.','글을 넘기면서 두 부대가 움직이는 걸 보세요.'],
-sig:['신호 외우기','밤에 적이 우리 신호를 훔쳐 씁니다. 플레이어가 그 신호를 모르고 있으면 하나도 안 놀랍습니다.','낮에 웃으면서 외운 신호를 밤에 적한테서 듣게 합니다. 그다음에는 수상한 데를 직접 살펴보고 문을 열지 정합니다.','덕배가 되어 신호를 해 보세요. 일부러 틀려 봐도 됩니다. 소리가 납니다.'],
+map:['지도 띄우기','글만 읽으면 우리가 어디서 막고 적이 어디로 오는지 머릿속에 안 그려집니다.','파란 부대가 우리, 빨간 부대가 적입니다. 글을 넘기면 부대가 움직입니다. 왜 저 문 하나를 두고 죽기 살기로 싸우는지 알게 하려는 장면입니다.','글을 넘기면서 두 부대가 움직이는 걸 보세요.'],
+sig:['신호 외우기','새벽에 적이 우리 신호를 그대로 따라 합니다. 플레이어가 그 신호를 모르면 하나도 안 놀랍습니다.','저녁에 웃으면서 해 본 신호를 새벽에 다시 봅니다. 이번에는 진짜 우리 편인지 살펴보고 문을 열지 정합니다.','단추를 순서대로 눌러 신호를 해 보세요. 일부러 틀려 봐도 됩니다. 소리가 납니다.'],
 emp:['병력패 옮기기','원고에서는 절반을 보내든 다 보내든 결국 똑같이 끝납니다. 그래서 고를 이유가 없었습니다.','이번에는 결과를 갈랐습니다. 한쪽은 서쪽 진지가 살고, 한쪽은 우리 부상병이 삽니다. 둘 다 살리는 길은 없습니다.','파란 "예비대 절반" 패를 끌거나 눌러서 서쪽 진지로 보내세요. 하나만 보낼 수도, 둘 다 보낼 수도 있습니다.']};
 const chip=(x,y,t,c,d)=>{const w=[...t].reduce((a,ch)=>a+(/[ .·]/.test(ch)?.36:1),0)*F+28;return `<rect x="${x-w/2}" y="${y-F*.86}" width="${w}" height="${F*1.45}" rx="8" fill="${d}" stroke="${c}" stroke-width="4"/><text x="${x}" y="${y+F*.22}" text-anchor="middle" font-size="${F}" font-weight="600" fill="#fff">${t}</text>`};
 function unit([x,y,s,t,n=6,k]){const c=C[s],d=DK[s];let o='';
@@ -50,95 +50,104 @@ let live={};function units(o){for(const k in live)if(!o[k]){const e=live[k];e.st
  for(const k in o){const v=o[k];let e=live[k];if(!e){e=document.createElementNS('http://www.w3.org/2000/svg','g');e.setAttribute('class','u');$('us').append(e);live[k]=e}
  const sig=JSON.stringify(v.slice(2));if(e.dataset.s!==sig){e.innerHTML=unit(v);e.dataset.s=sig}e.style.transform=`translate(${v[0]}px,${v[1]}px)`}}
 function look(f){const [x,y,z,w]=f||[1000,562,1],m=SM&&!w?Math.max(z,1.55):z,k=v=>Math.max(-(m-1)/2,Math.min((m-1)/2,v));cam.style.transform=m===1?'none':`translate(${k((.5-x/2000)*m)*100}%,${k((.5-y/1125)*m)*100}%) scale(${m})`}
-function show(b){const w=b.w||'';$('who').textContent=w;$('who').style.color=C[WHO[w]]||'#d8b36a';$('say').textContent=b.t;$('say').className=b.c?'c':'';if(b.u)units(b.u);if(b.n!==undefined)$('now').textContent=b.n;if(b.f)look(b.f);if(b.x!==undefined)$('ex').innerHTML=b.x;b.go&&b.go()}
+function show(b){const w=b.w||'';$('who').textContent=w;$('who').style.color=C[WHO[w]]||'#d8b36a';$('say').textContent=b.t;$('say').className=b.c?'c':'';if(b.u)units(b.u);if(b.n!==undefined)$('now').textContent=b.n;if(b.f)look(b.f);if(b.g!==undefined)wall(b.g);if(b.x!==undefined)$('ex').innerHTML=b.x;b.go&&b.go()}
 function ft(...b){$('ft').innerHTML='';b.forEach(([t,f,m,d,s])=>{const e=document.createElement('button');if(!t){const d=document.createElement('i');d.style.flexBasis='100%';$('ft').append(d);return}e.className='b'+(m?' m':'');e.textContent=t;if(s){const q=document.createElement('small');q.textContent=s;e.append(q)}e.disabled=!!d;e.onclick=()=>f(e);$('ft').append(e)})}
 function seq(a,done){let i=0;const s=()=>{show(a[i]);ft(['다음',()=>{++i<a.length?s():done()},1])};s()}
-function clear(){$('ex').innerHTML='';$('act').innerHTML='';$('pad').innerHTML='';$('now').textContent='';units({})}
+function clear(){$('act').className='';$('ex').innerHTML='';$('act').innerHTML='';$('pad').innerHTML='';$('now').textContent='';units({})}
 function start(t){tab=t;run++;const id=run;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));clear();$('us').innerHTML='';live={};
- $('bg').src=t==='emp'?IMG.all:IMG.east;$('lgq').hidden=t!=='sig';look();show({t:''});ft();rs();const i=INFO[t],n=$('in');n.hidden=false;n.scrollTop=0;
+ t==='emp'?$('ba').innerHTML='':wall();$('bg').src=t==='emp'?IMG.all:IMG.east;$('lgq').hidden=t!=='sig';look();show({t:''});ft();rs();const i=INFO[t],n=$('in');n.hidden=false;n.scrollTop=0;
  n.innerHTML=`<h1>${i[0]}</h1><h2>왜 필요한가</h2><p>${i[1]}</p><h2>노린 것</h2><p>${i[2]}</p><h2>해 볼 것</h2><p>${i[3]}</p><button class="b m">해 보기</button>`;n.querySelector('button').onclick=()=>{n.hidden=true;({map:mapGo,sig:sigGo,emp:empGo})[t](id)}}
 function end(html){const n=$('in'),o=['map','sig','emp'],x=o[o.indexOf(tab)+1];n.innerHTML=html;const a=(t,f,m)=>{const b=document.createElement('button');b.className='b'+(m?' m':'');b.textContent=t;b.onclick=f;n.append(b)};a('다시 해 보기',()=>start(tab),!x);if(x)a(INFO[x][0]+' 보기',()=>start(x),1);n.hidden=false;n.scrollTop=0;ft()}
 const DF='<defs><marker id="r" markerWidth="4" markerHeight="4" refX="1.5" refY="2" orient="auto"><path d="M0 0L4 2L0 4z" fill="#ff6b5c"/></marker><marker id="l" markerWidth="4" markerHeight="4" refX="1.5" refY="2" orient="auto"><path d="M0 0L4 2L0 4z" fill="#6cc0f5"/></marker></defs>';
 const G='stroke="#ffe08f" stroke-width="13" fill="none" stroke-linecap="round" class="pulse"',X=(x,y,t,s=-1)=>`<path d="M${x-32} ${y-32}L${x+32} ${y+32}M${x+32} ${y-32}L${x-32} ${y+32}" stroke="#fff" stroke-width="15" stroke-linecap="round"/>`+chip(x+(SM?0:s*150),y+(SM?85:0),t,'#fff','#222');
-const AR=(d,s)=>`<path d="${d}" stroke="${s==='u'?'#6cc0f5':'#ff6b5c'}" stroke-width="20" fill="none" marker-end="url(#${s==='u'?'l':'r'})" class="pulse"/>`,GATE=`<rect x="876" y="430" width="146" height="172" rx="10" ${G}/>`,L1=`<path d="M1397 200L1500 910" ${G}/>`+chip(1480,820,'첫 번째 말뚝 줄','#ffe08f','#222'),L2=`<path d="M1213 195L1252 920" ${G}/>`+chip(1225,820,'두 번째 말뚝 줄','#ffe08f','#222');
+const AR=(d,s)=>`<path d="${d}" stroke="${s==='u'?'#6cc0f5':'#ff6b5c'}" stroke-width="20" fill="none" marker-end="url(#${s==='u'?'l':'r'})" class="pulse"/>`,GATE=`<rect x="876" y="430" width="146" height="172" rx="10" ${G}/>`,L1=`<path d="M1397 200L1500 910" ${G}/>`+chip(1470,SM?770:860,'앞줄: 밧줄','#ffe08f','#222'),L2=chip(1225,860,'뒷줄: 흙가마니','#ffe08f','#222');
+function wall(gap){let o='';for(let y=190;y<930;y+=27){if(gap&&y>470&&y<665){if(y%2)o+=`<rect x="${1195+(y*37%90)}" y="${y}" width="44" height="24" rx="10" fill="#8d7348" stroke="#3a2c17" stroke-width="3" transform="rotate(${y%50-25} 1230 ${y})"/>`;continue}const x=1213+(y-195)*.054;for(const d of[-46,-2])o+=`<rect x="${x+d+(Math.round(y/27)%2?8:0)}" y="${y}" width="46" height="27" rx="10" fill="#b0925c" stroke="#3a2c17" stroke-width="3"/>`}$('ba').innerHTML=o}
 /* 1 */
 const me=(x,y,n=6)=>[x,y,'u','내 부대',n],zh=(x,y,n=9)=>[x,y,'e','장합군',n],BR='<path d="M1748 455L1788 655" stroke="#0a0a0c" stroke-width="46"/><path d="M1748 455L1788 655" stroke="#ff6b5c" stroke-width="7" stroke-dasharray="14 12"/>';
 const CLOSED=DF+BR+X(938,215,'막힘')+X(952,825,'막힘',1)+X(1411,985,'잠김');
 function mapGo(){seq([
-{n:'저녁 · 싸우기 전',t:'솥은 두 말뚝 줄 사이에 걸었다. 바깥 목책이 뚫리면 여기가 그대로 싸움터가 된다. 다들 알면서 밥은 잘 먹었다.',u:{me:me(1345,560)},f:[1350,560,1.25],x:''},
-{w:'덕배',t:'"군후. 저 앞줄에서 밀리면 어디로 뜁니까?"',x:L1},
-{w:'나',t:'"뛰지 마. 등 보이면 바로 찔려. 방패 든 채로 뒷걸음쳐서 두 번째 줄까지만 와. 거기서 다시 막는다."',x:DF+L2+AR('M1420 340H1290','u')},
-{w:'덕배',t:'"거기서도 밀리면요?"',x:L2},
-{w:'나',t:'"뒤에 작은 문 보이지? 피난문이야. 다친 사람은 저 문으로 내보낸다."',x:GATE,f:[1080,540,1.35]},
-{w:'왕삼',t:'"너는 밥 먹다 말고 다칠 생각부터 하냐?"',x:''},
-{t:'피난문 뒤가 바로 군량 창고다. 양옆으로는 본영에 드나드는 통로가 하나씩 있고, 남쪽엔 바깥으로 나가는 문이 또 있다. 처음부터 나한테 맡겼으면 문을 이렇게 많이 내지는 않았다.',x:GATE+`<ellipse cx="940" cy="222" rx="74" ry="50" ${G}/><ellipse cx="955" cy="836" rx="74" ry="55" ${G}/><rect x="1290" y="920" width="250" height="150" rx="10" ${G}/>`,f:[1130,560,1]},
-{c:1,n:'새벽 · 싸움 중',t:'몇 시간 뒤. 장합이 바깥 목책을 뚫었다.',u:{me:me(1500,560),zh:zh(1880,555)},x:DF+BR,f:[1500,560,1.15]},
-{t:'장합군이 뚫린 자리로 쏟아져 들어왔다. 첫 번째 줄은 얼마 버티지 못했다.',u:{me:me(1350,560),zh:zh(1610,555)},x:DF+BR+AR('M1830 400H1700')},
-{w:'나',t:'"뒷걸음쳐! 두 번째 줄에서 받는다!"',u:{me:me(1150,560),zh:zh(1420,555)},x:DF+BR+L2,f:[1250,560,1.15]},
-{t:'우리가 물러나자 순유가 양쪽 통로를 수레로 막고 남문을 잠갔다. 들어온 장합을 가두는 작전이었다. 가두기는 했는데, 우리도 그 안에 있었다.',x:CLOSED,f:[1250,560,1]},
-{w:'왕삼',t:'"나리, 이제 뒤로 더 갈 데가 없습니다."'},
-{w:'나',t:'"알고 있소. 저 문까지 내주면 장합이 창고로 들어가오. 여기서 막읍시다."',x:CLOSED+GATE+AR('M1330 400H1090')}],
-()=>end('<h1>지도 장면은 여기까지입니다</h1><p>게임에서는 바로 뒤에 "피난문 쪽으로 물러난다 / 이 자리에서 막는다"를 고릅니다. 플레이어는 이제 문이 하나 남았고, 그 뒤가 창고라는 걸 알고 고릅니다.</p>'))}
+{n:'저녁 · 싸우기 전',t:'우리 진지에는 말뚝이 두 줄로 박혀 있다. 앞줄에는 밧줄만 걸었고, 뒷줄에는 흙가마니를 가슴 높이까지 쌓았다.',u:{me:me(1345,560)},f:[1350,560,1.25],x:L1+L2},
+{w:'덕배',t:'"군후, 앞에는 밧줄밖에 없는데 저걸로 적을 막을 수 있습니까?"',x:L1},
+{w:'나',t:'"못 막지. 달려오다가 걸려 넘어지라고 쳐 둔 거야. 싸움은 뒤에 있는 흙가마니에서 한다."',x:L2},
+{w:'왕삼',t:'"저거 쌓느라 허리가 나갔습니다. 적이 안 오면 억울할 것 같습니다."'},
+{w:'나',t:'"나는 억울한 쪽이 좋소."',x:''},
+{t:'흙가마니 뒤에는 작은 문이 하나 있다. 다친 병사를 안으로 들여보내는 피난문이다. 문 안쪽은 군량 창고다. 적이 저 문으로 들어가 불이라도 지르면 우리는 내일부터 굶는다.',x:GATE,f:[1080,540,1.35]},
+{c:1,n:'새벽 · 싸움 중',t:'새벽에 장합이 바깥 목책을 무너뜨리고 들어왔다.',u:{me:me(1480,560),zh:zh(1880,555)},x:DF+BR,f:[1500,560,1.15]},
+{w:'나',t:'"물러나! 흙가마니 뒤로!"',x:DF+BR+AR('M1420 400H1300','u')},
+{t:'우리를 쫓아오던 적병들이 밧줄에 걸려 넘어졌다. 뒤에서 달려오던 병사들이 그 위로 엎어졌다. 그사이 우리는 흙가마니를 넘었다.',u:{me:me(1105,560),zh:zh(1510,555)},x:DF+BR+L1,f:[1300,560,1.15]},
+{t:'가마니 위에 방패를 걸치고 그 사이로 창을 내밀었다. 정신없이 밀고 들어오던 장합군이 그 앞에서 멈췄다.',u:{me:me(1105,560),zh:zh(1390,555)},x:DF+BR},
+{t:'그동안 순유가 통로 두 곳을 수레로 막고 남문을 잠갔다. 장합이 본영으로 못 들어가게 막은 것이다. 문제는 우리도 못 들어간다는 거였다.',x:CLOSED,f:[1250,560,1]},
+{w:'왕삼',t:'"나리, 이제 들어갈 데가 저 피난문밖에 없습니다."',x:CLOSED+GATE},
+{w:'나',t:'"장합도 마찬가지요. 이제 저 문만 노릴 거요."',x:CLOSED+GATE+AR('M1330 400H1050')}],
+()=>end('<h1>지도 장면은 여기까지입니다</h1><p>게임에서는 바로 뒤에 "부상병을 데리고 피난문으로 간다 / 흙가마니에서 계속 막는다"를 고릅니다.</p>'))}
 /* 2 */
-const I={flag:'<svg viewBox="0 0 100 100"><path d="M22 92L74 12M78 92L26 12" stroke="#a98b5a" stroke-width="5"/><path d="M74 12L98 30L84 50L60 34zM26 12L2 30L16 50L40 34z" fill="#c4503f"/></svg>',gong:'<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="36" fill="#a97a35" stroke="#e5bd6c" stroke-width="5"/><circle cx="50" cy="54" r="12" fill="#d9a951"/><path d="M28 24L36 6H64L72 24" fill="none" stroke="#a98b5a" stroke-width="4"/></svg>',
-palm:'<svg viewBox="0 0 100 100"><g fill="#d9b18c" stroke="#5a412b" stroke-width="2"><rect x="28" y="50" width="11" height="42" rx="5"/><rect x="41" y="50" width="11" height="48" rx="5"/><rect x="54" y="50" width="11" height="45" rx="5"/><rect x="67" y="46" width="10" height="36" rx="5"/><rect x="12" y="38" width="30" height="13" rx="6" transform="rotate(35 27 44)"/><rect x="28" y="20" width="49" height="42" rx="12"/><rect x="36" y="0" width="32" height="24"/></g></svg>',
+const I={yell:'<svg viewBox="0 0 100 100"><path d="M14 40H34L66 18V82L34 60H14Z" fill="#d9b18c" stroke="#5a412b" stroke-width="3"/><path d="M76 34Q88 50 76 66M84 24Q102 50 84 76" fill="none" stroke="#e5bd6c" stroke-width="5"/></svg>',flag:'<svg viewBox="0 0 100 100"><path d="M22 92L74 12M78 92L26 12" stroke="#a98b5a" stroke-width="5"/><path d="M74 12L98 30L84 50L60 34zM26 12L2 30L16 50L40 34z" fill="#c4503f"/></svg>',gong:'<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="36" fill="#a97a35" stroke="#e5bd6c" stroke-width="5"/><circle cx="50" cy="54" r="12" fill="#d9a951"/><path d="M28 24L36 6H64L72 24" fill="none" stroke="#a98b5a" stroke-width="4"/></svg>',
+palm:'<svg viewBox="0 0 100 100"><g transform="rotate(180 50 50)" fill="#d9b18c" stroke="#5a412b" stroke-width="2"><rect x="28" y="50" width="11" height="42" rx="5"/><rect x="41" y="50" width="11" height="48" rx="5"/><rect x="54" y="50" width="11" height="45" rx="5"/><rect x="67" y="46" width="10" height="36" rx="5"/><rect x="12" y="38" width="30" height="13" rx="6" transform="rotate(35 27 44)"/><rect x="28" y="20" width="49" height="42" rx="12"/><rect x="36" y="0" width="32" height="24"/></g></svg>',
 fist:'<svg viewBox="0 0 100 100"><g fill="#d9b18c" stroke="#5a412b" stroke-width="2"><rect x="36" y="66" width="32" height="32"/><rect x="24" y="24" width="54" height="50" rx="14"/><rect x="24" y="20" width="13" height="28" rx="6"/><rect x="38" y="17" width="13" height="30" rx="6"/><rect x="52" y="17" width="13" height="30" rx="6"/><rect x="66" y="20" width="12" height="28" rx="6"/><rect x="20" y="50" width="40" height="14" rx="7"/></g></svg>'};
 let ac;function bong(){try{ac=ac||new(window.AudioContext||webkitAudioContext)();ac.resume();[196,293,415,587].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.16/(i+1),ac.currentTime);g.gain.exponentialRampToValueAtTime(.0005,ac.currentTime+1.3);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+1.3)})}catch(e){}}
 function put(k){const s=document.createElement('span');s.className='g';s.innerHTML=I[k];$('act').append(s);if(k==='gong')bong()}
 function pad(o){$('pad').innerHTML='';o.forEach(([k,t,f])=>{const b=document.createElement('button');b.innerHTML=I[k]+t;b.onclick=()=>f(k);$('pad').append(b)})}
 function sigGo(id){seq([
-{n:'저녁 · 밥 먹는 자리',t:'순유가 피난문 여는 신호를 정해 줬다. 밤에는 누가 우리 편인지 얼굴로 못 알아본다. 신호가 맞지 않으면 문을 안 열기로 했다.',u:{me:me(1330,560)},x:GATE,f:[1130,540,1.35]},
-{w:'왕삼',t:'"잘 들어! 피난문 앞에 가면 깃발 두 개를 엇갈려 든다! 그다음에 징을 세 번 친다! 그래도 문은 안 열려. 나리가 보고 손바닥을 내리셔야 열린다!"'},
+{n:'저녁 · 밥 먹는 자리',t:'저녁을 먹는데 왕삼이 병사들을 불러 모았다. 피난문을 여는 신호를 가르칠 참이었다.',u:{me:me(1345,560)},x:GATE,f:[1130,540,1.35]},
+{w:'왕삼',t:'"밤에는 누가 우리 편인지 얼굴이 안 보인다. 그러니까 문 앞에 가면 신호를 해라. 깃발 두 개를 이렇게 엇갈려 들고, 징을 세 번 치는 거다."'},
 {w:'마오',t:'"징을 잃어버리면 어떡합니까?"'},{w:'왕삼',t:'"솥뚜껑이라도 쳐! 덕배, 나와서 해 봐."'}],()=>{
- show({c:1,t:'덕배가 되어 신호를 해 보세요.'});ft();const W=['flag','gong','gong','gong','palm'];let i=0;
- const E=k=>k==='fist'?'"주먹은 나리가 열지 말라고 하실 때 쥐시는 거다! 다시!"':i===0?'"깃발부터 들어야지! 캄캄한 데서 징만 치면 누군 줄 알고 열어 주냐? 다시!"':k==='flag'?'"깃발은 들었잖아! 이제 징을 쳐! 다시!"':k==='gong'?'"세 번이라니까! 밤새 칠 거냐? 다시!"':'"징을 세 번 다 쳐야지! 다시!"';
- const hit=k=>{if(i>=5)return;if(k===W[i]){put(k);i++;if(i===5){$('pad').innerHTML='';setTimeout(()=>{if(run===id)$('act').innerHTML=''},1500);seq([{w:'왕삼',t:'"그렇지! 자다가 깨도 그렇게 해!"'},{t:'빈 들것을 하나 세워 놓고 진짜처럼 맞춰 봤다. 내가 손바닥을 내리자 문 안에서 빗장이 빠졌다. 이 정도면 됐다고, 그때는 생각했다.'}],()=>night(id))}
-  else show({c:1,t:['','좋습니다. 이제 징입니다.','한 번.','두 번.','세 번. 이제 나리의 손바닥이 내려갈 차례입니다.'][i]})}else{const m=E(k);$('act').innerHTML='';i=0;show({w:'왕삼',t:m})}};
- pad([['flag','깃발 둘',hit],['gong','징',hit],['fist','주먹',hit],['palm','손바닥',hit]])})}
-const NU={me:me(1285,330,4),our:[1080,770,'u','우리 들것 둘',2,'st']},FN=[1110,545,1.5];
-function night(id){$('act').innerHTML='';const q=(x,y)=>[x,y,'q','들것 멘 병사들',6];seq([
-{c:1,n:'새벽 · 피난문 앞',t:'몇 시간 뒤. 우리는 피난문 앞까지 밀렸다.',u:{...NU,zh:[1080,500,'e','장합군',4]},x:'',f:FN},
-{t:'적이 문에 달라붙어 있어서 우리 부상병을 들여보낼 수가 없었다. 그때 뚫린 목책 쪽에서 들것을 멘 병사들이 뛰어왔다. 다들 우리 갑옷을 입고 있었다.',u:{...NU,zh:[1080,500,'e','장합군',4],q:q(1390,560)}},
-{w:'앞의 병사',t:'"둑길로 갔던 지원병이오! 매복을 당했소! 남문이 잠겨서 밖으로 돌아왔소. 다친 사람들이 있으니 문 좀 열어 주시오!"'},
-{t:'지원병이 둑길에서 매복을 당한 것도, 남문이 잠긴 것도 맞는 말이었다. 그들이 창을 몇 번 휘두르자 문 앞의 적이 비켜났다.',u:{...NU,zh:[1370,790,'e','장합군',4],q:q(1100,510)}},
-{w:'마오',t:'"군후! 저 마오입니다! 도망쳐 나왔습니다! 문 좀 열어 주십시오!"'},
-{t:'아까 적에게 끌려갔던 마오가 깃발 두 개를 엇갈려 들었다. 뒤에서 징이 세 번 울렸다.',go(){put('flag');[1,2,3].forEach(n=>setTimeout(()=>{if(run===id&&$('act').children.length)put('gong')},n*700))}},
-{w:'문 안의 군관',t:'"군후! 신호가 맞소! 문을 열어도 되겠소?"'}],()=>pick(id))}
-const CL=[['들것을 본다','사람이 누우면 들것 가운데가 처진다. 저 들것들은 가운데가 판판하고 양 끝만 불룩했다. 다섯이나 되는데 앓는 소리도 안 났다.'],['마오의 발을 본다','마오가 끌려간 자리에 신발 한 짝이 떨어져 있어서 내가 주워 뒀다. 그런데 지금 마오는 두 발에 다 신을 신고 있었다. 누가 신겨 줬지?'],['비켜난 적을 본다','밤새 한 발도 안 물러서던 장합군이다. 그런데 창 몇 번에 길을 내줬다. 게다가 멀리 가지도 않고 이쪽만 보고 있었다.'],['우리 들것을 본다','문밖에 우리 들것 둘이 남아 있었다. 그 위에 누운 병사가 나를 보고 손을 들었다. 문이 열리는 줄 아는 모양이다.']];
-function pick(id){const seen=new Set();const m=()=>{ft(...CL.map(([t,s],i)=>[t,()=>{seen.add(i);show({t:s});m()}]),['',()=>{}],['손바닥을 내린다',()=>res(1),1,0],['주먹을 쥔다',()=>res(0),1,0]);[...$('ft').children].forEach((b,i)=>{if(seen.has(i))b.classList.add('seen')})};show({c:1,t:'살펴보고 싶은 곳을 누르세요. 다 안 봐도 됩니다. 손바닥을 내리면 문이 열리고, 주먹을 쥐면 문을 안 엽니다.'});m()}
-function res(o){$('act').innerHTML='';put(o?'palm':'fist');const R=(x,y)=>[x,y,'e','변장한 장합군',6],z=[1370,790,'e','장합군',4];
- o?seq([{w:'나',t:'"우리 들것 둘만 들여! 나머지는 거기 세워 둬!"'},{t:'빗장이 빠지고 우리 들것이 문턱을 넘었다. 바로 그 뒤로 다른 들것이 밀고 들어와 문틈에 걸렸다. 거적 밑에 있던 건 사람이 아니라 창이었다.',u:{me:me(1285,330,4),our:[660,640,'u','우리 들것 둘',2,'st'],q:R(1040,510),zh:z}},{w:'조노',t:'"문 닫아! 저것들 우리 편 아니야!"',x:DF+AR('M1290 640H1090')}],()=>end('<h1>문을 열었습니다</h1><table><tr><th>우리 부상병</th><td>둘 다 살아서 문 안으로 들어감</td></tr><tr><th>피난문</th><td>반쯤 뚫림. 막던 방패병 셋이 죽음</td></tr><tr><th>마오</th><td>다시 끌려감</td></tr></table><p style="margin-top:14px">다시 해서 주먹을 쥐면 결과가 달라집니다.</p>'))
- :seq([{w:'나',t:'"열지 마! 장합 쪽 병사들이다!"'},{w:'마오',t:'"군후! 저 진짜 마오입니다!"'},{t:'그 말은 진짜였다. 마오의 손목에 묶인 줄이 당겨지더니, 거적이 젖혀지고 창이 쏟아져 나왔다.',u:{...NU,q:R(1140,510),zh:z}},{t:'문은 지켰다. 우리 들것 위에서 손을 들었던 병사는 문밖에서 숨을 거뒀다.',u:{me:me(1285,330,4),our:[1080,770,'u','우리 들것',2,'st'],q:R(1330,560),zh:z},x:GATE}],()=>end('<h1>문을 열지 않았습니다</h1><table><tr><th>우리 부상병</th><td>한 사람이 문밖에서 죽음</td></tr><tr><th>피난문</th><td>지켜 냄</td></tr><tr><th>마오</th><td>다시 끌려감</td></tr></table><p style="margin-top:14px">다시 해서 손바닥을 내리면 결과가 달라집니다.</p>'))}
+ show({c:1,t:'덕배 차례입니다. 신호를 해 보세요.'});ft();const W=['flag','gong','gong','gong'];let i=0;
+ const E=k=>k==='yell'?'"그 말은 적도 할 줄 안다! 처음부터 다시!"':i===0?'"깃발부터 들어야지! 처음부터 다시!"':'"깃발은 벌써 들었잖아! 징을 쳐야지! 처음부터 다시!"';
+ const hit=k=>{if(i>=4)return;if(k===W[i]){put(k);i++;if(i===4){$('pad').innerHTML='';seq([{w:'왕삼',t:'"그렇지! 자다가 깨서도 그렇게 해야 된다."'},{w:'덕배',t:'"그럼 바로 문을 열어 줍니까?"'},{w:'왕삼',t:'"문은 나리가 열라고 하셔야 연다. 손을 펴시면 열고, 주먹을 쥐시면 안 연다."',go(){$('act').innerHTML='';put('palm');put('fist')}},{w:'덕배',t:'"그냥 열라고 소리치시면 안 됩니까?"'},{w:'왕삼',t:'"싸움터에서 그게 들리겠냐? 지금도 네가 밥 씹는 소리밖에 안 들린다."'}],()=>hand(id))}
+  else show({c:1,t:['','깃발을 들었습니다. 이제 징을 치세요.','한 번 쳤습니다.','두 번 쳤습니다.'][i]})}else{const m=E(k);$('act').innerHTML='';i=0;show({w:'왕삼',t:m})}};
+ pad([['flag','깃발 들기',hit],['gong','징 치기',hit],['yell','소리치기',hit]])})}
+function hand(id){$('act').innerHTML='';ft();show({c:1,t:'이제 내 차례입니다. 문 안의 군관이 내 손을 보고 있습니다.'});const go=k=>{$('pad').innerHTML='';$('act').innerHTML='';put(k);seq([{t:k==='palm'?'손을 펴 보이자 군관이 문을 열었다.':'주먹을 쥐어 보이자 군관이 문에서 손을 뗐다. 덕배가 문 앞에서 멋쩍게 서 있었다.'}],()=>night(id))};pad([['palm','손을 편다',go],['fist','주먹을 쥔다',go]])}
+const BIG=(x,y)=>[x,y,'e','장합군',12],BOW=[850,330,'u','문 위 궁수',3],NU={me:me(1130,250,4),bow:BOW,our:[1080,790,'u','우리 부상병 둘',2,'st'],zh:BIG(1500,560)},FN=[1130,545,1.45];
+function night(id){$('act').innerHTML='';$('act').className='n';const q=(x,y)=>[x,y,'q','들것 든 병사들',6];seq([
+{c:1,n:'그날 밤',t:'그날 밤, 마오가 군량을 나르러 나갔다가 장합군에게 잡혀갔다. 끌려간 자리에는 신발 한 짝만 남아 있었다.',u:{me:me(1345,560),zh:[1890,300,'e','장합군',4],ma:[1800,640,'u','마오',1]},x:DF+AR('M1800 520V430'),f:[1500,540,1.25]},
+{n:'새벽 · 피난문 앞',t:'새벽에 흙가마니 한쪽이 무너졌다. 장합군이 그리로 들어와 피난문을 도끼로 찍기 시작했다.',u:{...NU,ax:[1090,525,'e','도끼 든 병사들',4]},g:1,x:'',f:FN},
+{t:'문 위에서 우리 궁수들이 활을 쏘았다. 도끼를 든 병사들은 절반이 쓰러지고, 나머지는 돌아서서 달아났다.',u:{...NU,ax:[1330,560,'e','도끼 든 병사들',2]},x:DF+AR('M960 505H1140','u')},
+{t:'도끼질이 그쳤다. 우리 부상병 둘이 들것에 누워 문이 열리기를 기다리고 있었다. 그때 무너진 목책 쪽에서 병사 서른쯤이 들것을 들고 뛰어왔다. 모두 우리 갑옷을 입고 있었다.',u:{...NU,q:q(1290,560),zh:BIG(1560,560)},x:''},
+{w:'앞의 병사',t:'"지원병이오! 오는 길에 적을 만났소! 다친 사람들이 있으니 문 좀 열어 주시오!"',u:{...NU,q:q(1100,520),zh:BIG(1560,560)}},
+{w:'마오',t:'"군후! 저 마오입니다! 도망쳐 왔습니다!"'},
+{t:'정말 마오였다. 마오가 깃발 두 개를 엇갈려 들자 뒤에서 징이 세 번 울렸다.',go(){put('flag');const f=$('act').firstChild;[1,2,3].forEach(n=>setTimeout(()=>{if(run===id&&f.isConnected)put('gong')},n*700))}},
+{w:'문 안의 군관',t:'"군후! 신호가 맞소! 문을 열까요?"'}],()=>pick(id))}
+const CL=[['들것을 살핀다','사람이 누우면 들것이 아래로 처진다. 그런데 저 들것들은 판판했다. 다친 사람을 싣고 뛰었다는데 앓는 소리도 안 났다.'],['마오를 살핀다','마오는 신발 한 짝을 흘리고 끌려갔다. 그런데 지금은 두 발에 다 신고 있다. 도망치는 사람이 신발은 어디서 났지?'],['장합군을 살핀다','장합군이 가만히 서 있었다. 들것이 바로 앞을 지나왔는데 활 한 발 쏘지 않았다.'],['우리 부상병을 살핀다','들것에 누운 병사가 나를 보고 손을 들었다. 이제 문이 열리는 줄 아는 모양이다.']];
+function pick(id){const seen=new Set();const m=()=>{ft(...CL.map(([t,s],i)=>[t,()=>{seen.add(i);show({t:s});m()}]),['',()=>{}],['손을 편다 (문을 연다)',()=>res(1),1,0],['주먹을 쥔다 (열지 않는다)',()=>res(0),1,0]);[...$('ft').children].forEach((b,i)=>{if(seen.has(i))b.classList.add('seen')})};show({c:1,t:'정말 우리 편일까요? 살펴보고 나서 문을 열지 정하세요.'});m()}
+function res(o){$('act').innerHTML='';put(o?'palm':'fist');const R=(x,y)=>[x,y,'e','변장한 장합군',6],why='<h2>장합이 노린 것</h2><p>서른 명으로 진지를 뺏으려던 게 아닙니다. 문이 안 닫히게 서른 명이 붙들고 있으면, 뒤에 있는 큰 부대가 창고로 들어가 군량을 태울 수 있습니다.</p>';
+ o?seq([{w:'나',t:'"우리 부상병부터 들여보내! 나머지는 기다리게 해!"'},
+ {t:'문이 열리고 우리 부상병 둘이 안으로 들어갔다. 군관이 문을 닫으려는데, 뒤따라온 들것이 문틈에 끼었다. 들것 위의 거적을 걷자 사람은 없고 창만 가득했다.',u:{...NU,our:[660,640,'u','우리 부상병 둘',2,'st'],q:R(1040,520),zh:BIG(1560,560)}},
+ {t:'가짜 부상병들이 창을 꺼내 들고 문을 붙잡았다. 그러자 뒤에서 기다리던 장합군이 한꺼번에 문으로 달려왔다.',u:{...NU,our:[660,640,'u','우리 부상병 둘',2,'st'],q:R(1040,520),zh:BIG(1300,560)},x:DF+AR('M1420 380H1180'),go(){$('act').innerHTML=''}},
+ {w:'조노',t:'"들것부터 빼! 저것들 다 들어오면 창고가 끝장이오!"'},
+ {t:'조노가 들것을 걷어차고 방패병들이 문을 밀었다. 문은 반밖에 안 닫혔다. 우리는 그 틈을 막고 싸웠다.'}],()=>end('<h1>문을 열었습니다</h1><table><tr><th>우리 부상병</th><td>둘 다 안으로 들어가 살았음</td></tr><tr><th>피난문</th><td>문이 안 닫혀 문틈에서 싸움. 방패병 셋이 죽음</td></tr><tr><th>마오</th><td>다시 끌려감</td></tr></table>'+why))
+ :seq([{w:'나',t:'"열지 마! 우리 편이 아니다!"'},{w:'마오',t:'"군후! 저 진짜 마오입니다!"'},
+ {t:'마오는 진짜였다. 가짜는 마오 뒤에 선 서른 명이었다. 문이 열리지 않자 그들은 들것에서 창을 꺼내 우리에게 달려들었다.',u:{...NU,q:R(1100,520),zh:BIG(1560,560)},x:DF+AR('M1010 420V330'),go(){$('act').innerHTML=''}},
+ {t:'문은 지켰다. 하지만 우리 부상병 둘은 안으로 들어가지 못했고, 날이 밝기 전에 하나가 죽었다.',u:{...NU,our:[1080,790,'u','하나가 죽음',2,'st'],q:R(1330,560),zh:BIG(1580,560)},x:GATE}],()=>end('<h1>문을 열지 않았습니다</h1><table><tr><th>우리 부상병</th><td>하나가 문밖에서 죽음</td></tr><tr><th>피난문</th><td>지켜 냄. 창고도 무사함</td></tr><tr><th>마오</th><td>다시 끌려감</td></tr></table>'+why))}
 /* 3 */
 const HOME=SM?[[1700,870],[1700,1035]]:[[1790,900],[1790,1000]],WEST=SM?[[470,850],[470,1010]]:[[480,790],[480,890]],TS=SM?' scale(1.7)':'';
 const EU={gw:[300,600,'u','관우',4],gl:[90,905,'e','고람군',6],me:[1545,470,'u','내 부대',4],zh:[1920,420,'e','장합군',6]};
 function toks(at){return [0,1].map(i=>{const p=(at[i]?WEST:HOME)[i];return `<g class="tok" data-i="${i}" transform="translate(${p})${TS}" tabindex="0" role="button" aria-label="예비대 절반 ${i+1}"><rect x="-118" y="-41" width="236" height="82" rx="10" fill="#0d3551" stroke="#6cc0f5" stroke-width="7"/><text y="14" text-anchor="middle" font-size="40" font-weight="600" fill="#fff">예비대 절반</text></g>`}).join('')}
 const ATW=DF+'<path d="M105 780L190 700" stroke="#ff6b5c" stroke-width="18" marker-end="url(#r)" class="pulse"/>';
 function empGo(id){const T0=toks([0,0]);seq([
-{n:'한밤중 · 두 군데서 동시에 위험',t:'서쪽 진지에서는 관우가 고람과 싸우고 있었다. 내 진지 앞에는 장합이 와 있는데, 아직 움직이지 않았다.',u:EU,x:ATW+T0,f:[1000,600,1,1]},
-{w:'조홍',t:'"서쪽이 다 뚫리게 생겼소. 언덕 뒤에 있는 예비대를 보내야겠소."',f:SM?[1650,850,1.55]:[1000,600,1]},
-{w:'순유',t:'"장합이 지금 그 언덕을 보고 있소. 예비대가 떠난 걸 알면 바로 군후 진지로 들어올 거요."',f:SM?[1650,600,1.55]:[1000,600,1]},
-{w:'나',t:'"들어오면 통로를 막고 가두시지요. 그때까지는 제가 버티겠습니다."'},
-{w:'조홍',t:'"네 뒤에 아무도 안 남는데도? 좋다. 한꺼번에 보낼지, 절반은 조금 더 데리고 있을지 네가 정해라."'}],()=>{
+{n:'한밤중 · 두 군데서 동시에 위험',t:'서쪽 진지에서는 관우가 고람과 싸우고 있었다. 우리 진지 앞에는 장합이 와 있었지만 아직 쳐들어오지 않았다.',u:EU,x:ATW+T0,f:[1000,600,1,1]},
+{w:'조홍',t:'"서쪽이 뚫리게 생겼소. 언덕 뒤에 있는 예비대를 그리로 보냅시다."',f:SM?[1650,850,1.55]:[1000,600,1]},
+{w:'순유',t:'"장합이 저 언덕을 지켜보고 있소. 예비대가 떠나면 바로 군후 진지로 쳐들어올 거요."',f:SM?[1650,600,1.55]:[1000,600,1]},
+{w:'나',t:'"저희 진지에 부상병이 다섯 있습니다. 그 사람들 옮길 시간이라도 주십시오."'},
+{w:'조홍',t:'"그럼 절반만 먼저 보내 보든가. 서쪽이 그걸로 버틸지는 나도 모른다. 네 진지 일이니 네가 정해라."'}],()=>{
  look();if(SM)cam.style.transform='none';const at=[0,0];$('ex').innerHTML=ATW+`<rect x="45" y="520" width="575" height="440" rx="24" fill="rgba(108,192,245,.12)" stroke="#6cc0f5" stroke-width="7" stroke-dasharray="22 16" class="pulse"/>`;
  const lay=document.createElementNS('http://www.w3.org/2000/svg','g');lay.innerHTML=toks(at);$('us').append(lay);const T=[...lay.querySelectorAll('.tok')],pos=i=>T[i].setAttribute('transform',`translate(${(at[i]?WEST:HOME)[i]})${TS}`);
- const ui=()=>{const n=at[0]+at[1];show({c:1,t:['예비대 패를 서쪽 진지로 옮기세요.','절반만 보낸다. 장합은 언덕에 아직 병사가 있는 줄 안다. 대신 서쪽에 보낸 병력이 모자란다.','한꺼번에 보낸다. 서쪽은 바로 힘을 얻는다. 대신 언덕이 텅 비어서 장합이 곧장 쳐들어온다.'][n]});ft(['이대로 보낸다',()=>fin(n),1,!n])};
+ const ui=()=>{const n=at[0]+at[1];show({c:1,t:['예비대 패를 서쪽 진지로 옮기세요.','절반만 보냅니다. 언덕에 병사가 남아 있으니 부상병을 옮길 시간이 생깁니다. 서쪽은 병력이 모자랍니다.','모두 보냅니다. 서쪽은 막을 수 있습니다. 언덕이 비어서 장합이 바로 쳐들어옵니다.'][n]});ft(['이대로 보낸다',()=>fin(n),1,!n])};
  T.forEach((g,i)=>{let dn=null,mv=false;const P=e=>{const q=new DOMPoint(e.clientX,e.clientY).matrixTransform($('ov').getScreenCTM().inverse());return[q.x,q.y]};
   g.onpointerdown=e=>{g.setPointerCapture(e.pointerId);dn=P(e);mv=false;e.preventDefault()};g.onpointermove=e=>{if(!dn)return;const p=P(e);if(Math.hypot(p[0]-dn[0],p[1]-dn[1])>25)mv=true;if(mv)g.setAttribute('transform',`translate(${p})${TS}`)};
   g.onpointerup=e=>{if(!dn)return;const p=P(e);at[i]=mv?+(p[0]<700&&p[1]>430):1-at[i];dn=null;pos(i);ui()};g.onpointercancel=()=>{dn=null;pos(i)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();at[i]=1-at[i];pos(i);ui()}}});ui();
  const fin=n=>{lay.remove();const all=n===2,A=toks([1,1]),H=toks(at),my=[1650,600,1.55],we=[350,800,1.55],pc=[1000,600,1],f=z=>SM?z:pc;
   const hurt=(x,y,t)=>[x,y,'u',t,2,'st'],ZI=[1760,470,'e','장합군',6],GL2=(x,y)=>[x,y,'e','고람군',6];
   const last=all?[
- {n:'한꺼번에 보냈다',t:'예비대가 모두 서쪽으로 뛰었다. 얼마 안 가 그쪽에서 우리 함성이 올랐다.',u:{...EU,gl:GL2(70,960),h:hurt(1350,640,'우리 부상병')},x:A,f:f(we)},
- {w:'전령',t:'"관우 장군께서 뚫린 자리를 도로 막으셨습니다!"'},
- {w:'왕삼',t:'"나리! 장합이 움직입니다! 부상병들을 아직 못 옮겼습니다!"',u:{...EU,gl:GL2(70,960),zh:ZI,h:hurt(1350,640,'우리 부상병')},x:A+DF+AR('M1880 330H1720'),f:f(my)},
- {w:'나',t:'"늦었소. 말뚝 뒤에 눕히고 방패로 가리시오. 우리가 그 앞에 섭시다."'},
- {n:'날이 밝은 뒤',t:'아침에 말뚝 뒤로 가서 부상병 다섯의 이름을 불렀다. 셋만 대답했다.',u:{...EU,gl:null,zh:null,h:hurt(1350,640,'셋만 살았다')},x:A}]:[
- {n:'절반만 보냈다',t:'절반이 먼저 떠났다. 언덕 뒤에는 아직 불이 켜져 있고 병사들도 왔다 갔다 했다. 장합은 움직이지 않았다.',u:{...EU,h:hurt(1350,640,'우리 부상병')},x:H,f:f(my)},
- {w:'나',t:'"지금이오. 부상병부터 피난문으로 옮기시오."'},
- {w:'왕삼',t:'"다섯 다 들여보냈습니다!"',u:{...EU,h:hurt(1060,440,'부상병 피신')},f:f([1450,600,1.55])},
- {w:'전령',t:'"서쪽이 한 군데 더 뚫렸습니다! 조홍 장군께서 나머지도 당장 보내라 하십니다!"',u:{...EU,gl:GL2(190,850),h:hurt(1060,440,'부상병 피신')},x:H+DF+AR('M130 740L230 660'),f:f(we)},
- {t:'남은 절반까지 언덕을 떠나자 장합의 횃불이 한꺼번에 움직였다. 시간은 벌 만큼 벌었다.',u:{...EU,gl:GL2(190,850),zh:ZI,h:hurt(1060,440,'부상병 피신')},x:A+DF+AR('M1880 330H1720'),f:f(my)},
+ {n:'한꺼번에 보냈다',t:'예비대가 모두 서쪽으로 달려갔다. 얼마 지나지 않아 전령이 왔다.',u:{...EU,gl:GL2(130,960),h:hurt(1350,640,'우리 부상병')},x:A,f:f(we)},
+ {w:'전령',t:'"관우 장군께서 서쪽을 막아 내셨습니다!"'},
+ {w:'왕삼',t:'"나리! 장합이 움직입니다! 부상병들을 아직 못 옮겼습니다!"',u:{...EU,gl:GL2(130,960),zh:ZI,h:hurt(1350,640,'우리 부상병')},x:A+DF+AR('M1880 330H1720'),f:f(my)},
+ {w:'나',t:'"이제 못 옮기오! 흙가마니 뒤에 눕히시오! 우리가 앞에서 막겠소!"'},
+ {n:'날이 밝은 뒤',t:'아침에 흙가마니 뒤로 가서 부상병 다섯의 이름을 불렀다. 셋만 대답했다.',u:{...EU,gl:null,zh:null,h:hurt(1350,640,'셋만 살았다')},x:A}]:[
+ {n:'절반만 보냈다',t:'예비대 절반이 서쪽으로 떠났다. 나머지는 언덕에 남아 일부러 횃불을 들고 왔다 갔다 했다. 장합은 움직이지 않았다.',u:{...EU,h:hurt(1350,640,'우리 부상병')},x:H,f:f(my)},
+ {w:'나',t:'"지금이오! 부상병부터 피난문으로 옮기시오!"'},
+ {w:'왕삼',t:'"다섯 명 다 들여보냈습니다!"',u:{...EU,h:hurt(1060,440,'부상병 피신')},f:f([1450,600,1.55])},
+ {w:'전령',t:'"서쪽이 또 뚫렸습니다! 조홍 장군께서 나머지도 당장 보내라고 하십니다!"',u:{...EU,gl:GL2(190,850),h:hurt(1060,440,'부상병 피신')},x:H+DF+AR('M130 740L230 660'),f:f(we)},
+ {t:'나머지도 서쪽으로 떠났다. 언덕이 비자 장합이 바로 쳐들어왔다. 그래도 부상병들은 벌써 문 안에 있었다.',u:{...EU,gl:GL2(190,850),zh:ZI,h:hurt(1060,440,'부상병 피신')},x:A+DF+AR('M1880 330H1720'),f:f(my)},
  {n:'날이 밝은 뒤',t:'아침에 이름을 부르자 우리 부상병 다섯이 모두 대답했다. 서쪽 진지에서는 해가 뜬 뒤에도 들것이 계속 나왔다.',u:{...EU,gl:null,zh:null,h:hurt(1060,440,'다섯 다 살았다'),w:SM?hurt(860,900,'서쪽 부상병'):hurt(520,1020,'서쪽 부상병')},x:A,f:f(we)}];
   last.forEach(b=>{if(b.u)for(const k in b.u)if(!b.u[k])delete b.u[k]});
   seq(last,()=>end(`<h1>${all?'한꺼번에':'절반만'} 보냈습니다</h1><table><tr><th></th><th class="${all?'me':''}">한꺼번에</th><th class="${all?'':'me'}">절반만</th></tr><tr><th>서쪽 진지</th><td class="${all?'me':''}">뚫린 자리를 막음</td><td class="${all?'':'me'}">한 군데 더 뚫려 많이 다침</td></tr><tr><th>우리 부상병 다섯</th><td class="${all?'me':''}">못 옮김. 둘이 죽음</td><td class="${all?'':'me'}">미리 옮김. 모두 삶</td></tr><tr><th>장합</th><td class="${all?'me':''}">바로 쳐들어옴</td><td class="${all?'':'me'}">지켜보다가 늦게 들어옴</td></tr></table><p style="margin-top:14px">이 표는 비교하시라고 넣은 것입니다. 게임에서는 보여 주지 않습니다.</p>`))}})}
