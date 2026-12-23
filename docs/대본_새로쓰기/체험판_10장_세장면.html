@@ -42,7 +42,6 @@ sig:['신호 외우기','새벽에 적이 우리 신호를 그대로 따라 합�
 emp:['병력패 옮기기','원고에서는 절반을 보내든 다 보내든 결국 모두 떠나고 똑같이 끝납니다. 그래서 고를 이유가 없었습니다.','남긴 절반은 떠나지 않고 숨어 있다가 우리를 돕습니다. 언제 부를지도 직접 정합니다. 다 보냈으면 장합을 우리끼리 막아야 합니다.','파란 "예비대 절반" 패를 끌거나 눌러서 서쪽 진지로 보내세요. 하나만 보내도 되고 둘 다 보내도 됩니다. 결말은 네 가지입니다.']};
 const chip=(x,y,t,c,d)=>{const w=[...t].reduce((a,ch)=>a+(/[ .·]/.test(ch)?.36:1),0)*F+28;return `<rect x="${x-w/2}" y="${y-F*.86}" width="${w}" height="${F*1.45}" rx="8" fill="${d}" stroke="${c}" stroke-width="4"/><text x="${x}" y="${y+F*.22}" text-anchor="middle" font-size="${F}" font-weight="600" fill="#fff">${t}</text>`};
 function unit([x,y,s,t,n=6,k]){const c=C[s],d=DK[s];let o='';
- if(n===0)return `<path d="M-46 34L0 -34L46 34Z" fill="${c}" stroke="${d}" stroke-width="5"/><path d="M-10 34L0 4L10 34Z" fill="${d}"/>`+chip(0,48+F*.86,t,c,d);
  if(k==='st'){for(let i=0;i<n;i++){const yy=(i-(n-1)/2)*44;o+=`<path d="M-62 ${yy-12}H62M-62 ${yy+12}H62" stroke="#c9a26a" stroke-width="5"/><rect x="-44" y="${yy-14}" width="88" height="28" rx="8" fill="${c}" stroke="${d}" stroke-width="4"/>`}}
  else{const r=n>6?3:2,m=Math.ceil(n/r);for(let i=0;i<n;i++){const xx=((i%r)-(r-1)/2)*48,yy=(Math.floor(i/r)-(m-1)/2)*50;o+=`<g transform="translate(${xx} ${yy})"><circle cy="-15" r="10" fill="${c}" stroke="${d}" stroke-width="3"/><path d="M-15 20V-1Q0 -10 15 -1V20Z" fill="${c}" stroke="${d}" stroke-width="3"/></g>`}
  const top=-(m*25)-14;o+=`<path d="M0 ${top+16}V${top-58}" stroke="#d9c39a" stroke-width="5"/><path d="M0 ${top-58}H50V${top-12}H0Z" fill="${d}" stroke="${c}" stroke-width="4"/><text x="25" y="${top-23}" text-anchor="middle" font-size="34" font-weight="700" fill="#fff">${GL[s]}</text>`}
@@ -61,41 +60,43 @@ function start(t){tab=t;run++;const id=run;document.querySelectorAll('nav button
 function end(html){const n=$('in'),o=['map','sig','emp'],x=o[o.indexOf(tab)+1];n.innerHTML=html;const a=(t,f,m)=>{const b=document.createElement('button');b.className='b'+(m?' m':'');b.textContent=t;b.onclick=f;n.append(b)};a('다시 해 보기',()=>start(tab),!x);if(x)a(INFO[x][0]+' 보기',()=>start(x),1);n.hidden=false;n.scrollTop=0;ft()}
 const DF='<defs><marker id="r" markerWidth="4" markerHeight="4" refX="1.5" refY="2" orient="auto"><path d="M0 0L4 2L0 4z" fill="#ff6b5c"/></marker><marker id="l" markerWidth="4" markerHeight="4" refX="1.5" refY="2" orient="auto"><path d="M0 0L4 2L0 4z" fill="#6cc0f5"/></marker></defs>';
 const G='stroke="#ffe08f" stroke-width="13" fill="none" stroke-linecap="round" class="pulse"',X=(x,y,t,s=-1)=>`<path d="M${x-32} ${y-32}L${x+32} ${y+32}M${x+32} ${y-32}L${x-32} ${y+32}" stroke="#fff" stroke-width="15" stroke-linecap="round"/>`+chip(x+(SM?0:s*150),y+(SM?85:0),t,'#fff','#222');
-const AR=(d,s)=>`<path d="${d}" stroke="${s==='u'?'#6cc0f5':'#ff6b5c'}" stroke-width="20" fill="none" marker-end="url(#${s==='u'?'l':'r'})" class="pulse"/>`,GATE=`<rect x="876" y="430" width="146" height="172" rx="10" ${G}/>`,L1=`<path d="M1397 200L1500 910" ${G}/>`+chip(1470,SM?770:860,'앞줄: 밧줄','#ffe08f','#222'),L2=chip(1225,860,'뒷줄: 흙가마니','#ffe08f','#222');
+const AR=(d,s)=>`<path d="${d}" stroke="${s==='u'?'#6cc0f5':'#ff6b5c'}" stroke-width="20" fill="none" marker-end="url(#${s==='u'?'l':'r'})" class="pulse"/>`,GATE=`<rect x="876" y="430" width="146" height="172" rx="10" ${G}/>`,L1=`<path d="M1397 200L1500 910" ${G}/>`+chip(1470,SM?770:860,'앞줄','#ffe08f','#222'),L2=chip(1225,860,'뒷줄: 흙가마니','#ffe08f','#222');
 function wall(m){let o='';const gap=m===1,F1=m===2;if(m!==3)for(let y=190;y<930;y+=27){if(gap&&y>470&&y<665){if(y%2)o+=`<rect x="${1195+(y*37%90)}" y="${y}" width="44" height="24" rx="10" fill="#8d7348" stroke="#3a2c17" stroke-width="3" transform="rotate(${y%50-25} 1230 ${y})"/>`;continue}const x=F1?1397+(y-200)*.145:1213+(y-195)*.054;for(const d of[-46,-2])o+=`<rect x="${x+d+(Math.round(y/27)%2?8:0)}" y="${y}" width="46" height="27" rx="10" fill="#b0925c" stroke="#3a2c17" stroke-width="3"/>`}$('ba').innerHTML=o}
 const ask=(q,...o)=>{show(q);ft(...o.map(([a,f])=>[a,f,1]))};
 /* 1 */
 const me=(x,y,n=6)=>[x,y,'u','내 부대',n],zh=(x,y,n=9)=>[x,y,'e','장합군',n],BR='<path d="M1748 455L1788 655" stroke="#0a0a0c" stroke-width="46"/><path d="M1748 455L1788 655" stroke="#ff6b5c" stroke-width="7" stroke-dasharray="14 12"/>';
 const CLOSED=DF+BR+X(938,215,'막힘')+X(952,825,'막힘',1)+X(1411,985,'잠김');
+const FIRE=[[600,330],[740,455],[640,640]].map(([x,y])=>`<path d="M${x} ${y}q-34 -34 -8 -74q4 22 18 26q-4 -38 24 -56q-6 34 18 54q16 26 -8 50z" fill="#ff9a3d" stroke="#ffe08f" stroke-width="4" class="pulse"/>`).join('')+chip(700,720,'창고에 불','#ff9a3d','#3a1a05');
+const ARW='<path d="M1330 430Q1050 180 780 400" stroke="#ff9a3d" stroke-width="9" stroke-dasharray="26 18" fill="none" class="pulse"/>';
 function mapGo(){seq([
-{n:'저녁 · 싸우기 전',t:'우리 진지에는 말뚝이 두 줄로 박혀 있고, 말뚝마다 밧줄이 걸려 있다. 달려오는 적을 넘어뜨릴 수는 있어도 막지는 못한다.',u:{me:me(1345,560),tn:[1335,300,'u','우리 군막',0]},g:3,f:[1350,560,1.25],x:`<path d="M1213 195L1252 920M1397 200L1500 910" ${G}/>`},
-{w:'왕삼',t:'"흙가마니를 날라 왔는데 한 줄 쌓을 만큼밖에 없습니다. 앞줄에 쌓을까요, 뒷줄에 쌓을까요?"'},
-{w:'조노',t:'"앞줄에 쌓읍시다. 뒷줄에 쌓으면 우리 군막은 그냥 적한테 내주는 거 아니오."',x:L1},
-{w:'덕배',t:'"앞줄에서 싸우다 밀리면요? 물러나다가 저희가 뒷줄 밧줄에 걸리는데요."',x:`<path d="M1213 195L1252 920" ${G}/>`},
-{t:'뒷줄 바로 뒤에는 피난문이 있고, 그 안이 군량 창고다. 저기까지 밀리면 더 물러날 데가 없다.',x:GATE,f:[1180,540,1.25]}],place)}
-function place(){let v=3;const go=()=>{show({c:1,t:v===3?'흙가마니를 쌓을 자리를 고르세요.':v===2?'앞줄에 쌓습니다. 군막까지 지킬 수 있지만, 물러날 때 우리도 밧줄을 넘어야 합니다.':'뒷줄에 쌓습니다. 앞쪽 군막은 내줘야 하지만, 밧줄에 걸리는 건 적입니다.',g:v,x:'',f:[1350,560,1.25]});
+{n:'저녁 · 싸우기 전',t:'우리 진지에는 말뚝이 두 줄로 박혀 있다. 말뚝 사이를 흙가마니로 메우면 가슴 높이의 벽이 된다.',u:{me:me(1330,600)},g:3,f:[1350,560,1.25],x:`<path d="M1213 195L1252 920M1397 200L1500 910" ${G}/>`+chip(1225,860,'뒷줄','#ffe08f','#222')+chip(1490,SM?770:860,'앞줄','#ffe08f','#222')},
+{w:'왕삼',t:'"흙가마니가 한 줄 쌓을 만큼밖에 없습니다. 앞줄에 쌓을까요, 뒷줄에 쌓을까요?"'},
+{w:'조노',t:'"앞줄에 쌓읍시다. 적이 가까이 오면 창고에 불화살을 쏠 거요. 군량이 타면 우리는 뭘 먹소?"',x:`<rect x="440" y="150" width="400" height="780" rx="20" ${G}/>`,f:[1000,560,1]},
+{w:'덕배',t:'"앞줄에서 밀리면 피난문까지 한참 가야 하는데요. 가다가 등에 창 맞습니다."',x:DF+GATE+AR('M1400 380H1080','u'),f:[1180,540,1.2]}],place)}
+function place(){let v=3;const go=()=>{show({c:1,t:v===3?'흙가마니를 쌓을 자리를 고르세요.':v===2?'앞줄에 쌓습니다. 창고가 멀어서 불화살이 안 닿습니다. 대신 밀리면 피난문까지 먼 길을 물러나야 합니다.':'뒷줄에 쌓습니다. 피난문이 바로 뒤라서 물러나기 쉽습니다. 대신 적이 쏜 불화살이 창고에 닿습니다.',g:v,u:{me:v===0?me(1105,560):me(1330,600)},x:v===3?'':GATE,f:[1200,560,SM?1.55:1.1]});
  ft(['앞줄에 쌓는다',()=>{v=2;go()}],['뒷줄에 쌓는다',()=>{v=0;go()}],['여기로 정한다',()=>dawn(v===2),1,v===3]);[...$('ft').children].forEach((b,i)=>b.style.borderColor=(i===0&&v===2||i===1&&v===0)?'#ffe08f':'')};go()}
-function dawn(F){const tn=[1335,300,'u','우리 군막',0],M=F?me(1330,590):me(1105,560),Z=F?zh(1650,555):zh(1400,555),U=F?{me:M,zh:Z,tn}:{me:M,zh:Z};seq([
-{w:'왕삼',t:F?'"다 쌓았습니다! 군막은 안 옮겨도 되겠습니다!"':'"다 쌓았습니다. 군막은 두고 솥만 뒤로 옮겼습니다. 솥은 못 내줍니다."',u:{me:M,tn}},
-{c:1,n:'새벽 · 싸움 중',t:'새벽에 장합이 바깥 목책을 무너뜨리고 들어왔다.',u:{me:M,zh:zh(1880,555),tn},x:DF+BR,f:[1450,560,1.2]},
-{t:F?'장합군은 목책을 넘자마자 흙가마니에 막혔다. 우리는 가마니 위에 방패를 걸치고 창을 내밀었다. 군막 쪽으로는 한 명도 못 들어왔다.':'앞장서 달려오던 적병들이 밧줄에 걸려 넘어지고, 뒤따라온 병사들이 그 위로 엎어졌다. 우리는 흙가마니 뒤에서 창을 내밀었다. 앞쪽에 있던 군막은 적에게 다 밟혔다.',u:U,f:[1350,560,1.15]},
-{w:'전령',t:'"순유 공께서 본영 통로 두 곳을 막을 수레를 보내셨습니다! 수레가 올 때까지만 버텨 주십시오!"',x:DF+BR+`<ellipse cx="940" cy="222" rx="74" ry="50" ${G}/><ellipse cx="955" cy="836" rx="74" ry="55" ${G}/>`,f:[1250,560,1]},
-{w:'왕삼',t:'"나리! 왼쪽이 밀립니다! 지금 안 물러나면 다 죽습니다!"',x:DF+BR+AR(F?'M1590 330H1420':'M1360 330H1190')}],
+function dawn(F){const M=F?me(1330,600):me(1105,560),Z=F?zh(1650,555):zh(1400,555),U={me:M,zh:Z},B=F?DF+BR:DF+BR+FIRE;seq([
+{w:'왕삼',t:'"다 쌓았습니다. 허리가 나갔으니 오늘 밤은 적이 안 왔으면 좋겠습니다."',u:{me:M},x:''},
+{c:1,n:'새벽 · 싸움 중',t:'새벽에 장합이 바깥 목책을 무너뜨리고 들어왔다.',u:{me:M,zh:zh(1880,555)},x:DF+BR,f:[1450,560,1.2]},
+{t:F?'장합군은 목책을 넘자마자 흙가마니에 막혔다. 우리는 가마니 위에 방패를 걸치고 창을 내밀었다. 불화살이 몇 대 날아왔지만 창고까지는 못 미쳤다.':'장합군은 빈 앞줄을 지나 흙가마니 앞까지 왔다. 우리는 가마니 위에 방패를 걸치고 창을 내밀었다. 그 위로 불화살이 넘어가 창고 지붕에 떨어졌다.',u:U,x:F?DF+BR:DF+BR+ARW+FIRE,f:F?[1350,560,1.15]:[1000,560,1]},
+{w:'전령',t:'"순유 공께서 본영 통로 두 곳을 막을 수레를 보내셨습니다! 수레가 올 때까지만 버텨 주십시오!"',x:B+`<ellipse cx="940" cy="222" rx="74" ry="50" ${G}/><ellipse cx="955" cy="836" rx="74" ry="55" ${G}/>`,f:[1250,560,1]},
+{w:'왕삼',t:'"나리! 왼쪽이 밀립니다! 지금 안 물러나면 다 죽습니다!"',x:B+AR(F?'M1590 330H1420':'M1360 330H1190')}],
 ()=>ask({c:1,t:'물러날까요, 수레를 기다릴까요?'},['피난문 앞으로 물러난다',()=>fall(F,0)],['수레가 올 때까지 버틴다',()=>fall(F,1)]))}
-function fall(F,H){const tn=[1335,300,'u','우리 군막',0],BK={me:me(1080,560),zh:zh(1370,555)},ONE=DF+BR+X(938,215,'막힘')+X(1411,985,'잠김')+AR('M1330 850H1010');
- const dead=F?(H?'넷':'하나'):(H?'둘':'없음'),ps=H||F?'두 곳 다 막음':'남쪽이 뚫려 적이 본영으로 들어감',b=H?(F?[
+function fall(F,H){const BK={me:me(1080,560),zh:zh(1370,555)},ONE=DF+BR+FIRE+X(938,215,'막힘')+X(1411,985,'잠김')+AR('M1330 850H1010');
+ const b=H?(F?[
  {w:'나',t:'"아직 안 된다! 수레가 올 때까지 여기서 막는다!"'},
- {t:'적병들이 흙가마니를 타고 넘어왔다. 우리는 넘어오는 대로 찔러 떨어뜨렸다. 그러는 사이 우리 병사 넷이 죽었다.',u:{me:me(1330,590),zh:zh(1590,555),tn},x:DF+BR},
- {t:'수레가 와서 통로 두 곳을 모두 막았다. 장합은 앞줄을 끝내 넘지 못했다.',u:{me:me(1330,590),zh:zh(1700,555),tn},x:CLOSED}]:[
+ {t:'적병들이 흙가마니를 타고 넘어왔다. 우리는 넘어오는 대로 찔러 떨어뜨렸다. 그러는 사이 우리 병사 넷이 죽었다.',u:{me:me(1330,600),zh:zh(1590,555)},x:DF+BR},
+ {t:'수레가 와서 통로 두 곳을 모두 막았다. 장합은 흙가마니를 끝내 넘지 못했다.',u:{me:me(1330,600),zh:zh(1700,555)},x:CLOSED}]:[
  {w:'나',t:'"아직 안 된다! 수레가 올 때까지 여기서 막는다!"'},
- {t:'적병들은 밧줄에 걸려 넘어지면서도 계속 밀려왔다. 흙가마니 앞에 적이 겹겹이 쓰러졌다. 우리 병사도 둘이 죽었다.',x:DF+BR},
- {t:'수레가 와서 통로 두 곳을 모두 막았다. 우리는 그제야 피난문 앞으로 물러났다.',u:BK,x:CLOSED}]):(F?[
+ {t:'적병들은 쓰러진 동료를 밟고 계속 밀려왔다. 흙가마니 앞에 적이 겹겹이 쓰러졌다. 우리 병사도 둘이 죽었다.',x:DF+BR+FIRE},
+ {t:'수레가 와서 통로 두 곳을 모두 막았다. 우리는 그제야 피난문 앞으로 물러났다.',u:BK,x:CLOSED+FIRE}]):(F?[
  {w:'나',t:'"물러나! 피난문 앞까지!"',x:DF+BR+AR('M1300 380H1130','u')},
- {t:'덕배 말대로였다. 뒷걸음치던 병사들이 뒷줄 밧줄에 걸려 넘어졌다. 다들 서로 끌어 일으켰지만 맨 끝에 있던 병사 하나는 데려오지 못했다.',u:BK,x:DF+BR+`<path d="M1213 195L1252 920" ${G}/>`}]:[
- {w:'나',t:'"물러나! 피난문 앞까지!"',x:DF+BR+AR('M1130 380H1000','u')},
- {t:'적이 흙가마니를 넘느라 늦어졌다. 그 틈에 우리는 한 명도 잃지 않고 피난문 앞까지 물러났다.',u:BK,x:DF+BR}]).concat([
- F?{t:'그래도 앞줄에서 한 번 막아 둔 덕에 수레가 늦지 않았다. 통로 두 곳을 모두 막았다. 다만 장합군은 거의 다치지 않은 채 군막을 밟고 넘어왔다.',u:BK,x:CLOSED,f:[1250,560,1]}:{t:'하지만 수레가 늦었다. 북쪽 통로는 막았는데, 남쪽 통로로 장합군 한 무리가 빠져나가 본영으로 들어갔다.',u:{...BK,z2:[900,850,'e','본영으로 간 적',4]},x:ONE,f:[1250,560,1]}]);
- seq(b,()=>end(`<h1>${F?'앞줄':'뒷줄'}에 쌓고, ${H?'끝까지 버텼습니다':'바로 물러났습니다'}</h1><table><tr><th>죽은 병사</th><td>${dead}</td></tr><tr><th>본영 통로</th><td>${ps}</td></tr><tr><th>우리 군막</th><td>${F&&H?'지켜 냄':'잃음'}</td></tr><tr><th>장합군</th><td>${H?'많이 쓰러짐':'거의 안 다침'}</td></tr></table><p style="margin-top:14px">자리와 물러날 때를 바꾸면 결과가 달라집니다.</p>`))}
+ {t:'피난문까지는 너무 멀었다. 방패를 들고 뒷걸음치는 동안 적이 따라붙었고, 맨 끝에 있던 병사 하나를 잃었다.',u:BK,x:DF+BR},
+ {t:'그래도 앞줄에서 한 번 막아 둔 덕에 수레가 늦지 않았다. 통로 두 곳을 모두 막았다. 하지만 앞마당까지 들어온 장합군이 창고에 불화살을 쏘았다.',x:CLOSED+ARW+FIRE,f:[1000,560,1]}]:[
+ {w:'나',t:'"물러나! 피난문 앞까지!"',x:DF+BR+FIRE+AR('M1130 380H1000','u')},
+ {t:'피난문이 바로 뒤였다. 적이 흙가마니를 넘는 동안 우리는 한 명도 잃지 않고 물러났다.',u:BK,x:DF+BR+FIRE},
+ {t:'하지만 수레가 늦었다. 북쪽 통로는 막았는데, 남쪽 통로로 장합군 한 무리가 빠져나가 본영으로 들어갔다.',u:{...BK,z2:[900,850,'e','본영으로 간 적',4]},x:ONE,f:[1250,560,1]}]);
+ seq(b,()=>end(`<h1>${F?'앞줄':'뒷줄'}에 쌓고, ${H?'끝까지 버텼습니다':'바로 물러났습니다'}</h1><table><tr><th>죽은 병사</th><td>${F?(H?'넷':'하나'):(H?'둘':'없음')}</td></tr><tr><th>본영 통로</th><td>${H||F?'두 곳 다 막음':'남쪽이 뚫려 적이 본영으로 들어감'}</td></tr><tr><th>군량 창고</th><td>${F&&H?'무사함':'지붕에 불이 붙음'}</td></tr><tr><th>장합군</th><td>${H?'많이 쓰러짐':'거의 안 다침'}</td></tr></table><p style="margin-top:14px">자리와 물러날 때를 바꾸면 결과가 달라집니다.</p>`))}
 /* 2 */
 const I={yell:'<svg viewBox="0 0 100 100"><path d="M14 40H34L66 18V82L34 60H14Z" fill="#d9b18c" stroke="#5a412b" stroke-width="3"/><path d="M76 34Q88 50 76 66M84 24Q102 50 84 76" fill="none" stroke="#e5bd6c" stroke-width="5"/></svg>',flag:'<svg viewBox="0 0 100 100"><path d="M22 92L74 12M78 92L26 12" stroke="#a98b5a" stroke-width="5"/><path d="M74 12L98 30L84 50L60 34zM26 12L2 30L16 50L40 34z" fill="#c4503f"/></svg>',gong:'<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="36" fill="#a97a35" stroke="#e5bd6c" stroke-width="5"/><circle cx="50" cy="54" r="12" fill="#d9a951"/><path d="M28 24L36 6H64L72 24" fill="none" stroke="#a98b5a" stroke-width="4"/></svg>',
 palm:'<svg viewBox="0 0 100 100"><g transform="rotate(180 50 50)" fill="#d9b18c" stroke="#5a412b" stroke-width="2"><rect x="28" y="50" width="11" height="42" rx="5"/><rect x="41" y="50" width="11" height="48" rx="5"/><rect x="54" y="50" width="11" height="45" rx="5"/><rect x="67" y="46" width="10" height="36" rx="5"/><rect x="12" y="38" width="30" height="13" rx="6" transform="rotate(35 27 44)"/><rect x="28" y="20" width="49" height="42" rx="12"/><rect x="36" y="0" width="32" height="24"/></g></svg>',
