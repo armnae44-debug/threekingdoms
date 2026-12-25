@@ -250,7 +250,7 @@ function run(){ const ev=MS_DATA[S.ch];
       if(e.who===''&&!e.book){ /* 이어지는 서술 문단은 한 화면에 모은다 */
         let n=0; while(S.i<ev.length&&n<2){ if((S.loop&&S.i===S.loop.end)||(S.again&&S.i===S.again.at)) break; const f=ev[S.i]; if(f.t!=='line'||f.who!==''||f.book) break; if(typeof MS_BREAK==='function'&&MS_BREAK(f.text)) break;   /* 배경이 바뀌는 문단은 새 화면에서 시작한다 */ if(!ok(f)){ S.i++; continue; } text+='\n\n'+fill(f.text); S.i++; n++; }
       }
-      if(e.book){ return game.say('', '<span class="msBook">'+text+'</span>', run, 'book'); }
+      if(e.book){ return game.say('', '<span class=msBook>'+text+'</span>', run, 'book'); }   /* 따옴표를 쓰면 화면 쪽(fmt)이 대사 따옴표로 보고 태그를 깨뜨린다 */
       revealIn(text);
       return game.say(e.who, text, run, undefined, known(e.who)&&!veiled(e.who,text)?undefined:'???');
     }

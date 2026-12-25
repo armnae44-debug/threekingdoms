@@ -30,6 +30,8 @@ const MSG={
   warn:w=>console.warn('[원고 재생기] 조건을 못 풀었다:',w),
   say:(who,text,cb,kind,label)=>{   /* label: 이름을 아직 모르는 사람은 '???'로 띄운다(그림은 그 사람 그대로) */
     const act = who==='나' ? 'me' : (who ? (AB_ACTORS[who]||'general') : null);
+    /* 후일담에서 조노의 집을 찾아간 대목: 갑옷 입은 그림이 맞지 않아 인물 그림을 숨긴다 */
+    document.body.classList.toggle('noActor', (((MS.state()||{}).choices||{})[12]||{}).jonohome==='visit');
     setActor(act, label||who||'');
     say(label||who, kind==='book'?text:q96(who,text), ()=>read74Ready(cb));
   },
@@ -90,7 +92,7 @@ dev75Go=function(r,c){
 };
 """
 
-CSS = "<style>.msBook{display:block;font-style:italic;color:#c9b98f;border-left:2px solid #6b5a3a;padding-left:10px}</style>"
+CSS = "<style>.msBook{display:block;font-style:italic;color:#c9b98f;border-left:2px solid #6b5a3a;padding-left:10px}body.noActor #actor,body.noActor #tag120,body.noActor #card86{display:none!important}</style>"
 
 OLD_WAKE = "setTimeout(()=>{ setBg('fire'); dom.black.classList.add('hide'); dom.center.innerHTML=''; ch1_open(); },1200);"
 NEW_WAKE = "setTimeout(()=>{ setBg('fire'); dom.black.classList.add('hide'); dom.center.innerHTML=''; msStart(); },1200);"
