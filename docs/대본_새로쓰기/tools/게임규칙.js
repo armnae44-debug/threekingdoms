@@ -57,7 +57,7 @@ L[3]['아직 안 한 준비가 있을 때']=R=>{ const p=R.v('prep')||[];   /* �
   const dw=!p.includes('dianwei')&&R.V('경고',3)!=='성공'&&!(R.V('미행',3)==='성공'&&R.L('말을 얻음',3));
   return dw||!p.includes('caoang')||!p.includes('men'); };
 L[3]['전위 생존']=R=>{ if(R.L('극 되찾음',3)) return true;
-  if(R.has('first','dianwei')){ const g=R.v('gate'); if(g==='fetch') return true; if(g==='spear') return R.L('전위 맑음',3); if(g==='stand') return R.L('전위 맑음',3)&&R.chance('3-stand',0.5); }
+  if(R.has('first','dianwei')){ const g=R.v('gate',3); if(g==='fetch') return true; if(g==='spear') return R.L('전위 맑음',3); if(g==='stand') return R.L('전위 맑음',3)&&R.chance('3-stand',0.5); }
   return false; };
 V[3]['cs판정']=R=>{ const c=R.v('cs'); if(c==='shout') return R.chance('3-shout',0.4+(R.v('ca')?0.2:0))?'성공':'실패';
   if(c==='mine') return R.chance('3-mine',0.5+(R.has('men','armed')?0.1:0))?'성공':'실패'; return undefined; };
@@ -214,7 +214,7 @@ function on(ch,key,val,R){
     case '2:style=respect': b('wangsam',4,'맞으면서도 주먹을 들지 않은 것을 알아봐 주었다'); break;
     case '2:style=plain': b('wangsam',3,'쏟아진 국 대신 내 국을 내밀었다'); break;
     case '2:teach=teach': b('sochil',5,'창 쥐는 법을 한 달간 붙잡고 가르쳤다'); F.ch2_taught=true; break;
-    case '2:teach=back': b('sochil',2,'첫 훈련에서 뒷줄에 세워 주었다'); break;
+    case '2:teach=back': b('sochil',2,'훈련 대신 짐 나르는 일로 빼 주었다'); break;
     case '2:teach=ignore': b('sochil',-2,'정강이를 걷어차이는 것을 보고만 있었다'); break;
     case '2:learn=cover': b('jono',1,'백부장 앞에서 내 말을 맞춰 주었다'); F.ch2_teacher='well'; break;
     case '2:learn=well': F.ch2_teacher='well'; break;

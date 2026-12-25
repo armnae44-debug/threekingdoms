@@ -284,7 +284,7 @@ function doChoice(e,idx){
   const seen=new Set(); opts=opts.filter(o=>{ if(seen.has(o.val)) return false; seen.add(o.val); return true; });
   if(!opts.length){ warn('선택지 없음 '+key,ch); S.loop=null; return run(); }
   const list=opts.map(o=>({text:o.text, sub:o.sub, val:o.val, need:o.need?(()=>expr(o.need,ch)):null, lock:o.lock}));
-  game.choose(list, e.mode==='timer', pick=>{   /* 넷째 값: 어느 선택인지(그림 위에서 고르는 장면이 쓴다) */
+  const onPick=pick=>{   /* 넷째 값: 어느 선택인지(그림 위에서 고르는 장면이 쓴다) */
     const val=pick.val;
     if(!rep) SNAP={s:clone(Object.assign({},S,{i:idx})), g:clone(game.state())};
     S.choices[ch]=S.choices[ch]||{};
@@ -296,7 +296,10 @@ function doChoice(e,idx){
       while(j<ev.length&&(ev[j].c||[]).some(c=>mine.test(c))) j++;
       S.again={at:j,key:r.again}; }
     run();
-  }, {ch,key});
+  };
+  /* 고를 것이 하나뿐이면 버튼을 띄우지 않고 그대로 이어 간다 */
+  if(!rep&&list.length===1&&!list[0].need&&!list[0].lock) return onPick(list[0]);
+  game.choose(list, e.mode==='timer', onPick, {ch,key});
 }
 
 function endCh(){ const ch=S.ch;
