@@ -244,8 +244,8 @@
     ['들것 옆의 병사 하나가 횃불',()=>pic('gate_scene')],
     ['마오였다. 끌려간 지',()=>{ pic('gate_scene'); three(); }],
     ['소칠이었다. 깃발 두 자루를',()=>{ pic('gate_scene'); three(); }],
-    ['문 안의 군관이 빗장에 손을 얹고',()=>{ count(null); pic('gate_scene'); }],
-    ['그래도 우리 들것 둘만 먼저',()=>pic('gate_scene')],
+    ['문 위의 군관이 몸을 내밀고',()=>{ count(null); pic('gate_scene'); }],
+    ['마오를 내보낸 건 나다',()=>pic('gate_scene')],['소칠을 내보낸 건 나다',()=>pic('gate_scene')],
     ['쥐었던 주먹을 폈다',()=>pic('gate_scene')],
     ['빗장이 들리고 문이 조금',()=>pic('gate_open')],
     ['둘째 들것을 멘 병사들까지',()=>pic('gate_jam')],
@@ -264,7 +264,7 @@
     ['저 들것들은 천이 판판하고',0,t=>[t,'']],
     ['마오의 발에는 짝이 맞는',1,t=>[t,'']],
     ['잡히면 하라고 내가 외우게 한',1,t=>[t,'']],
-    ['문 앞의 틈을 다시 봤다',2,t=>{ const i=t.indexOf('나는 문 안의'); return i>0?[t.slice(0,i).trim(),t.slice(i)]:[t,'']; }],
+    ['문 앞의 틈을 다시 봤다',2,t=>{ const i=t.indexOf('나는 문 위를'); return i>0?[t.slice(0,i).trim(),t.slice(i)]:[t,'']; }],
     ['우리 들것 둘은 아직 문밖에',3,t=>[t,'']]
   ];
   const HANDS='밥 줄이 흩어진 뒤, 빈 들것', AGAIN='그 말은 적도 할 줄 안다! 처음부터';
@@ -300,13 +300,13 @@
         return go('',['','깃발이 엇갈렸다. 이제 징이다.','한 번.','두 번.'][i]); }
       if(!i) return go('왕삼',k==='y'?'입 말고 손을 써! 깃발부터 들고!':'깃발부터 들어야지!');
       go('왕삼',k==='f'?'깃발은 벌써 들었잖아! 징을 쳐야지!':'입 다물고 징을 쳐!'); };
-    go('','덕배가 다시 문 앞에 섰다.'); }
+    go('','덕배가 깃발을 고쳐 쥐었다.'); }
   /* 피난문 앞: 손을 펴면 열린다. 원고 한 문단을 손을 펴기 전과 뒤로 나눠 읽힌다 */
   function hands(text,cb){ const t=plain(text), m=t.match(/^(.*?징이 세 번) 울린 뒤, (내가 손을 펴 .*)$/); if(!m) return SAY.call(MSG,'',text,cb);
     three();
     const open=()=>{ count(null); stopG(); pic('gate_practice'); SAY.call(MSG,'',m[2],cb); };
     ask('',m[1]+' 울렸다.',[['손을 편다','o'],['주먹을 쥔다','c']],v=>{ if(v==='o') return open();
-      count(null); stopG(); ask('','주먹을 쥐어 보이자 군관이 빗장에서 손을 뗐다.',[['손을 편다','o']],open); }); }
+      count(null); stopG(); ask('','주먹을 쥐어 보이자 문 위의 군관이 고개를 저었다. 문은 꿈쩍도 하지 않았다.',[['손을 편다','o']],open); }); }
 
   /* ---------- 고르는 장면 ---------- */
   MSG.choose=function(list,timer,cb,info){

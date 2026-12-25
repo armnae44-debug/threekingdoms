@@ -13,6 +13,9 @@ for(const ch in MS_DATA){ const ev=MS_DATA[ch];
 let S=null, game=null, warnSet=new Set();
 /* 이름을 듣기 전에는 말하는 사람을 '???'로 띄운다. 그 장에서 이름이 처음 나오는 줄부터 이름을 쓴다 */
 const MASK={'조노':{ch:1,id:'jono',full:'조노(趙老)'},'왕삼':{ch:2,id:'wangsam',full:'왕삼(王三)'},'소칠':{ch:2,id:'sochil',full:'소칠(小七)'}};
+/* 처음 말을 걸 때만 이름을 가리는 줄. 바로 다음 줄에서 누구인지 밝혀진다 */
+const VEIL=[[2,'석두','십장님. 문 쪽 자리는'],[3,'조앙','누구요. 어느 부대요']];
+function veiled(n,t){ return VEIL.some(v=>v[0]===S.ch&&v[1]===n&&String(t).startsWith(v[2])); }
 function known(n){ const m=MASK[n]; return !m||S.ch>m.ch||!!(S.seen&&S.seen['name:'+n]); }
 function reveal(n){ S.seen=S.seen||{}; S.seen['name:'+n]=true; const m=MASK[n]; const q=game.sq&&game.sq(m.id); if(q&&q.name!==m.full){ q.name=m.full; game.render&&game.render(); } }
 function syncNames(){ for(const n in MASK){ const m=MASK[n], q=game.sq&&game.sq(m.id); if(!q) continue; const nm=known(n)?m.full:'???'; if(q.name!==nm){ q.name=nm; game.render&&game.render(); } } }
@@ -249,7 +252,7 @@ function run(){ const ev=MS_DATA[S.ch];
       }
       if(e.book){ return game.say('', '<span class="msBook">'+text+'</span>', run, 'book'); }
       revealIn(text);
-      return game.say(e.who, text, run, undefined, known(e.who)?undefined:'???');
+      return game.say(e.who, text, run, undefined, known(e.who)&&!veiled(e.who,text)?undefined:'???');
     }
     if(e.t==='engrave'){ const ls=e.lines.filter(ok).map(x=>fill(x.text)); if(!ls.length) continue; return game.engrave(ls, run); }
     if(e.t==='card') return game.scene('camp', e.text, run);
