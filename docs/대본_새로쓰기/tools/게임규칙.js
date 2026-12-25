@@ -186,6 +186,13 @@ G['말 바꾼 기록']=R=>R.has('origin','lie',1)||R.L('꿈이라 함',7)||TWO(R
 G['편지 병사 있음']=R=>R.has('b9_rescue','hold',8)||R.has('b9_letter','report',8)||R.has('reward','prisoner',12);   /* 12장 A선(조 사마)에는 8장 B선 선택이 없으므로, 치료소 두 병사 집에 글을 보내자고 한 판을 넣는다 */
 G['도망']=R=>R.L('만총 조사',12)&&R.has('who','read',12)&&R.L('말 바꾼 기록',12)&&!R.L('조노 유대 8 이상',12);
 
+/* ---------- 12장 저수 ---------- */
+/* 저수에게 가서 한 두 마디로 정한다. kin·men 하나, me 하나. 둘 다면 firm, 하나면 wait, 없거나 가지 않았으면 no.
+   예전 저장(두 마디를 고르기 전의 원고)에서 저수를 붙잡은 판은 술잔을 드는 장면까지 읽었으니 firm 으로 본다 */
+V[12]['jushouStay']=R=>{ if(!(R.has('plead','jushou',12)||R.has('pleadJ','jushou',12))) return 'no';
+  const w=R.v('jsWord',12), t=R.v('jsTrust',12); if(w===undefined&&t===undefined) return 'firm';
+  const n=(w==='kin'||w==='men'?1:0)+(t==='me'?1:0); return n===2?'firm':n===1?'wait':'no'; };
+
 /* ---------- 선택했을 때 ---------- */
 function on(ch,key,val,R){
   const F=R.F, b=(id,n,m)=>R.bond(id,n,m);

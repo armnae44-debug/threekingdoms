@@ -99,10 +99,15 @@ def convert(path):
         if s.startswith("(") and s.endswith(")"):
             continue
         if s.startswith("*〈장소〉") or s.startswith("*<장소>"):
-            loc = s.strip("*").replace("〈장소〉", "").strip()
+            body, cond = strip_cond(s)
+            loc = body.strip("*").replace("〈장소〉", "").strip()
             for e in reversed(ev):
                 if e["t"] == "scene":
-                    e["loc"] = loc
+                    if cond and cond not in e["c"]:  # 판에 따라 다른 장소: 재생기가 그 판의 것을 고른다
+                        e.setdefault("locs", []).append({"text": loc, "c": cond})
+                        e["loc"] = e["loc"] or loc
+                    else:
+                        e["loc"] = loc
                     break
             continue
         if s.startswith("**[선택]**"):

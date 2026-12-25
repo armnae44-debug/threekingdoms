@@ -139,6 +139,20 @@ def main():
                 if not find(ch, o):
                     probs.append(f"{ch}장 사건 그림({img}): 끝 문장 '{o}'을 원고에서 못 찾는다")
 
+    # 2-1. 10장 그림 위 장면(게임10장장면.js)이 기다리는 문장 앞머리
+    s139 = (T / "게임10장장면.js").read_text(encoding="utf-8")
+    heads = []
+    for nm in ("CUE", "CLUE"):
+        m = re.search(r"const " + nm + r"=\[", s139)
+        heads += re.findall(r"^\s*\[" + STR, block(s139, m.end() - 1), re.M) + re.findall(r"\],\[" + STR + r",off", block(s139, m.end() - 1))
+    heads += re.findall(r"(?:HANDS|AGAIN)=" + STR, s139)
+    for h in heads:
+        if not any(t.startswith(h) for t in texts.get("10", [])):
+            probs.append(f"10장 그림 위 장면: '{h}'로 시작하는 문장을 원고에서 못 찾는다")
+    for k in set(re.findall(r"pic\('(\w+)'\)", s139)):
+        if not (BG / f"ch12_{k}.webp").exists():
+            probs.append(f"그림 파일 없음: assets/bg/ch12_{k}.webp")
+
     # 3. 배경 표에 없는 장면
     nobg = []
     for ch, cnt in scenes.items():
@@ -161,7 +175,7 @@ def main():
                     probs.append(f"{ch}장 원고 그림 줄: assets/bg/ill_{im.group(1)}.webp 가 없다")
 
     n_tab = sum(len(t) for t in tabs.values())
-    print(f"연결검사: 장면표 {n_tab}개, 중간 배경 {len(seen)}개, 사건 그림 {len(evs)}개 확인")
+    print(f"연결검사: 장면표 {n_tab}개, 중간 배경 {len(seen)}개, 사건 그림 {len(evs)}개, 10장 그림 위 장면 {len(heads)}개 확인")
     base_f = T / "연결검사_기준.txt"
     if "--기준갱신" in sys.argv:
         base_f.write_text("\n".join(probs) + "\n", encoding="utf-8")

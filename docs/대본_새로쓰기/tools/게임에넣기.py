@@ -6,6 +6,7 @@
 1. tools/게임변환.py 로 원고를 데이터로 바꾸고
 2. 데이터 · 규칙(게임규칙.js) · 엔진(게임엔진.js) · 화면 연결을 index.html 의 <!--MS_BEGIN--> … <!--MS_END--> 사이에 넣는다.
 3. 시작 화면 다음에 원고 1장이 이어지게 한다(옛 1장 대신).
+4. 10장에서 그림 위에 띄우는 장면(게임10장장면.js)을 index.html 맨 끝 <!--S139_BEGIN--> … <!--S139_END--> 사이에 넣는다.
 """
 import json
 import subprocess
@@ -36,7 +37,7 @@ const MSG={
   death:(epitaph,note,cb)=>{ setActor(null); deathScene('', [], epitaph||'여기서 끝났다.', cb); },
   engrave:(lines,cb)=>{ setActor(null); engrave(lines.map(l=>['',l]), cb); },
   scene:(bg,title,cb)=>{ setActor(null); document.getElementById('a74Location').textContent=title.replace(/<[^>]+>/g,' · ').replace(/\s+·\s+$/,''); scene(bg,title,()=>read74Ready(cb)); },
-  choose:(list,timer,cb)=>{
+  choose:(list,timer,cb,info)=>{   /* info={ch,key}: 어느 선택인지. 그림 위에서 고르는 장면(v139)이 쓴다 */
     const L=list.map(o=>({text:o.text, sub:o.sub, act:o.val, need:o.need||undefined, needMsg:o.lock||undefined}));
     choose(L, c=>cb(list.find(o=>o.val===c.act)));
   },
@@ -45,12 +46,14 @@ const MSG={
   finish:()=>{ setActor(null); engrave([['','끝'],['','관도는 여기서 끝난다.']], ()=>{ try{ location.reload(); }catch(e){} }); },
   save:s=>{ state.chapter=MS_OLD[s.ch]; render(); try{ save82Mark({kind:MS_SAVE_KIND, ms:s}); }catch(e){} }
 };
-function msStart(saved){
+function msStart(saved,at){
   document.body.classList.add('a74Reading');
   if(!saved){ state.squad=[]; state.suspicion=0; state.flags=state.flags||{}; }
   state.flags.msMode=true;
-  MS.start(MSG, saved||null);
+  MS.start(MSG, saved||null, undefined, at);
 }
+/* '책에 적힌 결말' 화면의 저수 칸 */
+function jushou82(){ try{ if(state.flags.msMode){ const S=MS.state(); const w=MS.value('jushouStay',12), C=(S&&S.choices&&S.choices[12])||{}; return S.ch===12&&(C.plead==='jushou'||C.pleadJ==='jushou')&&(C.jsTrust!==undefined||C.last!==undefined)&&w!=='no'; } }catch(e){} return !!state.flags.jushouSaved; }
 /* 불러오기: 원고 재생기에서 남긴 자리는 원고 재생기로 다시 연다 */
 const save82LoadMS0=save82Load;
 save82Load=function(s){
@@ -63,7 +66,7 @@ save82Load=function(s){
     for(const k of Object.keys(state)) delete state[k];
     Object.assign(state, JSON.parse(JSON.stringify(s.ptr.state)));
     LOG=(s.log||[]).slice(); dom.topBar.classList.add('show'); dom.black.classList.add('hide'); render();
-    msStart(JSON.parse(JSON.stringify(s.ptr.ms)));
+    msStart(JSON.parse(JSON.stringify(s.ptr.ms)), s.ptr.at);
     return;
   }
   return save82LoadMS0(s);
@@ -98,10 +101,11 @@ def main():
     data = (T / "게임데이터.json").read_text(encoding="utf-8")
     rules = (T / "게임규칙.js").read_text(encoding="utf-8")
     engine = (T / "게임엔진.js").read_text(encoding="utf-8")
+    oldsc = (T / "옛저장표.json").read_text(encoding="utf-8").strip()
     for bad in ("</script", "<!--"):
         assert bad not in data and bad not in rules and bad not in engine, bad
     block = ("<!--MS_BEGIN-->\n" + CSS + "\n<script>\n/* 원고 재생기: 이 자리는 docs/대본_새로쓰기/tools/게임에넣기.py 가 만든다. 손으로 고치지 않는다. */\n"
-             + "var MS_DATA=" + data + ";\n" + rules + "\n" + engine + "\n" + UI + "\n</script>\n<!--MS_END-->\n")
+             + "var MS_DATA=" + data + ";\n/* 저장에 장면 이름표가 없던 때의 줄 번호 표(tools/옛저장표.json) */\nvar MS_OLDSC=" + oldsc + ";\n" + rules + "\n" + engine + "\n" + UI + "\n</script>\n<!--MS_END-->\n")
     html = HTML.read_text(encoding="utf-8")
     if "<!--MS_BEGIN-->" in html:
         a = html.index("<!--MS_BEGIN-->")
@@ -110,6 +114,14 @@ def main():
     else:
         i = html.rindex("</body>")
         html = html[:i] + block + html[i:]
+    # 10장 그림 위에서 고르는 장면(게임10장장면.js): 다른 화면 코드가 다 붙은 뒤, 맨 끝에 넣는다
+    scene = (T / "게임10장장면.js").read_text(encoding="utf-8")
+    assert "</script" not in scene and "<!--" not in scene
+    if "<!--S139_BEGIN-->" in html:
+        a, b = html.index("<!--S139_BEGIN-->"), html.index("<!--S139_END-->") + len("<!--S139_END-->\n")
+        html = html[:a] + html[b:]
+    i = html.rindex("</body>")
+    html = html[:i] + "<!--S139_BEGIN-->\n<script>\n" + scene + "</script>\n<!--S139_END-->\n" + html[i:]
     if OLD_WAKE in html:
         html = html.replace(OLD_WAKE, NEW_WAKE)
     assert NEW_WAKE in html, "시작 화면 연결 자리를 못 찾았다"

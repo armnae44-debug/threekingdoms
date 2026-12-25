@@ -162,7 +162,6 @@ const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:
   '11:막간 · 허도':'ch13_xuchang',
   '12:막간 · 강을 등진 본진':'ch14_yuan_retreat',
   '12:새벽의 북문':'ch14_north_dawn',
-  '12:막간 · 나루':'ch14_ford',
   '12:원소군 진영 입구':'ch14_yuan_gate',
   '12:막간 · 마지막 부대':'ch14_ford_last',
   '12:낮의 귀환':'ch14_base',
@@ -180,6 +179,7 @@ const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:
   '12:천거':'ch14_hall',
   '12:자네는 누군가':'ch14_hall',
   '12:조 사마':'ch14_tent',
+  '12:이튿날':'ch14_hall',
   '12:빈 막사':'ch14_prison_empty',
   '12:떠나는 날':'ch14_leave',
   '12:맨 뒷장':'ch7_night',
@@ -189,8 +189,46 @@ const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:
   '12:후일담':'ch14_epilogue' };
 function bgOf(title,loc,idx){ let n=1; if(idx!==undefined){ const ev=MS_DATA[S.ch]; for(let j=0;j<idx;j++) if(ev[j].t==='scene'&&ev[j].title===title) n++; } const sb=SCENEBG[S.ch+':'+(title||'')+'#'+n]||SCENEBG[S.ch+':'+(title||'')]; if(sb) return sb; const t=(title||'')+' '+(loc||''); for(const [re,k] of BGK) if(re.test(t)) return k; return 'camp'; }
 
+/* 장소가 판에 따라 다른 장면은 locs 에서 지금 판의 것을 고른다 */
+function locOf(e){ if(!e.locs) return e.loc; const l=e.locs.find(x=>expr(x.c,S.ch)); return l?l.text:(e.loc||''); }
+
+/* ---- 저장 자리 ----
+   줄 번호는 원고를 고칠 때마다 밀리므로, 저장에는 장면 이름표('제목#몇 번째')를 함께 남기고 불러올 때 이름표로 찾는다. */
+function sceneName(ev,idx){ const t=ev[idx].title; let n=0; for(let j=0;j<=idx;j++) if(ev[j].t==='scene'&&ev[j].title===t) n++; return t+'#'+n; }
+function sceneAt(ch,name){ const ev=MS_DATA[ch], k=name.lastIndexOf('#'), t=name.slice(0,k); let n=+name.slice(k+1), last=-1;
+  for(let j=0;j<ev.length;j++) if(ev[j].t==='scene'&&ev[j].title===t){ last=j; if(--n===0) return j; } return last; }
+/* 원고에서 없어진 장면은 바로 뒤 장면으로 보낸다 */
+const GONE={ '12:막간 · 나루':'원소군 진영 입구#1' };
+/* 이름표가 없던 때의 저장: MS_OLDSC(옛 원고의 줄 번호 → 이름표)로 이름표를 찾는다 */
+function oldName(ch,i,at){
+  if(typeof MS_OLDSC==='undefined') return null;
+  const c=[]; MS_OLDSC.forEach(v=>{ const L=v[ch]; if(!L) return; if(i>=L.end) return c.push('END'); const h=L.sc.find(x=>x[0]===i); if(h) c.push(h[1]); });
+  const u=[...new Set(c)];
+  if(u.length>1&&at){ /* 원고 판마다 답이 다르면, 저장할 때 마지막으로 읽던 글 뒤에 오는 장면을 고른다 */
+    const key=String(at).slice(0,24), ev=MS_DATA[ch], p=ev.findIndex(e=>e.t==='line'&&String(e.text).replace(/\*\*/g,'').replace(/\s+/g,' ').startsWith(key));
+    if(p>=0){ const d=x=>{ if(x==='END') return 1e9; const q=sceneAt(ch,x); return q>p?q-p:1e9; }; return u.sort((a,b)=>d(a)-d(b))[0]; } }
+  if(u.length) return u[0];
+  const L=MS_OLDSC[0][ch]; let r=null; if(L) L.sc.forEach(x=>{ if(x[0]<=i) r=x[1]; }); return r; }
+/* 예전 저장에 없던 새 선택: 이미 지나온 자리면 이 값으로 본다 */
+const PASSED={ 10:{wall:'front',jonoRescue:'ask'} };
+function place(s,at){ const ch=s.ch, ev=MS_DATA[ch]; S=s; s.choices=s.choices||{}; s.rnd=s.rnd||{}; s.seen=s.seen||{};
+  const old=!s.sc;
+  if(s.i>0||s.sc){ let nm=s.sc||oldName(ch,s.i,at);
+    if(nm==='END') s.i=ev.length;
+    else if(nm){ const g=GONE[ch+':'+nm.slice(0,nm.lastIndexOf('#'))]; if(g) nm=g; const j=sceneAt(ch,nm); if(j>=0) s.i=j; } else s.i=0;
+    s.loop=null; s.again=null; }
+  if(old){
+    /* 11장 '막간 · 허도'는 여포를 살린 판에서 장 끝에 있다가 장합 뒤로 옮겨 왔다. 그 뒤에서 저장한 판은 막간을 먼저 읽고 제자리로 간다 */
+    if(ch===11&&label('살림',4)){ const h=sceneAt(11,'막간 · 허도#1'), b=sceneAt(11,'떠나는 사람#1');
+      if(s.i>=b){ s.jump={at:b,to:ev[s.i]&&ev[s.i].title==='막간 · 허도'?ev.length:s.i}; s.i=h; } }
+    for(const c in PASSED){ if(+c>ch) continue; const E=MS_DATA[c]; s.choices[c]=s.choices[c]||{};
+      for(const k in PASSED[c]){ if(s.choices[c][k]!==undefined) continue; const q=E.findIndex(e=>e.t==='choice'&&e.key===k);
+        if(q<0||(+c===ch&&q>=s.i)||!(E[q].c||[]).every(x=>expr(x,+c))) continue; s.choices[c][k]=PASSED[c][k]; } } }
+  delete s.sc; return s; }
+
 function run(){ const ev=MS_DATA[S.ch];
   while(S.i<ev.length){
+    if(S.jump&&S.i===S.jump.at){ S.i=S.jump.to; S.jump=null; continue; }   /* 옮겨 온 막간을 읽었으니 저장했던 자리로 */
     const idx=S.i, e=ev[idx];
     if(S.again&&idx===S.again.at){ const ag=S.again; S.again=null;
       const back=ev.findIndex(x=>x.t==='choice'&&x.key===ag.key); const lp=LOOP[S.ch+':'+back]; const prev=(S.choices[S.ch]||{})[ag.key]||[];
@@ -203,7 +241,7 @@ function run(){ const ev=MS_DATA[S.ch];
     S.i++;
     if(!ok(e)) continue;
     if(e.t==='page') continue;
-    if(e.t==='scene'){ syncNames(); if(e.title) revealIn(e.title); game.save&&game.save(JSON.parse(JSON.stringify(Object.assign({},S,{i:idx})))); if(e.title){ return game.scene(bgOf(e.title,e.loc,idx), e.title+(e.loc?'<br><small>'+e.loc+'</small>':''), run); } continue; }
+    if(e.t==='scene'){ syncNames(); if(e.title) revealIn(e.title); game.save&&game.save(JSON.parse(JSON.stringify(Object.assign({},S,{i:idx,sc:sceneName(ev,idx)})))); if(e.title){ const lo=locOf(e); return game.scene(bgOf(e.title,lo,idx), e.title+(lo?'<br><small>'+lo+'</small>':''), run); } continue; }
     if(e.t==='line'){
       let text=fill(e.text);
       if(e.who===''&&!e.book){ /* 이어지는 서술 문단은 한 화면에 모은다 */
@@ -243,7 +281,7 @@ function doChoice(e,idx){
   const seen=new Set(); opts=opts.filter(o=>{ if(seen.has(o.val)) return false; seen.add(o.val); return true; });
   if(!opts.length){ warn('선택지 없음 '+key,ch); S.loop=null; return run(); }
   const list=opts.map(o=>({text:o.text, sub:o.sub, val:o.val, need:o.need?(()=>expr(o.need,ch)):null, lock:o.lock}));
-  game.choose(list, e.mode==='timer', pick=>{
+  game.choose(list, e.mode==='timer', pick=>{   /* 넷째 값: 어느 선택인지(그림 위에서 고르는 장면이 쓴다) */
     const val=pick.val;
     if(!rep) SNAP={s:clone(Object.assign({},S,{i:idx})), g:clone(game.state())};
     S.choices[ch]=S.choices[ch]||{};
@@ -255,7 +293,7 @@ function doChoice(e,idx){
       while(j<ev.length&&(ev[j].c||[]).some(c=>mine.test(c))) j++;
       S.again={at:j,key:r.again}; }
     run();
-  });
+  }, {ch,key});
 }
 
 function endCh(){ const ch=S.ch;
@@ -265,7 +303,7 @@ function endCh(){ const ch=S.ch;
 }
 
 return {
-  start(g,saved,ch){ game=g; API.F=g.flags(); S=saved||fresh(); if(ch){ S.ch=ch; S.i=0; S.loop=null; } if(!saved||ch){ if(ch&&ch>1){ RU.start(1,API); RU.start(2,API); } RU.start(S.ch,API); } syncNames(); run(); },
+  start(g,saved,ch,at){ game=g; API.F=g.flags(); S=saved||fresh(); if(ch){ S.ch=ch; S.i=0; S.loop=null; } else if(saved) S=place(S,at); if(!saved||ch){ if(ch&&ch>1){ RU.start(1,API); RU.start(2,API); } RU.start(S.ch,API); } syncNames(); run(); },
   stopAtEnd:false,
   test(spec){ TEST=spec?{flags:new Set(spec.flags),vals:spec.vals,slots:spec.slots}:null; },
   state:()=>S, expr:(s,ch)=>expr(s,ch||S.ch), label, value, warns:()=>[...warnSet]
