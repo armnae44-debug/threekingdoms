@@ -153,6 +153,22 @@ def main():
         if not (BG / f"ch12_{k}.webp").exists():
             probs.append(f"그림 파일 없음: assets/bg/ch12_{k}.webp")
 
+    # 2-2. 본문 사이의 놀이(게임놀이.js)가 기다리는 문장 앞머리와 화면 파일
+    s140 = (T / "게임놀이.js").read_text(encoding="utf-8")
+    m = re.search(r"const LINES=\{", s140)
+    plays = 0
+    for g in re.finditer(r"(\w+):\[(\d+),([^\]]*)\]", block(s140, m.end() - 1)):
+        for h in re.findall(STR, g.group(3)):
+            plays += 1
+            if not any(t.startswith(h) for t in texts.get(g.group(2), [])):
+                probs.append(f"{g.group(2)}장 놀이({g.group(1)}): '{h}'로 시작하는 문장을 원고에서 못 찾는다")
+    for h in re.findall(STR, re.search(r"const AFTER=\[(.*?)\]", s140).group(1)):
+        if not any(t.startswith(h) for c in ("2", "12") for t in texts.get(c, [])):
+            probs.append(f"놀이 바로 다음 문장: '{h}'를 원고에서 못 찾는다")
+    for f in ("book", "road", "names"):
+        if not (ROOT / "assets" / "play" / f"{f}.html").exists():
+            probs.append(f"놀이 화면 없음: assets/play/{f}.html")
+
     # 3. 배경 표에 없는 장면
     nobg = []
     for ch, cnt in scenes.items():
@@ -175,7 +191,7 @@ def main():
                     probs.append(f"{ch}장 원고 그림 줄: assets/bg/ill_{im.group(1)}.webp 가 없다")
 
     n_tab = sum(len(t) for t in tabs.values())
-    print(f"연결검사: 장면표 {n_tab}개, 중간 배경 {len(seen)}개, 사건 그림 {len(evs)}개, 10장 그림 위 장면 {len(heads)}개 확인")
+    print(f"연결검사: 장면표 {n_tab}개, 중간 배경 {len(seen)}개, 사건 그림 {len(evs)}개, 10장 그림 위 장면 {len(heads)}개, 놀이 문장 {plays}개 확인")
     base_f = T / "연결검사_기준.txt"
     if "--기준갱신" in sys.argv:
         base_f.write_text("\n".join(probs) + "\n", encoding="utf-8")

@@ -7,6 +7,7 @@
 2. 데이터 · 규칙(게임규칙.js) · 엔진(게임엔진.js) · 화면 연결을 index.html 의 <!--MS_BEGIN--> … <!--MS_END--> 사이에 넣는다.
 3. 시작 화면 다음에 원고 1장이 이어지게 한다(옛 1장 대신).
 4. 10장에서 그림 위에 띄우는 장면(게임10장장면.js)을 index.html 맨 끝 <!--S139_BEGIN--> … <!--S139_END--> 사이에 넣는다.
+5. 3장·9장·책 맨 뒷장의 놀이(게임놀이.js)를 그 뒤 <!--S140_BEGIN--> … <!--S140_END--> 사이에 넣는다.
 """
 import json
 import subprocess
@@ -124,6 +125,14 @@ def main():
         html = html[:a] + html[b:]
     i = html.rindex("</body>")
     html = html[:i] + "<!--S139_BEGIN-->\n<script>\n" + scene + "</script>\n<!--S139_END-->\n" + html[i:]
+    # 본문 사이의 놀이 셋(게임놀이.js): 10장 장면 뒤에 넣는다. 화면은 assets/play/ 에 따로 있다
+    play = (T / "게임놀이.js").read_text(encoding="utf-8")
+    assert "</script" not in play and "<!--" not in play
+    if "<!--S140_BEGIN-->" in html:
+        a, b = html.index("<!--S140_BEGIN-->"), html.index("<!--S140_END-->") + len("<!--S140_END-->\n")
+        html = html[:a] + html[b:]
+    i = html.rindex("</body>")
+    html = html[:i] + "<!--S140_BEGIN-->\n<script>\n" + play + "</script>\n<!--S140_END-->\n" + html[i:]
     if OLD_WAKE in html:
         html = html.replace(OLD_WAKE, NEW_WAKE)
     assert NEW_WAKE in html, "시작 화면 연결 자리를 못 찾았다"

@@ -36,7 +36,7 @@ L[2]['소칠 쇠약']=R=>R.L('빈손',2)||R.has('silver','meat')||R.has('silver'
 L[2]['소칠 가르침']=R=>R.has('teach','teach');
 V[2]['설득']=R=>{ if(!R.has('use','report')) return undefined;
   const p={proof:R.L('찾음',2)?0.75:0.5,men:0.3,trade:0.5}[R.v('how')]||0.4; return R.chance('2-persuade',p)?'성공':'실패'; };
-V[2]['담판']=R=>R.has('use','deal')?(R.chance('2-deal',0.55)?'성공':'실패'):undefined;
+V[2]['담판']=R=>R.has('use','deal')?(R.chance('2-deal',0.55)?(R.has('eastgate','no')?'결렬':'성공'):'실패'):undefined;
 
 /* ---------- 3장 ---------- */
 V[3]['미행']=R=>{ const t=R.v('tail'); if(t==='go') return R.chance('3-tail',0.6)?'성공':'실패';
@@ -226,7 +226,8 @@ function on(ch,key,val,R){
     /* 보고·담판은 판정이 난 뒤에만 유대가 붙는다. 실패하면 0. 담판·기다림 판에는 은을 받는 장면이 없으니 은도 없다 */
     case '2:how=proof': case '2:how=men': case '2:how=trade':
       if(R.V('설득',2)==='성공') R.alive().forEach(x=>b(x,4,'우리 밥그릇을 위해 위쪽을 물고 늘어졌다')); break;
-    case '2:use=deal': if(R.V('담판',2)==='성공') R.alive().forEach(x=>b(x,2,'우리 조만은 굶지 않게 해 주었다')); break;
+    case '2:eastgate=yes': R.alive().forEach(x=>b(x,2,'우리 조만은 굶지 않게 해 주었다')); break;
+    case '2:eastgate=no': b('wangsam',2,'굶더라도 남의 곡식이 새는 걸 못 본 척하지 않았다'); break;
     case '2:use=bribe': R.alive().forEach(x=>b(x,-4,'우리가 굶는 동안 뒷돈을 받았다')); R.st().silver=(R.st().silver||0)+3; break;
     case '2:silver=doc': R.st().silver=Math.max(0,(R.st().silver||0)-2); b('sochil',3,'앓아누웠을 때 의원을 불러 주었다'); break;
     case '2:silver=meat': R.st().silver=Math.max(0,(R.st().silver||0)-1); b('sochil',2,'앓아누웠을 때 고기를 사다 먹였다'); break;
