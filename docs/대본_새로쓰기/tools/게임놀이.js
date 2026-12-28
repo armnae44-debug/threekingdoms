@@ -28,7 +28,7 @@
   const has=(k,t)=>LINES[k].slice(1).some(h=>t.startsWith(h));
 
   const st=document.createElement('style'); st.id='css140';
-  st.textContent='#play140{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:#090b0d;opacity:0;transition:opacity .6s}#play140.on{opacity:1}';
+  st.textContent='#play140{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:#090b0d;opacity:0;transition:opacity .6s}#play140.on{opacity:1}#cr140{margin:14px 0 10px;font-size:12px;line-height:1.6;opacity:.65}#cr140 a{color:inherit}';
   document.head.appendChild(st);
 
   let cur=null;   /* {k, el, ready, wait(다음 줄로 넘기는 함수), pick, box(아직 못 보낸 말)} */
@@ -72,5 +72,9 @@
   MSG.scene=function(){ close(); return SCENE.apply(this,arguments); };
   MSG.death=function(){ close(); return DEATH.apply(this,arguments); };
   MS.start=function(){ close(); return START.apply(this,arguments); };
+  /* 놀이 소리의 출처(CC BY 4.0 이라 꼭 적어야 한다). 설정 창 맨 아래에 한 줄 */
+  const set=document.getElementById('set110'), ok=set&&set.querySelector('.ok');
+  if(ok){ const p=document.createElement('p'); p.id='cr140'; p.innerHTML='일부 효과음: “Oculus Audio Pack 01”, Oculus VR, LLC, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, 편집해서 사용'; ok.before(p); }
+
   window.play140={ LINES, now:()=>cur&&cur.k, broken:()=>broken };
 })();
