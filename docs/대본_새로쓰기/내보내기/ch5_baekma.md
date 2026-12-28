@@ -1830,12 +1830,12 @@ well=defend, !4장 살림〕
 
 **[선택]** (값 이름: scold) 〔battle=guard〕
 - ▸ **"벌을 내리시면 받겠습니다."** (`punish`)
-- ▸ **"여쭙고 갔으면 늦었을 겁니다."** (`late`)
+- ▸ **"죽을죄를 지었습니다."** (`late`)
 
 **나**: "벌을 내리시면 받겠습니다." 〔battle=guard,
 scold≠late〕
-**나**: "여쭙고 갔으면 늦었을 겁니다."
-〔battle=guard, scold=late〕
+**나**: "죽을죄를 지었습니다. 마음이 급해 앞뒤를 못
+살폈습니다." 〔battle=guard, scold=late〕
 **장료**: "급했던 건 운장 쪽만이 아니었소."
 〔battle=guard, scold=late〕
 **장료**: "운장이 살아 돌아왔으니 오늘은 그 목을 붙여 두겠소.
@@ -2004,12 +2004,12 @@ battle=press〕
 
 **[선택]** (값 이름: scold) 〔battle=guard〕
 - ▸ **"벌을 내리시면 받겠습니다."** (`punish`)
-- ▸ **"여쭙고 갔으면 늦었을 겁니다."** (`late`)
+- ▸ **"죽을죄를 지었습니다."** (`late`)
 
 **나**: "벌을 내리시면 받겠습니다." 〔battle=guard,
 scold≠late〕
-**나**: "여쭙고 갔으면 늦었을 겁니다."
-〔battle=guard, scold=late〕
+**나**: "죽을죄를 지었습니다. 마음이 급해 앞뒤를 못
+살폈습니다." 〔battle=guard, scold=late〕
 **장료**: "급했던 건 운장 쪽만이 아니었소."
 〔battle=guard, scold=late〕
 **장료**: "운장이 살아 돌아왔으니 오늘은 그 목을 붙여 두겠소.

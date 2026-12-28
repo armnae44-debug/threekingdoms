@@ -1559,13 +1559,13 @@ well≠defend〕 나: “명은 없었습니다. 관 장군이 창에 찔리실 
 구멍을 낸 건 나였고, 거기로 적이 안 들어온 건 운이었다. 〔battle=guard〕
 
 [선택] (값 이름: scold) 〔battle=guard〕 - ▸ “벌을 내리시면 받겠습니다.”
-(punish) - ▸ “여쭙고 갔으면 늦었을 겁니다.” (late)
+(punish) - ▸ “죽을죄를 지었습니다.” (late)
 
-나: “벌을 내리시면 받겠습니다.” 〔battle=guard, scold≠late〕 나: “여쭙고
-갔으면 늦었을 겁니다.” 〔battle=guard, scold=late〕 장료: “급했던 건
-운장 쪽만이 아니었소.” 〔battle=guard, scold=late〕 장료: “운장이 살아
-돌아왔으니 오늘은 그 목을 붙여 두겠소. 명 없이 또 대열을 깨면, 그때는 내
-손으로 베겠소.” 〔battle=guard〕
+나: “벌을 내리시면 받겠습니다.” 〔battle=guard, scold≠late〕 나:
+“죽을죄를 지었습니다. 마음이 급해 앞뒤를 못 살폈습니다.” 〔battle=guard,
+scold=late〕 장료: “급했던 건 운장 쪽만이 아니었소.” 〔battle=guard,
+scold=late〕 장료: “운장이 살아 돌아왔으니 오늘은 그 목을 붙여 두겠소.
+명 없이 또 대열을 깨면, 그때는 내 손으로 베겠소.” 〔battle=guard〕
 
 군례를 올렸다. 〔battle=guard〕
 
@@ -1692,13 +1692,13 @@ well=defend〕 장료: “적과 창을 맞댄 줄에서 병사를 뺐다는 말
 구멍을 낸 건 나였고, 거기로 적이 안 들어온 건 운이었다. 〔battle=guard〕
 
 [선택] (값 이름: scold) 〔battle=guard〕 - ▸ “벌을 내리시면 받겠습니다.”
-(punish) - ▸ “여쭙고 갔으면 늦었을 겁니다.” (late)
+(punish) - ▸ “죽을죄를 지었습니다.” (late)
 
-나: “벌을 내리시면 받겠습니다.” 〔battle=guard, scold≠late〕 나: “여쭙고
-갔으면 늦었을 겁니다.” 〔battle=guard, scold=late〕 장료: “급했던 건
-운장 쪽만이 아니었소.” 〔battle=guard, scold=late〕 장료: “운장이 살아
-돌아왔으니 오늘은 그 목을 붙여 두겠소. 명 없이 또 대열을 깨면, 그때는 내
-손으로 베겠소.” 〔battle=guard〕
+나: “벌을 내리시면 받겠습니다.” 〔battle=guard, scold≠late〕 나:
+“죽을죄를 지었습니다. 마음이 급해 앞뒤를 못 살폈습니다.” 〔battle=guard,
+scold=late〕 장료: “급했던 건 운장 쪽만이 아니었소.” 〔battle=guard,
+scold=late〕 장료: “운장이 살아 돌아왔으니 오늘은 그 목을 붙여 두겠소.
+명 없이 또 대열을 깨면, 그때는 내 손으로 베겠소.” 〔battle=guard〕
 
 군례를 올렸다. 〔battle=guard〕
 
