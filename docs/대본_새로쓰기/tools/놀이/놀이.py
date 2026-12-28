@@ -1,21 +1,49 @@
-# 놀이 화면 셋. 만들기.py 가 읽는다. 글은 원고에서 오고, 여기에는 그림과 조작만 있다
+# 놀이 화면 여섯. 만들기.py 가 읽는다. 글은 원고에서 오고, 여기에는 그림과 조작만 있다
 PLAY={}
-PLAY['book']=dict(ch=3,IMG={'c':('bg/ch4_campfire.webp',None,1500)},PO={},SND='page1 page2 open close rub write',CSS='',JS=r"""
-/* 앞뒤 줄, 원래 문장. {}는 먹에 가려진 자리, []는 새 이름이 나오면 사라지는 글자 */
-const P={d:['장합과 고람, 한맹과 순우경이 그 좌우에 늘어섰다. 맞은편 깃발이 갈라지며 조조가 나왔다.','허저[가]{와 전위가 좌우에서} 조조를 호위하였다.','장료가 달려 나가 장합과 사오십 합을 싸웠으나 승부가 나지 않았다.'],
-a:['급한 소식이 허도에 닿자 군사 칠만이 모였다.','조조는 순욱{과 맏아들 조앙}에게 허도를 지키게 하고, 몸소 대군을 이끌고 관도로 나아갔다.','순유가 말하였다. “우리 군사는 하나가 열을 당합니다. 다만 군량이 넉넉하지 못합니다.”'],
-e:['원소는 팔백여 기만 거느리고 황하를 건너 달아났다.','이날 밤, 조조의 군중에서 @ 하나가 간 곳 없이 사라졌다.','']};
-let R;
-function page(k){const[a,f,b]=P[k];bd.innerHTML=`<div id="bk"><div class="w"><p class="n">${a}</p><p class="f">${f.replace(/\[(.+?)\]/,'<i class="ol">$1</i>').replace(/\{(.+?)\}/,'<span class="nw" hidden>$1</span>').replace('@','<span class="nw me"><span class="b">조평이</span></span>')}</p><p class="n">${b}</p></div></div>`;const m=bd.querySelector('.me');if(m)rub(m,'erase')}
+PLAY['book1']=dict(ch=1,IMG={'c':('bg/ch1_road_back.webp',None,1500)},PO={},SND='open close rub',CSS='',JS=r"""
+/* 1장: 책 속에서 이름 하나만 먹에 가려진다. 누를 것은 없다 */
 function begin(){bg('c')}
-/* 책장을 넘기다가 먹이 번진 줄에서 멈춘다 */
-function flip(k,t){play('');put('','');let i=0;const f=()=>{if(mode==='gone')return;if(i++<2){turn(1);return setTimeout(f,430)}page(k);turn(1);later(900,()=>{const n=bd.querySelector('.nw'),o=bd.querySelector('.ol');n.hidden=false;const w=n.offsetWidth;R=rub(n,'erase',nx,.5);n.animate([{width:0,opacity:0},{width:w+'px',opacity:1}],{duration:1300,easing:'ease-in-out'});if(o){o.style.opacity=0;setTimeout(()=>o.remove(),700)}snd('rub',.3);play('rub');put('',t);hint('번진 먹을 문질러 닦아 보세요',()=>R.end())})};f()}
 function on(w,t){
- if(t.startsWith('이날 밤')){page('e');table(true);snd('open',.6);put('','');return later(1300,nx)}
- if(t.startsWith('보고 있는데')){play('');put('',t);const s=document.createElement('span');s.className='wr';let i=0;s.innerHTML=[...' 사람들은 그가 앞일을 내다보는 듯하였다고 일렀다.'].map(c=>c===' '?' ':`<i style="animation-delay:${i++*75}ms">${c}</i>`).join('');bd.querySelector('.f').append(s);snd('write',.8);return later(1500+i*75,()=>{if(mode==='')show('',t)})}
+ if(t.startsWith('이날 밤')){leaf('원소는 팔백여 기만 거느리고 황하를 건너 달아났다.',`<span class="ln">이날 밤, 조조의 군중에서 ${BLOT} 하나가 간 곳 없이 사라졌다.</span>`,'');const c=ink(),l=bd.querySelector('.ln');c.style.opacity=l.style.opacity=0;put('','');table(true);snd('open',.6);
+  return later(1200,()=>{fade(l,0,1,1300);later(1500,()=>{fade(c,0,1,1300);snd('rub',.3);later(1500,nx)})})}
+ show(w,t)}
+""")
+PLAY['book']=dict(ch=3,IMG={'c':('bg/ch4_campfire.webp',None,1500)},PO={},SND='page1 page2 open close rub write',CSS='',JS=r"""
+/* 앞줄, 바뀐 문장, 뒷줄. nw 는 먹에 가려진 이름 */
+const P={d:['장합과 고람, 한맹과 순우경이 그 좌우에 늘어섰다. 맞은편 깃발이 갈라지며 조조가 나왔다.','허저<span class="nw">와 전위가 좌우에서</span> 조조를 호위하였다.','장료가 달려 나가 장합과 사오십 합을 싸웠으나 승부가 나지 않았다.'],
+a:['급한 소식이 허도에 닿자 군사 칠만이 모였다.','조조는 순욱<span class="nw">과 맏아들 조앙</span>에게 허도를 지키게 하고, 몸소 대군을 이끌고 관도로 나아갔다.','순유가 말하였다. “우리 군사는 하나가 열을 당합니다. 다만 군량이 넉넉하지 못합니다.”']};
+let R,n=0;
+function begin(){bg('c')}
+/* 책장을 넘기다가 먹 자국이 있는 줄에서 멈춘다. 첫 이름만 손으로 문지르고, 둘째 이름은 저절로 드러난다 */
+function flip(k,t){play('');put('','');let i=0;const f=()=>{if(mode==='gone')return;if(i++<2){turn(1);return setTimeout(f,430)}leaf(...P[k]);turn(1);const w=bd.querySelector('.nw');put('',t);
+ if(n++){rub(w,'erase');const v=w.querySelector('canvas');return later(2000,()=>{fade(v,1,0,1500);snd('rub',.4);later(1600,nx)})}
+ play('rub');R=rub(w,'erase',nx,.35);hint('먹 자국을 한 번 문질러 보세요',()=>R.end())};f()}
+function on(w,t){
+ if(t.startsWith('이날 밤')){leaf('원소는 팔백여 기만 거느리고 황하를 건너 달아났다.',`이날 밤, 조조의 군중에서 ${BLOT} 하나가 간 곳 없이 사라졌다.<span class="wr"></span>`,'');ink();table(true);snd('open',.6);put('','');return later(1300,nx)}
+ if(t.startsWith('보고 있는데')){play('');put('',t);let i=0;bd.querySelector('.wr').innerHTML=[...' 사람들은 그가 앞일을 내다보는 듯하였다고 일렀다.'].map(c=>c===' '?' ':`<i style="animation-delay:${i++*75}ms">${c}</i>`).join('');snd('write',.8);return later(1500+i*75,()=>{if(mode==='')show('',t)})}
  if(/^(사람들은 그가|문지르자|닦아 내자|허저와 전위|조조는 순욱)/.test(t))return nx();
- if(t.startsWith('손가락으로 이름')){const m=bd.querySelector('.me');m.querySelector('canvas')?.remove();play('rub');put('',t);R=rub(m,'erase',()=>{rub(m,'erase');m.querySelector('canvas').animate([{opacity:0},{opacity:1}],1400);play('');ht.innerHTML='';put('','');later(1200,nx)});return hint('번진 자리를 문질러 보세요',()=>R.end())}
+ if(t.startsWith('손가락으로 이름'))return talk([[w,t]],()=>{play('');put('','');snd('rub',.5);bd.querySelector('.ik').animate([{transform:'none'},{transform:'scale(1.03,1.18) translateX(4px)'},{transform:'scale(1.05,1.1)'}],{duration:1500,fill:'forwards'});later(1600,nx)});
  if(/^(그러다 손이|몇 장을 더)/.test(t))return flip(t.includes('허저')?'d':'a',t);
+ show(w,t)}
+""")
+PLAY['list4']=dict(ch=4,IMG={'c':('bg/ch5_night.webp',None,1500)},PO={},SND='cloth write',CSS=r"""
+.ls{align-items:center}.ls p{display:flex;gap:1.6em;align-items:baseline;font-size:1.05em;line-height:2.3}.ls .hd{font-size:.9em;opacity:.6}.ls em{font-style:normal;opacity:.75}.ls b{font-size:1.7em;font-weight:800;position:relative;letter-spacing:.12em}.ls svg{position:absolute;left:-12%;top:14%;width:118%;height:72%;overflow:visible}.ls path{fill:none;stroke:#15181b;stroke-width:5;stroke-linecap:round;stroke-dasharray:210;stroke-dashoffset:210;opacity:0}.go path{opacity:1;animation:sk .9s .1s ease-in-out forwards}@keyframes sk{to{stroke-dashoffset:0}}
+@media(max-height:500px) and (orientation:landscape){.ls p{line-height:1.7}.ls b{font-size:1.4em}}
+""",JS=r"""
+/* 4장: 죽은 조대의 이름에 줄이 한 번 그어진다. 누를 것은 없다 */
+function begin(){bg('c')}
+function on(w,t){bd.innerHTML='<div id="bk"><div class="w ls"><p class="hd">사다리 순서</p><p><em>첫째 사다리</em><b>왕삼</b></p><p><em>둘째 사다리</em><b class="dj">조대<svg viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M4 23 C40 15 70 25 110 19 S170 17 196 21"/></svg></b></p></div></div>';put('','');table(true);snd('cloth',.5);
+ later(1400,()=>{bd.querySelector('.dj').classList.add('go');snd('write',.9);later(1600,()=>show(w,t))})}
+""")
+PLAY['book5']=dict(ch=5,IMG={'c':('bg/ch5_night.webp',None,1500)},PO={},SND='open close write',CSS='.nl{opacity:0}',JS=r"""
+/* 5장, 여포를 살린 판: 알던 문장이 지워지고 여포가 끼어든 뒤가 하얗게 빈다. 누를 것은 없다 */
+function begin(){bg('c')}
+function on(w,t){
+ if(/^(하비에서 확인했을|전에 읽을 때는)/.test(t)){leaf('','원소가 안량을 보내 백마를 치니, <span class="old">관우가 말을 달려 만 명의 군사 가운데서 안량을 찔러 그 머리를 베어 돌아왔다.</span>','<span class="old">관우는 이로써 조조의 은혜를 갚았다 하고, 받은 금은을 봉하고 인끈을 걸어 두고 떠났다.</span>');bd.querySelector('.n2').className='n n2 cl';put('','');table(true);snd('open',.6);return later(1300,()=>show(w,t))}
+ if(t.startsWith('오늘은 관우 앞에')){put('','');bd.querySelectorAll('.old').forEach((e,k)=>e.animate([{opacity:1,filter:'blur(0)'},{opacity:0,filter:'blur(5px)'}],{duration:1500,delay:k*400,fill:'forwards'}));
+  return later(2100,()=>{bd.querySelector('.f').innerHTML='원소가 안량을 보내 백마를 치니, <span class="nl">조조가 <span class="lv">여포와 </span>관우를 보내 이를 맞게 하였다.</span>';fade(bd.querySelector('.nl'),0,1,1000);const l=bd.querySelector('.lv');l.style.opacity=0;
+   later(1100,()=>{l.animate([{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'none'}],{duration:1300,fill:'forwards'});snd('write',.8);later(1400,()=>show(w,t))})})}
+ if(t.startsWith('원소가 안량을'))return nx();
  show(w,t)}
 """)
 PLAY['road']=dict(ch=9,IMG={'t':('bg/ch10_tent.webp',None,1500),'dry':('bg/ch9_field.webp',(520,330,1200,860),900),'mud':('bg/ch9_field.webp',(1130,540,1660,941),900),'side':('bg/ch14_ford_last.webp',(900,415,1230,600),900),'ford':('bg/ch9_ford_ambush.webp',(750,322,1100,530),900)},PO={'허유':'xuyou','조조':'caocao','순유':'xunyou'},SND='silk cloth write dirt1 dirt2 dirt3 dirt4 mud1 mud2 mud3 mud4 wet1 wet2 wet3 l_creek',CSS=r"""

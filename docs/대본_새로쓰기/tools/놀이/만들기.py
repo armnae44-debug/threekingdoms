@@ -1,6 +1,6 @@
-"""본편에 얹는 놀이 화면(assets/play/book·road·names.html)을 만든다.
+"""본편에 얹는 놀이 화면(assets/play/*.html)을 만든다.
 
-    python3 만들기.py 본명조_가변.ttf 붓글씨.ttf        # fontTools, Pillow, numpy 가 있어야 한다
+    python3 만들기.py 본명조_가변.ttf 붓글씨.ttf [이름 ...]   # 이름을 적으면 그 화면만. fontTools, Pillow, numpy 가 있어야 한다
 
 - 틀.html(공통 화면) + 놀이.py(놀이마다 다른 그림·조작) + 소리/ 를 한 파일로 묶는다.
 - 글은 원고에서 한 줄씩 온다(게임놀이.js). 원고 글자가 늘어 네모로 보이면 이것을 다시 돌린다.
@@ -39,16 +39,17 @@ def font(src,ch,w=None):
 
 CR='Oculus Audio Pack 01 (Oculus VR, LLC, CC BY 4.0, 다듬어 씀) / lavender-cc0-sounds, Kenney Impact Sounds (CC0)'
 ns={};exec((T/'놀이.py').read_text(encoding='utf8'),ns)
-ms={p.name.split('장_')[0]:p for p in DOC.glob('*장_*.md') if p.name in('2장_연주_허도.md','3장_완성.md','9장_관도_허유.md','12장_관도_완결.md')}
+ms={p.name.split('장_')[0]:p for p in DOC.glob('*장_*.md') if p.name in('1장_복양.md','4장_하비.md','5장_백마.md','2장_연주_허도.md','3장_완성.md','9장_관도_허유.md','12장_관도_완결.md')}
 (ROOT/'assets/play').mkdir(exist_ok=True)
 for name,g in ns['PLAY'].items():
+    if len(sys.argv)>3 and name not in sys.argv[3:]: continue
     t=(T/'틀.html').read_text(encoding='utf8').replace('@@CSS',g['CSS']).replace('@@JS',g['JS']).replace('@@CREDIT',CR)
     im={}
     for k,(f,c,w) in g['IMG'].items():
         x=Image.open(R+f).convert('RGB');x=x.crop(c) if c else x;im[k]=enc(cool(x,.45),w if w<=x.width*2.2 else int(x.width*2),74)
     po={k:enc(cool(Image.open(R+f'portrait/{a}.webp').convert('RGBA'),.55),620,80) for k,a in g['PO'].items()}
     A={'img':im,'po':po,'loop':dict(l_creek=16),'paper':enc(paper(.32),600,60),'snd':{k:D('audio/mpeg',(T/f'소리/{k}.mp3').read_bytes()) for k in g['SND'].split()}}
-    if 'erase' in g['JS']: A['blot']=blot()
+    if 'erase' in g['JS'] or 'ink()' in g['JS']: A['blot']=blot()
     if '--cloth' in t:
         c=cool(Image.open(R+'ui/silk.webp').convert('RGB'),.12);w,h=c.size;c=c.crop((int(w*.24),int(h*.2),int(w*.76),int(h*.8))).resize((1000,470));L=c.convert('L');m=sum(L.tobytes())/470000;c=Image.blend(c.point(lambda v:max(0,min(255,int((v-m)*.9+178)))),paper(.4).resize((1000,470)),.3)
         e=Image.new('L',(1000,470),0);from PIL import ImageDraw;ImageDraw.Draw(e).rectangle((40,30,960,440),fill=255);e=e.filter(ImageFilter.GaussianBlur(45));A['cloth']=enc(Image.composite(c,c.point(lambda v:int(v*.72)),e),1000,72)

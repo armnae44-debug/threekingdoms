@@ -24,15 +24,17 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* 책장 */
 #bk{position:absolute;inset:-4%;background:radial-gradient(75% 75% at 50% 38%,transparent 45%,#10141ab8),#cfd2d4 var(--paper) center/cover;color:var(--ink);transform:rotate(-.8deg)}
 #bk:before{content:'';position:absolute;top:0;bottom:0;left:7%;width:1px;background:#3a424a44}
-#bk .w{position:absolute;left:50%;top:calc(4% + 60px);height:calc(96vh - var(--tx) - 20px);width:min(900px,86vw);transform:translateX(-50%);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+#bk .w{position:absolute;left:50%;top:calc(4% + 60px);height:calc(96vh - var(--tx) - 20px);width:min(900px,86vw);transform:translateX(-50%);display:flex;flex-direction:column;justify-content:center}
 #bk .n{font-size:.86em;line-height:1.9;opacity:.3;filter:blur(1.4px)}#bk .f{font-size:1.62em;line-height:2;font-weight:800;margin:.35em 0}
 .nw{position:relative;display:inline-block;white-space:nowrap;line-height:1.5}.nw canvas,.nm canvas{position:absolute;left:-18px;top:-14px;pointer-events:none}
-.ol{display:inline-block;font-style:normal;transition:opacity .8s}.b{display:inline-block;filter:blur(7px);letter-spacing:.1em}
+.gap{display:inline-block;width:3.1em}.ik{position:absolute;left:-7%;top:-6%;width:114%;height:112%;pointer-events:none}#bk .cl{opacity:1;filter:none;font-size:1em}
+.ol{display:inline-block;font-style:normal;transition:opacity .8s}
 .wr i{font-style:normal;opacity:0;filter:blur(7px);animation:wr 1s forwards}@keyframes wr{to{opacity:1;filter:none}}
 #lf{position:absolute;inset:-4%;background:#c3c7ca var(--paper) center/cover;box-shadow:0 0 90px #000a;transform-origin:left;animation:lf .55s ease-in forwards}@keyframes lf{from{transform:perspective(2200px) rotateY(0)}to{transform:perspective(2200px) rotateY(-96deg)}}#lf.r{animation-direction:reverse;animation-timing-function:ease-out}
 @media(max-width:820px) and (orientation:portrait){:root{--fs:19px;--tx:250px}#top{padding:14px 20px;font-size:12.5px}#tx{width:calc(100vw - 44px)}#cv{padding:0 22px 7vh}#cv h1{font-size:58px}#cv h1.e{font-size:24px}#cv p{font-size:16px}#bk .f{font-size:1.42em}#po{right:-8%;height:58%;bottom:210px}#ht{font-size:14.5px;bottom:22px}#who{font-size:15px;height:27px}}
 @media(max-width:820px) and (max-height:700px) and (orientation:portrait){:root{--fs:17.5px;--tx:232px}}
-@media(max-height:500px) and (orientation:landscape){:root{--fs:17px;--tx:138px}#top{padding:10px 24px;font-size:12px}#tx{padding-bottom:12px}#who{height:22px;font-size:13px}#say{line-height:1.55}#ch{margin-top:4px}.c{padding:5px 0 6px 2px}#cv{padding-bottom:18px}#cv h1{font-size:46px}#cv h1.e{font-size:21px}#cv p{font-size:14px;margin:4px 0 10px}#ht,#ct{bottom:14px}#ht{font-size:13.5px}#ht .k{font-size:16px;padding:3px 1px}#bk .n{display:none}#bk .f{font-size:1.4em;line-height:1.8}#bk .w{top:calc(4% + 30px);height:calc(92vh - var(--tx) - 20px)}}
+@media(max-height:500px) and (orientation:landscape){:root{--fs:17px;--tx:138px}#top{padding:10px 24px;font-size:12px}#tx{padding-bottom:12px}#who{height:22px;font-size:13px}#say{line-height:1.55}#ch{margin-top:4px}.c{padding:5px 0 6px 2px}#cv{padding-bottom:18px}#cv h1{font-size:46px}#cv h1.e{font-size:21px}#cv p{font-size:14px;margin:4px 0 10px}#ht,#ct{bottom:14px}#ht{font-size:13.5px}#ht .k{font-size:16px;padding:3px 1px}#bk .n{display:none}#bk .f{font-size:1.12em;line-height:1.6}#bk .w{top:calc(4% + 30px);height:calc(92vh - var(--tx) - 20px)}}
+@media(max-width:380px) and (orientation:portrait){#bk .f{font-size:1.22em;line-height:1.85}}
 @media(prefers-reduced-motion:reduce){.bg,#ct{animation:none}}
 @@CSS
 </style></head><body><div id="st"><div class="bg"></div><div class="bg"></div><img id="po" alt=""><div id="board"></div><div id="sh"></div>
@@ -63,7 +65,7 @@ function cover(h,p,o,e){play('');table(false);$('tx').hidden=true;const c=$('cv'
 function table(on){st.classList.toggle('tbl',on)}
 /* 문지르기. erase: 번진 먹이 걷힌다 / write: 글씨가 드러난다 / smear: 글씨가 번진다 */
 function rub(el,kind,done,need=.5){const D=Math.min(2,devicePixelRatio||1),w=el.offsetWidth+36,h=el.offsetHeight+28,mk=()=>{const c=document.createElement('canvas');c.width=w*D;c.height=h*D;c.getContext('2d').scale(D,D);return c},v=mk(),m=mk(),base=mk(),g=v.getContext('2d'),mg=m.getContext('2d'),b=base.getContext('2d');v.style.width=w+'px';v.style.height=h+'px';el.append(v);
-if(kind==='erase'){const z=Math.min(450,w/2*240/h);b.drawImage(BL,0,0,z,240,0,0,w/2+.5,h);b.drawImage(BL,900-z,0,z,240,w/2,0,w/2,h)}
+if(kind==='erase'){for(let n=0;n<4;n++)b.drawImage(BL,0,0,900,240,0,0,w,h)}
 else if(kind==='write'){const c=getComputedStyle(el);b.font=`${c.fontWeight} ${c.fontSize} NS`;b.fillStyle='#1b1f23';b.textBaseline='middle';b.fillText(el.dataset.t,18,h/2+1);el.style.color='transparent'}
 const C=24,cells=new Set,N=Math.max(3,Math.ceil((w-36)/C))*2,r=Math.max(20,h*.3);let px=null,ls=0,fin=0;
 const paint=()=>{g.clearRect(0,0,w,h);if(kind==='smear'){g.drawImage(m,0,0,w,h);return}g.globalCompositeOperation='source-over';g.drawImage(base,0,0,w,h);g.globalCompositeOperation=kind==='erase'?'destination-out':'destination-in';g.drawImage(m,0,0,w,h)};
@@ -71,11 +73,15 @@ const dot=(x,y)=>{if(x>8&&x<w-8&&y>-6&&y<h+6)cells.add((Math.max(0,x-18)/C|0)*2+
 const move=(x,y)=>{if(fin)return;const p=px||[x,y],n=Math.max(1,Math.hypot(x-p[0],y-p[1])/5|0);for(let i=1;i<=n;i++)dot(p[0]+(x-p[0])*i/n,p[1]+(y-p[1])*i/n);px=[x,y];paint();const t=performance.now();if(t-ls>(kind==='write'?1500:620)&&x>-20&&x<w+20&&y>-20&&y<h+20){ls=t;snd(kind==='write'?'write':'rub',kind==='write'?.7:.5)}if(cells.size/N>=need)end()};
 const end=()=>{if(fin)return;fin=1;removeEventListener('pointermove',mv);removeEventListener('pointerdown',dn);removeEventListener('pointerup',up);removeEventListener('keydown',ky);if(kind==='smear')return done(v);if(kind==='write')el.style.color='';v.style.transition='opacity .7s';v.style.opacity=0;setTimeout(()=>{if(kind!=='keep')v.remove();done(v)},720)};
 const at=e=>{const q=v.getBoundingClientRect();return[(e.clientX-q.left)*w/q.width,(e.clientY-q.top)*h/q.height]};let down=0;
-const dn=e=>{down=1;px=null;move(...at(e))},mv=e=>{if(down||e.pointerType==='mouse'&&e.buttons)move(...at(e))},up=()=>{down=0;px=null};let kx=0;
-const ky=e=>{if((e.key==='Enter'||e.key===' ')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();kx+=14;const x=kx%(w-20)+10;px=null;move(x,h*.32);px=null;move(x,h*.7)}};
+const gone=()=>{if(v.isConnected)return 0;fin=1;removeEventListener('pointermove',mv);removeEventListener('pointerdown',dn);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);removeEventListener('keydown',ky);return 1};const dn=e=>{if(gone())return;down=1;px=null;move(...at(e))},mv=e=>{if(gone())return;if(down||e.pointerType==='mouse'&&e.buttons)move(...at(e))},up=()=>{down=0;px=null};let kx=0;
+const ky=e=>{if(gone())return;if((e.key==='Enter'||e.key===' ')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();kx+=14;const x=kx%(w-20)+10;px=null;move(x,h*.32);px=null;move(x,h*.7)}};
 paint();if(!done)return;addEventListener('pointerdown',dn);addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);addEventListener('keydown',ky);return{end,v}}
 function turn(back){snd(['page1','page2'],.55);$('lf')?.remove();const i=document.createElement('i');i.id='lf';if(back)i.className='r';bd.append(i);setTimeout(()=>i.remove(),560)}
 
+/* 책장 하나. 끝까지 안 보이는 이름 자리에는 글자를 아예 넣지 않는다 */
+const leaf=(a,f,b)=>{bd.innerHTML=`<div id="bk"><div class="w"><p class="n">${a}</p><p class="f">${f}</p><p class="n n2">${b}</p></div></div>`};
+const BLOT='<span class="nw me" aria-label="가려진 부분"><span class="gap"></span></span>',ink=()=>{const i=new Image;i.src=A.blot;i.className='ik';i.alt='';bd.querySelector('.me').append(i);return i};
+const fade=(e,a,b,ms)=>e.animate([{opacity:a},{opacity:b}],{duration:ms,fill:'forwards',easing:'ease-in-out'});
 let O={},alive=0;const up=m=>parent.postMessage(Object.assign({play140:1},m),'*');
 const nx=()=>{if(mode==='gone')return;if(mode==='rub')last=Date.now()+900;play('');up({t:'next'})};
 const show=(w,t)=>talk([[w,t]],nx),later=(ms,f)=>setTimeout(()=>{if(mode!=='gone')f()},ms);

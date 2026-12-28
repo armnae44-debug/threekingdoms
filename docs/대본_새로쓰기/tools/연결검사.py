@@ -163,9 +163,9 @@ def main():
             if not any(t.startswith(h) for t in texts.get(g.group(2), [])):
                 probs.append(f"{g.group(2)}장 놀이({g.group(1)}): '{h}'로 시작하는 문장을 원고에서 못 찾는다")
     for h in re.findall(STR, re.search(r"const AFTER=\[(.*?)\]", s140).group(1)):
-        if not any(t.startswith(h) for c in ("2", "12") for t in texts.get(c, [])):
+        if not any(t.startswith(h) for c in ("1", "2", "4", "12") for t in texts.get(c, [])):
             probs.append(f"놀이 바로 다음 문장: '{h}'를 원고에서 못 찾는다")
-    for f in ("book", "road", "names"):
+    for f in ("book1", "book", "list4", "book5", "road", "names"):
         if not (ROOT / "assets" / "play" / f"{f}.html").exists():
             probs.append(f"놀이 화면 없음: assets/play/{f}.html")
 
