@@ -66,7 +66,7 @@ function table(on){st.classList.toggle('tbl',on)}
 /* 문지르기. erase: 번진 먹이 걷힌다 / write: 글씨가 드러난다 / smear: 글씨가 번진다 */
 function rub(el,kind,done,need=.5){const D=Math.min(2,devicePixelRatio||1),w=el.offsetWidth+36,h=el.offsetHeight+28,mk=()=>{const c=document.createElement('canvas');c.width=w*D;c.height=h*D;c.getContext('2d').scale(D,D);return c},v=mk(),m=mk(),base=mk(),g=v.getContext('2d'),mg=m.getContext('2d'),b=base.getContext('2d');v.style.width=w+'px';v.style.height=h+'px';el.append(v);
 if(kind==='erase'){for(let n=0;n<4;n++)b.drawImage(BL,0,0,900,240,0,0,w,h)}
-else if(kind==='write'){const c=getComputedStyle(el);b.font=`${c.fontWeight} ${c.fontSize} NS`;b.fillStyle='#1b1f23';b.textBaseline='middle';b.fillText(el.dataset.t,18,h/2+1);el.style.color='transparent'}
+else if(kind==='write'){const c=getComputedStyle(el);b.font=`${c.fontWeight} ${c.fontSize} ${c.fontFamily}`;if('letterSpacing' in b)b.letterSpacing=c.letterSpacing;b.fillStyle='#1b1f23';b.textBaseline='middle';b.fillText(el.dataset.t,18,h/2+1);el.style.color='transparent'}
 const C=24,cells=new Set,N=Math.max(3,Math.ceil((w-36)/C))*2,r=Math.max(20,h*.3);let px=null,ls=0,fin=0;
 const paint=()=>{g.clearRect(0,0,w,h);if(kind==='smear'){g.drawImage(m,0,0,w,h);return}g.globalCompositeOperation='source-over';g.drawImage(base,0,0,w,h);g.globalCompositeOperation=kind==='erase'?'destination-out':'destination-in';g.drawImage(m,0,0,w,h)};
 const dot=(x,y)=>{if(x>8&&x<w-8&&y>-6&&y<h+6)cells.add((Math.max(0,x-18)/C|0)*2+(y>h/2?1:0));if(kind==='smear'){x=Math.max(r,Math.min(w-r,x));y=Math.max(r,Math.min(h-r,y))}const G=mg.createRadialGradient(x,y,0,x,y,r);G.addColorStop(0,kind==='smear'?'rgba(27,31,35,.045)':'rgba(0,0,0,.55)');G.addColorStop(1,'rgba(0,0,0,0)');mg.fillStyle=G;mg.fillRect(x-r,y-r,2*r,2*r)};
@@ -82,6 +82,9 @@ function turn(back){snd(['page1','page2'],.55);$('lf')?.remove();const i=documen
 const leaf=(a,f,b)=>{bd.innerHTML=`<div id="bk"><div class="w"><p class="n">${a}</p><p class="f">${f}</p><p class="n n2">${b}</p></div></div>`};
 const BLOT='<span class="nw me" aria-label="가려진 부분"><span class="gap"></span></span>',ink=()=>{const i=new Image;i.src=A.blot;i.className='ik';i.alt='';bd.querySelector('.me').append(i);return i};
 const fade=(e,a,b,ms)=>e.animate([{opacity:a},{opacity:b}],{duration:ms,fill:'forwards',easing:'ease-in-out'});
+/* 본문은 설정에서 고른 글꼴. 본명조는 파일 안에 있다 */
+const BF={ham:['Hahmlet','Hahmlet:wght@600;700'],nanum:['Nanum Myeongjo','Nanum+Myeongjo:wght@700;800'],gowun:['Gowun Batang','Gowun+Batang:wght@400;700']};
+addEventListener('message',e=>{const m=e.data;if(e.source!==parent||!m||m.t!=='open'||!BF[m.font])return;const[n,u]=BF[m.font],l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+u+'&display=swap';document.head.append(l);document.documentElement.style.setProperty('--bf',`'${n}'`)});
 let O={},alive=0;const up=m=>parent.postMessage(Object.assign({play140:1},m),'*');
 const nx=()=>{if(mode==='gone')return;if(mode==='rub')last=Date.now()+900;play('');up({t:'next'})};
 const show=(w,t)=>talk([[w,t]],nx),later=(ms,f)=>setTimeout(()=>{if(mode!=='gone')f()},ms);

@@ -205,6 +205,16 @@ function begin(){if(O.kind==='hold'){bg('scene');amb({wind:.25,fire:.12});return
 function on(){}
 """)
 
+# ---- 먼저 만든 화면도 연출과 같은 글자와 꾸밈으로. 책과 지도 글씨는 송명, 손으로 쓴 이름은 동해독도
+_B="#bk .f,#bk .n{font-family:SM,NS;font-weight:400}#bk .f{font-size:1.72em}@media(max-width:820px) and (orientation:portrait){#bk .f{font-size:1.5em}}@media(max-width:380px) and (orientation:portrait){#bk .f{font-size:1.32em}}@media(max-height:500px) and (orientation:landscape){#bk .f{font-size:1.22em}}"
+for _n,_x,_f in(
+ ('book1',_B,{'SM':'화면'}),('book',_B,{'SM':'화면'}),('book5',_B,{'SM':'화면'}),
+ ('list4',".ls p{font-family:BR,NS;font-weight:400;font-size:1.5em;line-height:1.75}.ls b{font-weight:400;font-size:1.5em;letter-spacing:.04em}.ls em{opacity:.95;font-size:1.2em}.ls .hd{font-size:1.65em;opacity:.8}@media(max-height:500px) and (orientation:landscape){.ls p{font-size:1.4em;line-height:1.35}}",{'SM':'이름','BR':'화면'}),
+ ('names',"#ls{font-family:BR,NS;font-size:clamp(36px,7.4vh,62px);line-height:1.25}#ls p{font-weight:400}@media(max-height:500px) and (orientation:landscape){#ls{font-size:38px}}",{'SM':'이름','BR':'화면'}),
+ ('road',".lb{font:400 31px SM,NS}@media(max-height:500px) and (orientation:landscape){.lb{font-size:36px}}",{'SM':'화면'}),
+ ('dig8',"",{'SM':'화면'}),('fire10',"",{'SM':'이름'}),('hand10',"",{'SM':'화면'})):
+    PLAY[_n]['CSS']+=(_T/'연출.css').read_text(encoding='utf8')+_x;PLAY[_n]['FT']=_f
+
 # ---- 6장 말발굽, 7장 망루, 12장 편지 태우기와 눈 감기 ----
 _R=lambda f:(_T/f).read_text(encoding='utf8')
 _E=_R('연출.js')
