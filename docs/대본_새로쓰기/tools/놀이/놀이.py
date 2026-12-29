@@ -311,3 +311,25 @@ const CUE=[
  ['언덕 뒤에서 기병들이',t=>{const[a,b,c]=cut(t,'장료가 맨 앞에','땅이 울리고');return[a,n=>pour(n,run),b,fx('rain'),c]}]];
 function begin(){FXD.cart()}
 """)
+
+# ---- 8장 굴이 뚫리다(여포가 죽은 판). 아직 체험판(체험판8굴.py)에만 쓴다 ----
+PLAY['gul']=dict(ch=8,IMG={},PO={'왕삼':'wangsam','조홍':'caohong'},W={'trench':('bg/ch9_trench.webp',1672,0),'tunnel':('bg/ev_tunnel.webp',1672,0),'gw':('그림/굴벽.webp',0,2),'pike':('그림/창.webp',0,2)},FT={'SM':'이름'},SND='cloth wind dig1 dig2 spill cave slam bolt pass silk bow thud stomp rail crack drag dirt1 cheer',CSS=_C+_R('연출6_7.css')+_R('연출8.css')+_R('연출.css'),JS=_R('연출6_7.js')+_E+_R('연출8.js')+r"""
+/* 옆벽이 무너졌다는 글은 들고 있다가, 벽이 터지고 창이 나온 다음에 그다음 줄과 같이 보인다 */
+let HELD='';
+const CUE=[
+ ['양쪽에서 파 온',t=>{const[a,b]=cut(t,'삽을 넘겨받으려고');return[a,fx('alarm'),b]}],
+ ['어둠 속에서 방패들이',t=>[fx('war'),t]],
+ ['머리 위로 화살이',t=>{const[a,b]=cut(t,'그때 목책');HELD=b||'';return[fx('wall'),a,n=>take(n,run)]}],
+ ['그 구멍에서 창날이',t=>{const s=HELD?HELD+' '+t:t;HELD='';return[s]}],
+ ['창날이 진기의',t=>{const[a,b,c]=cut(t,'구멍으로 투구가','뒤에서 그대로');return[fx('rip'),a,fx('helm'),b,fx('next8'),c]}],
+ ['진기의 뒷덜미를',t=>{const[a,b]=cut(t,'머리 위에서');return[a,fx('bows'),b]}],
+ ['아군 있다',t=>[fx('hole'),t]],
+ ['왕삼이 방패를 앞세우고',t=>[fx('shield'),t]],
+ ['구멍에서는 사람이',t=>[fx('crowd8'),t]],
+ ['비탈까지 몇 걸음',t=>[fx('clash'),t]],
+ ['둑 위 병사들이 팔을',t=>[fx('climb'),t]],
+ ['시위가 한꺼번에',t=>[n=>rain8(12,n,run),t]],
+ ['화살이 머리 위를',t=>[n=>rain8(20,n,run),t]],
+ ['진기를 끌어안고',t=>[fx('leg'),t]]];
+function begin(){FXD.gul()}
+""")
