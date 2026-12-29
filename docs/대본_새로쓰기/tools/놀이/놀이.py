@@ -204,3 +204,69 @@ function begin(){if(O.kind==='hold'){bg('scene');amb({wind:.25,fire:.12});return
  const a=()=>{three();last=Date.now()+700;talk([['',O.start]],handA)};if(O.pre)talk([['',O.pre]],a);else a()}
 function on(){}
 """)
+
+# ---- 6장 말발굽, 7장 망루, 12장 편지 태우기와 눈 감기 ----
+_R=lambda f:(_T/f).read_text(encoding='utf8')
+_E=_R('연출.js')
+_P=lambda *k:{x:(f'그림/{x}.webp',0,2) for x in k}
+_PO7={'왕삼':'wangsam','조노':'jono'}
+PLAY['moor']=dict(ch=6,IMG={},PO=_PO7,W=_P('road','host','horse','hoof','spear','mud'),FT={'SM':'이름'},LOOP=dict(hoof=7.6),SND='cloth wind bow thud bolt hoof near neigh stomp slam',CSS=_C+_R('연출6_7.css')+_R('연출.css'),JS=_R('연출6_7.js')+_E+r"""
+const CUE=[
+ ['발밑에서 땅이',t=>[act(()=>{W.want=.55;amb({hoof:.42,wind:.2});shake(3,1600)}),t]],
+ ['창끝 낮춰!',t=>[act(()=>{W.lw=1;W.want=.8;buzz(20);snd('cloth',.5);snd('cloth',.35,.09);snd('bolt',.22,.16);shake(4,300);amb({hoof:.6,wind:.15})}),t]],
+ ['적 기병들이 비스듬히',t=>[fx('cross'),...cut(t,'관우를 피한')]],
+ ['곁의 병사가 뒷걸음치는',t=>{const[a,b,c]=cut(t,'말 어깨에','입에 튄');return[a,n=>hit(n,run),b,c]}],
+ ['왕삼이 내 위에',t=>{const[a,b,c,d]=cut(t,'무릎 아래가','조노가 겨드랑이를','떨어진 창을');return[fx('up'),a,b,c,fx('again'),d]}],
+ ['내 자리로 돌아가',t=>[fx('stand'),t]],['창을 받아 쥐고',t=>[fx('stand'),t]],
+ ['왕삼이 양옆에 붙으라고',t=>{const[a,b]=cut(t,'꽂아 둔 창을');return[a,fx('stand'),b]}],['부상자를 넘기고',t=>{const[a,b]=cut(t,'꽂아 둔 창을');return[a,fx('stand'),b]}]];
+function begin(){FXD.road()}
+""")
+PLAY['tower']=dict(ch=7,IMG={},PO=_PO7,W=_P('hill','sol','flag'),FT={'SM':'이름'},SND='cloth wind bow thud launch stone crack fall rail miss cheer',CSS=_C+_R('연출6_7.css')+_R('연출.css'),JS=_R('연출6_7.js')+_E+r"""
+const CUE=[
+ ['아침 사격이 시작되자',t=>cut(t,'그 뒤에서')],
+ ['장인이 마지막으로 물러나자',t=>[fx('one'),...cut(t,'돌은 가죽')]],
+ ['두 번째 큰 돌은',t=>[fx('two'),...cut(t,'망루 앞면이')]],
+ ['세 번째 돌을 준비하는',t=>[fx('face'),t]],
+ ['나는 발석거를 돌아보지',t=>cut(t,'조노가 "붙어')],
+ ['등 뒤에서 큰 틀이',t=>[n=>{OVER=t;boom(n,run)}]],
+ ['적 보병들이 뒤를',t=>[fx('cheer'),t]],
+ ['큰 돌 하나가 가죽',t=>[fx('tri'),...cut(t,'세 번째 돌은')]],
+ ['적은 한꺼번에 활을',t=>[fx('hush'),t]],
+ ['등 뒤에서 다시 구령이',t=>{const[a,b,c]=cut(t,'가장 가까운','곁의 망루에서는');return[n=>{OVER=a;boom3(n,run)},b,c]}],
+ ['세 번째 망루는 버텼다',t=>[fx('third'),...cut(t,'군관 하나가')]],
+ ['유엽의 전령이',t=>{const[a,b]=cut(t,'처음 몇 발은');return[a,fx('throw3'),b]}],
+ ['우리 앞의 사격이 멎었다',t=>[fx('wide','hush'),t]],
+ ['왕삼이 방패를 치켜든',t=>[fx('cheer'),t]]];
+function begin(){FXD.hill()}
+""")
+_LE=lambda k:"document.documentElement.style.setProperty('--le',`url(${A.w['"+k+"']})`);\n"
+PLAY['feast']=dict(ch=12,IMG={},PO={'순유':'xunyou','조조':'caocao','허유':'xuyou'},W=_P('feast','bowl','b1','b2','b3','letter','편지'),FT={'SM':'이름','BR':'화로 쪽으로 돌아서서'},LOOP=dict(fire=7.6,crowd=22),SND='cloth page1 fire=fire12 crowd catch sigh bowl',CSS=_R('연출12.css')+_R('연출.css'),JS=_LE('편지')+_R('연출12.js')+_E+r"""
+const CUE=[
+ ['술잔 부딪치는 소리가',t=>[fx('hush'),t]],
+ ['첫 묶음에 불이',t=>[n=>burn('1',n,run),fx('sigh'),t]],
+ ['한 묶음씩 화로에',t=>[fx('loose'),t]],
+ ['화로 쪽으로 돌아서서',t=>{const q=t.match(/["“](.+)["”]/);return q?[t.slice(0,q.index).trim(),n=>letter(q[1],n),n=>burn('letter',n,run)]:[t]}],
+ ['그대로 불에 넣었다',t=>[n=>burn('letter',n,run),fx('plate'),t]],
+ ['마지막 묶음이 다',t=>[fx('rest','noisy'),t]]];
+function begin(){FXD.feast()}
+""")
+PLAY['sleep']=dict(ch=12,IMG={'dawn':('bg/ch14_dawn.webp',None,1400)},PO={},W=_P('sleep','sub','책장'),FT={'SM':'전부'},LOOP=dict(sleep=4.45,snore=8.6,train=4.4),SND='cloth page1 sleep snore train cough',CSS=_R('연출12.css')+_R('연출.css'),JS=_LE('책장')+_R('연출12.js')+_E+r"""
+/* 책을 편다는 글 → 책 쪽 → 그 쪽을 본 다음 글 차례로 보이게, 뒷말은 들고 있다가 책 쪽 뒤에 붙인다 */
+let AFT='',BOOK='',LAST=0;
+const page=t=>{const[a,b]=cut(t,'뭉개져');AFT=b||'';return[a]};
+const CUE=[
+ ['잠이 오지 않아',page],['먹이 마르기를 기다렸다가',page],
+ ['이날 밤, 조조의 군중에서',t=>{BOOK=t;const a=[n=>book(t,1,n)];if(AFT)a.push(AFT);AFT='';return a}],
+ ['몸이 한쪽으로',t=>[fx('sway'),t]],
+ ['여섯 해를 기다린',t=>cut(t,'늦어서 미안하다고')],
+ ['곁에서 조노가 잠결에',t=>[fx('cough'),t]],
+ ['눈을 감으면 바닥의',()=>[n=>eye(n,run)]],
+ ['책을 품에 안고 누웠다',t=>[fx('go'),t,n=>{play('wait');put('','');FXD.home();later(2600,n)}]],
+ ['책을 품에 넣고 천막',t=>[fx('stay'),t]],
+ ['목책에 등을 대고',t=>[fx('out'),t]],
+ ['날이 희부옇게',t=>{const[a,b]=cut(t,'관도 대목의');return BOOK&&b?[a,n=>book(BOOK,0,n),b]:[t]}],
+ ['사라졌다는 줄도',t=>cut(t,'지은이한테')]];
+/* 고르는 동안에도 눈을 감았다 뜰 수 있다 */
+const ask0=ask;ask=o=>{if(!W)return ask0(o);let f;const g=eyeAsk(W,run,()=>f());ask0(o.map(([t,h])=>[t,()=>{f=h;g()}]))};
+function begin(){FXD.sleep()}
+""")

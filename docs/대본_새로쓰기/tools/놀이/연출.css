@@ -1,0 +1,14 @@
+/* 6, 7, 12장 연출의 글자와 꾸밈. 본문은 설정에서 고른 글꼴(--bf), 이름과 책 쪽은 송명, 편지는 동해독도 */
+body{font-family:var(--bf,NS),NS,serif}#top,#mu,#go{letter-spacing:0!important;font-weight:400;font-size:15px!important;color:#c9c4ba}
+#who{font:400 21px/1.3 SM,NS;letter-spacing:0;height:32px;color:#e2d9c8}#who:not(:empty):before{display:none}
+#say{color:#f3efe6;text-shadow:0 1px 3px #000c}
+#ct{width:0;height:0;background:none;border:5px solid transparent;border-top:7px solid #cfc7b8;border-bottom:0;bottom:32px;animation:ctd 1.5s ease-in-out infinite}@keyframes ctd{50%{transform:translateY(4px);opacity:.35}}
+.c,.c:last-child{border:0;margin:6px 0;padding:13px 26px 14px 34px;background:var(--s1) center/100% 100% no-repeat;color:#efe7d8;transition:filter .2s;filter:drop-shadow(0 3px 5px #0007);text-shadow:0 1px 3px #000a}.c:nth-child(2n){background-image:var(--s2)}.c:nth-child(3n){background-image:var(--s3)}.c:before{display:none}
+@media(hover:hover){.c:hover{padding-left:34px;color:#fff;filter:drop-shadow(0 3px 5px #0007) brightness(1.25)}}.c:focus-visible{padding-left:34px;filter:brightness(1.25)}
+.c small{font:400 15px/1.5 NS;letter-spacing:0;color:#cfc5b3;margin-top:2px}
+#ht{color:#cbc5ba;font-size:16px}#ht .k{border:0;font-weight:700;padding:11px 24px 12px 26px;background:var(--s1) center/100% 100% no-repeat;color:#efe7d8;text-shadow:0 1px 3px #000a}
+#gg,#wd span{font-family:SM,NS;font-weight:400}
+#le p{text-wrap:balance;padding-left:7%;padding-right:7%;font:400 clamp(35px,4.3vw,54px)/1.5 BR,NS!important;color:#1b1310!important;letter-spacing:.01em}
+#le.bk2 p{padding-left:11%;padding-right:11%;text-wrap:wrap;font:400 clamp(20px,2.35vw,29px)/2 SM,NS!important;letter-spacing:.01em}
+@media(max-width:820px) and (orientation:portrait){#who{font-size:19px;height:29px}#ht{font-size:15px}#ht .k{font-size:16px;padding:10px 16px 11px 18px}.c,.c:last-child{padding:11px 18px 12px 26px;margin:5px 0}.c:focus-visible{padding-left:26px}}
+@media(max-height:500px) and (orientation:landscape){#who{font-size:16px;height:22px}#top,#mu,#go{font-size:13px!important}.c,.c:last-child{padding:7px 18px 8px 26px;margin:3px 0}#ht .k{padding:7px 16px 8px 18px;font-size:15px}#ht{font-size:14px}#le p{font-size:36px!important}#le.bk2 p{font-size:19px!important;line-height:1.8!important}}

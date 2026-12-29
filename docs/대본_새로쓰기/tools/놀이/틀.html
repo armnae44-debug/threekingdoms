@@ -87,6 +87,6 @@ const nx=()=>{if(mode==='gone')return;if(mode==='rub')last=Date.now()+900;play('
 const show=(w,t)=>talk([[w,t]],nx),later=(ms,f)=>setTimeout(()=>{if(mode!=='gone')f()},ms);
 @@JS
 addEventListener('message',e=>{const m=e.data;if(e.source!==parent||!m||!m.play140)return;if(m.t==='open'){O=m.o||{};vol=m.vol;quiet=m.quiet?1:0;mute();$('cv').hidden=true;audio();begin();focus()}else if(m.t==='say')on(m.who,m.text);else if(m.t==='ask')ask(m.list.map((t,i)=>[t,()=>{play('');up({t:'pick',i})}]));else if(m.t==='bye'){mode='gone';if(m.shut&&st.classList.contains('tbl')){table(false);snd(m.shut,.6)}amb({})}});
-up({t:'ready'});
+(window.RDY||Promise.resolve()).then(()=>up({t:'ready'}));
 
 </script></body></html>
