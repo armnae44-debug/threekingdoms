@@ -356,22 +356,22 @@ function begin(){FXD.yl()}
 """)
 
 # ---- 8장 궁수들이 내 명령을 기다린다(여포가 죽은 판). 아직 체험판(체험판8활.py)에만 쓴다. 굴 연출(gul)은 버렸다 ----
-PLAY['aim']=dict(ch=8,IMG={},PO={'왕삼':'wangsam','조홍':'caohong'},W={'trench':('bg/ch9_trench.webp',1672,0),'tunnel':('bg/ev_tunnel.webp',1672,0)},FT={'SM':'이름'},LOOP=dict(war5=10,strain8=8),SND='cloth wind dig1 dig2 spill cave slam bolt silk thud stomp drag cheer war5 draw8 strain8 volley8 few8',CSS=_C11,JS=_J11+_R('연출8활.js')+r"""
+PLAY['aim']=dict(ch=8,IMG={},PO={'왕삼':'wangsam','조홍':'caohong'},W={'trench':('bg/ch9_trench.webp',1672,0),'tunnel':('bg/ev_tunnel.webp',1672,0)},FT={'SM':'이름'},LOOP=dict(war5=10,fire=7.6),SND='cloth wind dig1 dig2 spill cave slam bolt silk thud stomp drag cheer war5 fire volley8 few8',CSS=_C11,JS=_J11+_R('연출8활.js')+r"""
 const CUE=[
- ['양쪽에서 파 온',t=>{const[a,b]=cut(t,'삽을 넘겨받으려고');return[a,fx('shout8'),b]}],
- ['머리 위로 화살이',t=>{const[a,b]=cut(t,'그때 목책');return[a,fx('wall8'),b]}],
+ ['양쪽에서 파 들어온',t=>{const[a,b]=cut(t,'교대해 주려고');return[a,fx('shout8'),b]}],
+ ['머리 위로 화살이',t=>{const[a,b]=cut(t,'한 번 더 찍기도');return[a,fx('wall8'),b]}],
  ['그 구멍에서 창날이',t=>[fx('spear8'),t]],
- ['창날이 진기의',t=>{const[a,b]=cut(t,'뒤에서 그대로');return[a,fx('fall8'),b]}],
- ['진기의 뒷덜미를',t=>{const[a,b]=cut(t,'머리 위에서');return[a,n=>rise(n,run),b]}],
- ['왕삼이 방패를 앞세우고',t=>[fx('stay8'),t]],
- ['진기가 일어서려다',t=>[fx('ankle8'),t]],
- ['구멍에서는 사람이',t=>[fx('crowd8'),t]],
- ['비탈까지 몇 걸음',t=>[fx('drag8'),t]],
- ['둑 위 병사들이 팔을',t=>[fx('climb8'),t]],
- ['시위가 한꺼번에',t=>{const[a,b]=cut(t,'도랑을 기어오르던');return[volley(0),a,fx('down8'),b]}],
- ['둑 위에서 누군가',t=>[volley(1100),t]],
+ ['이번에는 적병 하나가',t=>{const[a,b]=cut(t,'뒤에서 냅다');return[a,fx('fall8'),b]}],
+ ['진기의 뒷덜미를',t=>{const[a,b]=cut(t,'고개를 드니');return[a,n=>rise(n,run),b]}],
+ ['왕삼이 방패를 들고',t=>[fx('stay8'),t]],
+ ['진기는 일어서려다',t=>[fx('ankle8'),t]],
+ ['구멍에서는 적이',t=>[fx('crowd8'),t]],
+ ['올라가는 비탈까지',t=>[fx('drag8'),t]],
+ ['둑 위에서 병사들이',t=>[fx('climb8'),t]],
+ ['화살이 한꺼번에',t=>{const[a,b]=cut(t,'우리를 쫓아');return[volley(0),a,fx('down8'),b]}],
+ ['궁수들이 머뭇거렸다',t=>[volley(1100),t]],
  ['진기를 끌어안고',t=>[fx('hush8'),t]],
  ['그만 쏴',t=>[fx('stop8'),t]],
- ['목책 싸움은 적이',t=>[fx('after8'),t]]];
+ ['적이 사다리를 걷어',t=>[fx('after8'),t]]];
 function begin(){FXD.aim()}
 """)
