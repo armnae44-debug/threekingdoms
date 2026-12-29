@@ -335,3 +335,22 @@ const CUE=[
  ['진기를 끌어안고',t=>[fx('leg'),t]]];
 function begin(){FXD.gul()}
 """)
+
+# ---- 5장 안량의 군기(여포가 죽은 판). 아직 체험판(체험판5.py)에만 쓴다 ----
+PLAY['yanl']=dict(ch=5,IMG={},PO={'왕삼':'wangsam'},W={'fld':('그림/백마들판.webp',0,2),'flag':('그림/안량기.webp',0,2),'men':('그림/안량군사.webp',0,2),'yan':('그림/안량.webp',0,2),'horse':('그림/적토마.webp',0,2),'spear':('그림/spear.webp',0,2)},FT={'SM':'이름'},LOOP=dict(hoof=7.6,drum5=3.690,war5=10),SND='cloth wind hoof near neigh stomp slam thud bolt silk crack cheer drum5 war5 clash1 clash2',CSS=_C11+_R('연출5.css'),JS=_J11+_R('연출5.js')+r"""
+const CUE=[
+ ['적의 큰 군기가',t=>{const[a,b]=cut(t,'안량이 긴 칼을');return[a,fx('push5'),b]}],
+ ['그때, 붉은 말이',t=>[fx('red5'),t]],
+ ['앞의 적이 밀려나자',t=>{const[a,b,c]=cut(t,'옆구리로 이미','그 틈으로');return[a,b,n=>ride(n,run),c]}],
+ ['우리가 창병들을',t=>{const[a,b]=cut(t,'방패 사이로');return[n=>ride(n,run),a,fx('graze'),b]}],
+ ['적들 사이가',t=>{const[a,b,c]=cut(t,'두 무기가','안량이 칼을 다시');return[fx('part5'),a,fx('clang5'),b,n=>still5(n,run),c]}],
+ ['두 말이 서로를',t=>{const[a,b]=cut(t,'안량은 돌아보지');return[n=>seen(n,run),a,n=>pan5(n,run),b]}],
+ ['관우가 말에서',t=>[fx('down5'),t]],
+ ['안량의 군기가 바닥',t=>[n=>fell(n,run),t]],
+ ['누군가 먼저',t=>[fx('rout5'),t]],
+ ['적은 달아나는데',t=>[fx('ours5'),t]],
+ ['내 창을 먼저',t=>[fx('lay5'),t]],
+ ['옆 병사의 창대',t=>[fx('one5'),t]],
+ ['두 손은 아직',t=>[fx('rest5'),t]]];
+function begin(){FXD.yl()}
+""")
