@@ -267,20 +267,25 @@
     ['문 앞의 틈을 다시 봤다',2,t=>{ const i=t.indexOf('나는 문 위를'); return i>0?[t.slice(0,i).trim(),t.slice(i)]:[t,'']; }],
     ['우리 들것 둘은 아직 문밖에',3,t=>[t,'']]
   ];
-  const HANDS='밥 줄이 흩어진 뒤, 빈 들것', AGAIN='그 말은 적도 할 줄 안다! 처음부터';
-  const HEADS=CUE.map(x=>x[0]).concat(CLUE.map(x=>x[0]),HANDS);
+  const HANDS='밥 줄이 흩어진 뒤, 빈 들것', LITTER='그 틈에 다친 셋이 들것에 실려', NEXT='옆에 엎드린 덕배의 방패가', HELD='나는 문 위를 향해 주먹을', AGAIN='그 말은 적도 할 줄 안다! 처음부터';
+  const HEADS=CUE.map(x=>x[0]).concat(CLUE.map(x=>x[0]),HANDS,LITTER,NEXT);
   const mine=()=>{ const s=MS.state(); return !!s&&s.ch===10&&MS.label('살림',4)===true; };
   const plain=t=>String(t||'').replace(/<[^>]*>/g,'').trim();
   const brk=MS_BREAK; MS_BREAK=function(t){ if(brk(t)) return true; try{ const p=plain(t); return mine()&&HEADS.some(h=>p.startsWith(h)); }catch(e){ return false; } };
 
   const SAY=MSG.say, SCENE=MSG.scene, CHOOSE=MSG.choose;
-  let clues={};
-  MSG.scene=function(){ off(); stopG(); flags(0); count(null); links(null); clues={}; return SCENE.apply(this,arguments); };
+  /* 피난문 앞에서 주먹을 쥐고 있는 동안 나올 글. [주먹을 올리는 글, 우리 들것 둘, 내가 내보냈다는 글], 부르는 말 */
+  let clues={}, held=[], cry=null;
+  const canHand=()=>!!(window.play140&&play140.hand&&!play140.broken()), logp=(w,t)=>{ try{ logPush(w,t); }catch(e){} };
+  MSG.scene=function(){ off(); stopG(); flags(0); count(null); links(null); clues={}; held=[]; cry=null; return SCENE.apply(this,arguments); };
   MSG.say=function(who,text,cb,kind,label){
     try{ if(mine()&&!kind){ const t=plain(text);
       const c=!who&&CLUE.find(x=>t.startsWith(x[0]));
-      if(c){ const [k,rest]=c[2](t); clues[c[1]]=(clues[c[1]]?clues[c[1]]+' ':'')+k; if(!rest) return cb(); text=rest; }
+      if(c){ const [k,rest]=c[2](t); clues[c[1]]=(clues[c[1]]?clues[c[1]]+' ':'')+k; if(!rest) return cb(); if(canHand()&&rest.startsWith(HELD)){ held[0]=plain(rest); return cb(); } text=rest; }
+      else if(!who&&canHand()&&held[0]&&/^(마오|소칠)[을를] 내보낸 건 나다/.test(t)){ held[2]=t; return cb(); }
       else { const q=CUE.find(x=>t.startsWith(x[0])); if(q) q[1](); }
+      if((who==='마오'&&t.startsWith('군후! 저 마오입니다'))||(who==='소칠'&&t.startsWith('나리! 소칠입니다'))) cry=[who,t];
+      if(!who&&t.startsWith(LITTER)) return litter(text,cb);
       if(who==='왕삼'&&t.startsWith(AGAIN)) return SAY.call(this,who,text,()=>drill(cb),kind,label);
       if(!who&&t.startsWith(HANDS)) return hands(text,cb); } }catch(e){ console.warn('[10장 장면]',e); }
     return SAY.call(this,who,text,cb,kind,label); };
@@ -303,6 +308,12 @@
     go('','덕배가 깃발을 고쳐 쥐었다.'); }
   /* 피난문 앞: 손을 펴면 열린다. 원고 한 문단을 손을 펴기 전과 뒤로 나눠 읽힌다 */
   function hands(text,cb){ const t=plain(text), m=t.match(/^(.*?징이 세 번) 울린 뒤, (내가 손을 펴 .*)$/); if(!m) return SAY.call(MSG,'',text,cb);
+    if(canHand()){ logp('',m[1]+' 울렸다.'); logp('',m[2]); return play140.hand({kind:'try',start:m[1]+' 울렸다.',end:m[2]},cb,()=>handsBtn(m,cb)); }
+    handsBtn(m,cb); }
+  /* 다친 셋이 실려 갈 때: 문을 직접 열어 준다 */
+  function litter(text,cb){ const t=plain(text), m=t.match(/^(.*?피난문으로 갔다\.) (깃발 .*? 울렸다\.) (.*)$/); if(!m||!canHand()) return SAY.call(MSG,'',text,cb);
+    logp('',t); play140.hand({kind:'litter',pre:m[1],start:m[2]},cb,()=>SAY.call(MSG,'',text,cb)); }
+  function handsBtn(m,cb){
     three();
     const open=()=>{ count(null); stopG(); pic('gate_practice'); SAY.call(MSG,'',m[2],cb); };
     ask('',m[1]+' 울렸다.',[['손을 편다','o'],['주먹을 쥔다','c']],v=>{ if(v==='o') return open();
@@ -350,7 +361,13 @@
     /* 피난문: 네 군데를 눌러 살펴본다. 안 눌러도 고를 수 있다 */
     gate(list,timer,cb,info){ const keep=$i('body').innerHTML, sochil=C().decoy==='sochil', seen=new Set();
       const LOOK=[['들것',79,48,'78% 48%',235],[sochil?'소칠':'마오',45,sochil?46:76,sochil?'44% 48%':'',300],['장합군',91,26,'100% 17%',310],['우리 부상병',18,59,'18% 64%',235]];
-      CHOOSE.call(this,list,timer,o=>{ links(null); $i('in139').hidden=true; pic('gate_scene'); cb(o); },info);
+      const self=this, out=o=>{ links(null); $i('in139').hidden=true; pic('gate_scene'); cb(o); };
+      /* 다 살펴보면 손을 든다. 누르고 있으면 주먹이고, 떼면 문이 열린다 */
+      const fist=()=>{ links(null); $i('in139').hidden=true; pic('gate_scene'); held.filter(Boolean).concat(clues[3]&&!seen.has(3)?[clues[3]]:[]).forEach(t=>logp('',t));
+        const back=()=>{ const q=held.filter(Boolean), go=()=>{ const t=q.shift(); t?SAY.call(MSG,'',t,go):CHOOSE.call(self,list,timer,out,info); }; go(); };
+        play140.hand({kind:'hold',hold:[held[0],clues[3]||held[2],held[2]],cry,opts:list.map(o=>[plain(o.text),o.val])},v=>{ const o=list.find(x=>x.val===v)||list[0]; logp('선택',plain(o.text)); out(o); },back); };
+      if(canHand()&&held[0]&&held[2]&&cry) CHOOSE.call(this,[{text:'주먹을 쥐어 올린다',val:'fist'}],false,fist,{ch:10,key:'fist10'});
+      else CHOOSE.call(this,list,timer,out,info);
       const fr0=box.querySelector('#in139 .fr'), zm=G('zm'), sps=box.querySelector('#in139 .sps'); fr0.style.backgroundImage=`url(${PIC}gate_scene.webp)`; zm.hidden=true;
       const back=()=>{ zm.hidden=true; $i('body').innerHTML=keep; paint(); };
       const see=i=>{ if(!seen.has(i)){ seen.add(i); try{ logPush('',clues[i]||''); }catch(e){} } const shoe=i===1&&!sochil;

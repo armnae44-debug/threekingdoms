@@ -145,7 +145,7 @@ def main():
     for nm in ("CUE", "CLUE"):
         m = re.search(r"const " + nm + r"=\[", s139)
         heads += re.findall(r"^\s*\[" + STR, block(s139, m.end() - 1), re.M) + re.findall(r"\],\[" + STR + r",off", block(s139, m.end() - 1))
-    heads += re.findall(r"(?:HANDS|AGAIN)=" + STR, s139)
+    heads += re.findall(r"(?:HANDS|AGAIN|LITTER|NEXT)=" + STR, s139)
     for h in heads:
         if not any(t.startswith(h) for t in texts.get("10", [])):
             probs.append(f"10장 그림 위 장면: '{h}'로 시작하는 문장을 원고에서 못 찾는다")
@@ -163,9 +163,9 @@ def main():
             if not any(t.startswith(h) for t in texts.get(g.group(2), [])):
                 probs.append(f"{g.group(2)}장 놀이({g.group(1)}): '{h}'로 시작하는 문장을 원고에서 못 찾는다")
     for h in re.findall(STR, re.search(r"const AFTER=\[(.*?)\]", s140).group(1)):
-        if not any(t.startswith(h) for c in ("1", "2", "4", "12") for t in texts.get(c, [])):
+        if not any(t.startswith(h) for c in ("1", "2", "4", "10", "12") for t in texts.get(c, [])):
             probs.append(f"놀이 바로 다음 문장: '{h}'를 원고에서 못 찾는다")
-    for f in ("book1", "book", "list4", "book5", "road", "names"):
+    for f in ("book1", "book", "list4", "book5", "road", "names", "dig8", "fire10", "hand10"):
         if not (ROOT / "assets" / "play" / f"{f}.html").exists():
             probs.append(f"놀이 화면 없음: assets/play/{f}.html")
 
