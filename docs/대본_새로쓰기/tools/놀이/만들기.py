@@ -41,7 +41,7 @@ CR='Oculus Audio Pack 01 (Oculus VR, LLC, CC BY 4.0, 다듬어 씀) / lavender-c
 CR6=' / 글꼴과 6, 7, 12장 연출의 소리 출처는 docs/대본_새로쓰기/체험판_소리출처.md'
 CR10=' / Freesound 34172 "Glaneur de sons" (CC BY 3.0, 다듬어 씀) / Freesound 178872 Hanbaal, 100 CC0 metal and wood SFX (CC0)'
 ns={'__file__':str(T/'놀이.py')};exec((T/'놀이.py').read_text(encoding='utf8'),ns)
-ms={p.name.split('장_')[0]:p for p in DOC.glob('*장_*.md') if p.name in('1장_복양.md','4장_하비.md','5장_백마.md','2장_연주_허도.md','3장_완성.md','9장_관도_허유.md','8장_관도_발밑.md','10장_관도_목책.md','12장_관도_완결.md','6장_연진.md','7장_관도_토산.md')}
+ms={p.name.split('장_')[0]:p for p in DOC.glob('*장_*.md') if p.name in('1장_복양.md','4장_하비.md','5장_백마.md','2장_연주_허도.md','3장_완성.md','9장_관도_허유.md','8장_관도_발밑.md','10장_관도_목책.md','12장_관도_완결.md','6장_연진.md','7장_관도_토산.md','11장_관도_장합.md')}
 (ROOT/'assets/play').mkdir(exist_ok=True)
 for name,g in ns['PLAY'].items():
     if len(sys.argv)>3 and name not in sys.argv[3:]: continue
