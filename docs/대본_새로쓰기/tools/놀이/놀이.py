@@ -285,7 +285,7 @@ function begin(){FXD.sleep()}
 _J11=_R('연출6_7.js')+_E+_R('연출11.js');_C11=_C+_R('연출6_7.css')+_R('연출11.css')+_R('연출.css')
 PLAY['silk']=dict(ch=11,IMG={},PO={'조조':'caocao'},W=_P('gatebg','jong','guan'),FT={'SM':'이름'},SND='cloth wind silk bolt',CSS=_C11,JS=_J11+r"""
 const CUE=[
- ['관우는 말에서 내리지',t=>{const[a,b]=cut(t,'종자가 다가와');return[n=>blade(n,run),a,fx('serv'),b]}],
+ ['관우는 말에서 내리지',t=>{const[a,b]=cut(t,'종자가 비단을');return[n=>blade(n,run),a,n=>take(n,run),b]}],
  ['조조의 호위 하나가',t=>{const[a,b]=cut(t,'조조가 손을 들어');return[fx('hilt'),a,fx('back'),b]}],
  ['받았으면 됐소',t=>[fx('cao'),t]]];
 function begin(){FXD.silk()}
@@ -293,11 +293,12 @@ function begin(){FXD.silk()}
 PLAY['banner']=dict(ch=11,IMG={},PO={'곽가':'guojia','조홍':'caohong','가후':'jiaxu','순유':'xunyou','조조':'caocao'},W=_P('line','rider','spm','zflag'),FT={'SM':'이름'},LOOP=dict(hoof=7.6),SND='cloth wind hoof neigh slam bow',CSS=_C11,JS=_J11+r"""
 const CUE=[
  ['멀찍이 따라오던 횃불들이',t=>[fx('charge'),...cut(t,'들것을 메던')]],
- ['깨워 둔 궁수들이',t=>[fx('shy'),t]],
+ ['자다 불려 나온 궁수들이',t=>[fx('shy'),t]],
  ['목책 아래 문 안쪽에서는',t=>[fx('below'),t]],
  ['행렬 꼬리에서 들것이',t=>{const[a,b,c]=cut(t,'그러자 장합의','어젯밤 우리');return[fx('turn11'),a,n=>goes(n,run),b,c]}],
  ['원소의 기병은 우리가',t=>[fx('hold11'),t]],
- ['굴러떨어졌던 부상자가',t=>[fx('foot'),t]]];
+ ['굴러떨어졌던 부상자가',t=>[fx('foot'),t]],
+ ['조조가 계단을 오르자',t=>[fx('again'),t]]];
 function begin(){FXD.line()}
 """)
 PLAY['cart']=dict(ch=6,IMG={},PO={'왕삼':'wangsam','조노':'jono','조조':'caocao'},W=_P('cart','charge','spear')|{'horse':('그림/말그늘.webp',0,2)},FT={'SM':'이름'},LOOP=dict(hoof=7.6),SND='cloth wind hoof near neigh stomp slam bow thud bolt cheer',CSS=_C11,JS=_J11+r"""
@@ -306,7 +307,7 @@ const CUE=[
  ['적장 뒤의 기병들이',t=>[fx('nearer'),t]],
  ['화살이 날아와 방패에',t=>[n=>shaft(n,run),t]],
  ['창끝 낮춰!',t=>[fx('low6'),t]],
- ['첫 말이 우리 창끝',t=>{const[a,b]=cut(t,'두 번째 칼은');return[fx('blow'),a,fx('blow'),b]}],
+ ['맨 앞의 말이 우리 창끝',t=>{const[a,b]=cut(t,'다음 칼은');return[fx('blow'),a,fx('blow2'),b]}],
  ['언덕 뒤에서 기병들이',t=>{const[a,b,c]=cut(t,'장료가 맨 앞에','땅이 울리고');return[a,n=>pour(n,run),b,fx('rain'),c]}]];
 function begin(){FXD.cart()}
 """)
