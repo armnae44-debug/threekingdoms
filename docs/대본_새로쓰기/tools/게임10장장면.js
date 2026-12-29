@@ -300,9 +300,8 @@
   function drill(done){ let i=0; count(0);
     let had=false; try{ had=localStorage.getItem('drill139')==='1'; }catch(e){}
     const go=(w,t)=>{ ask(w,t,[['깃발 둘을 엇갈려 든다','f'],['징을 친다','g'],['문 열라고 소리친다','y']],hit); if(had) links([['연습 건너뛰기',()=>{ links(null); closeCh(); count(null); flags(0); done(); }]]); };
-    const hit=k=>{ if(k===(i?'g':'f')){ i++; if(k==='f') flags(1); else { gong(); count(i-1); }
-        if(i===4){ try{ localStorage.setItem('drill139','1'); }catch(e){} return setTimeout(done,700); }
-        return go('',['','깃발이 엇갈렸다. 이제 징이다.','한 번.','두 번.'][i]); }
+    const hit=k=>{ if(k===(i?'g':'f')){ if(k==='g'){ three(); try{ localStorage.setItem('drill139','1'); }catch(e){} return setTimeout(done,2100); }   /* 징은 한 번 고르면 세 번 울린다 */
+        i=1; flags(1); return go('','깃발이 엇갈렸다. 이제 징이다.'); }
       if(!i) return go('왕삼',k==='y'?'입 말고 손을 써! 깃발부터 들고!':'깃발부터 들어야지!');
       go('왕삼',k==='f'?'깃발은 벌써 들었잖아! 징을 쳐야지!':'입 다물고 징을 쳐!'); };
     go('','덕배가 깃발을 고쳐 쥐었다.'); }
@@ -366,7 +365,7 @@
       const fist=()=>{ links(null); $i('in139').hidden=true; pic('gate_scene'); held.filter(Boolean).concat(clues[3]&&!seen.has(3)?[clues[3]]:[]).forEach(t=>logp('',t));
         const back=()=>{ const q=held.filter(Boolean), go=()=>{ const t=q.shift(); t?SAY.call(MSG,'',t,go):CHOOSE.call(self,list,timer,out,info); }; go(); };
         play140.hand({kind:'hold',hold:[held[0],clues[3]||held[2],held[2]],cry,opts:list.map(o=>[plain(o.text),o.val])},v=>{ const o=list.find(x=>x.val===v)||list[0]; logp('선택',plain(o.text)); out(o); },back); };
-      if(canHand()&&held[0]&&held[2]&&cry) CHOOSE.call(this,[{text:'주먹을 쥐어 올린다',val:'fist'}],false,fist,{ch:10,key:'fist10'});
+      if(canHand()&&held[0]&&held[2]&&cry) CHOOSE.call(this,[{text:'군관 쪽으로 돌아선다',val:'fist'}],false,fist,{ch:10,key:'fist10'});
       else CHOOSE.call(this,list,timer,out,info);
       const fr0=box.querySelector('#in139 .fr'), zm=G('zm'), sps=box.querySelector('#in139 .sps'); fr0.style.backgroundImage=`url(${PIC}gate_scene.webp)`; zm.hidden=true;
       const back=()=>{ zm.hidden=true; $i('body').innerHTML=keep; paint(); };
