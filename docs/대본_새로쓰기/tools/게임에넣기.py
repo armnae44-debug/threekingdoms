@@ -46,7 +46,8 @@ const MSG={
   },
   chapterEnd:(ch,cb)=>{ setActor(null); state.chapter=MS_OLD[ch+1]||state.chapter; render();   /* 장 끝 정리 카드(第N章 終)가 뜨면 그걸 닫은 뒤 다음 장으로 */
     setTimeout(function w(){ const e=document.getElementById('end113'); if(e&&e.classList.contains('on')) return setTimeout(w,200); cb(); },400); },
-  finish:()=>{ setActor(null); engrave([['','끝'],['','관도는 여기서 끝난다.']], ()=>{ try{ location.reload(); }catch(e){} }); },
+  finish:()=>{ setActor(null); const el=dom.engrave; dom.narr.classList.remove('show'); dom.cont.classList.remove('show'); el.className='show'; el.innerHTML='<div class="egBox" style="text-align:center;position:relative"><div class="egLine narrLine" style="font-size:54px!important;letter-spacing:.1em">끝</div></div>'; el.querySelector('.egLine').style.setProperty('font-size','54px','important');
+    setTimeout(()=>{ const n=document.createElement('button'); n.type='button'; n.textContent='처음으로'; n.style.cssText='position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:36px;white-space:nowrap;padding:12px 26px;background:none;border:0;color:#b9b2a2;font:inherit;font-family:var(--font120),var(--serif);font-size:17px;letter-spacing:.08em;cursor:pointer;opacity:0;transition:opacity .7s'; setTimeout(()=>n.style.opacity=1,30); n.onclick=()=>{ try{ location.reload(); }catch(e){} }; el.firstChild.appendChild(n); },2500); },
   save:s=>{ state.chapter=MS_OLD[s.ch]; render(); try{ save82Mark({kind:MS_SAVE_KIND, ms:s}); }catch(e){} }
 };
 function msStart(saved,at){
