@@ -41,7 +41,9 @@
     -   여포가 죽은 판: withdraw=load · withdraw=escort · withdraw=cart
         / caoang=heart · caoang=respect · caoang=idea(3장 조앙 생존) /
         sortie=hold · sortie=front / stand=advance · stand=hold ·
-        stand=scout / gy=ask · gy=sit / parting=ask · parting=tell
+        stand=scout / gy=ask · gy=sit / parting=ask · parting=tell ·
+        parting=wish / mount6=old · black / meal6=bring ·
+        wash(sortie=front)
     -   여포를 살린 판: fall=spear · fall=carry · fall=wang /
         b7_battle=banner · b7_battle=pin → banner면 b7_grip=let ·
         b7_grip=pull / b7_wc=warn · b7_wc=follow · b7_wc=hold /
@@ -49,8 +51,8 @@
     -   같이: early6=wait · early6=go / kid6=ride · pack / loot6=silk ·
         grain · none(sortie≠front. silk는 7장 갈석 대목에 나온다)
     -   여포가 죽은 판: hare6=touch · bean / 여포를 살린 판:
-        halberd6=lift · hoof / roll6=first · last / tale6=true ·
-        more(more는 7장 여포 대목에 나온다)
+        halberd6=lift · hoof / roll6=first · last / tale6=true · more ·
+        ask(more는 7장 여포 대목에 나온다. ask는 b7_wc≠warn일 때만)
 -   말투: 5장과 같다. 나 → 왕삼·조노: 하오체. 나 → 병사·소칠·철단: 반말.
     장료 → 여포: 아직 합쇼체. 여포: 반말, 조조에게만 하오체.
 -   부상 집계: 다친 병사 수는 판마다 달라 본문에 숫자를 쓰지 않는다.
@@ -181,6 +183,10 @@ b6_gy=send〕 군의가 짐말에는 태워도 된다고 해서, 철단을 관 �
 
 성문을 지나다 돌아보니, 문루에 걸려 있던 깃발은 벌써 내려져 있었다.
 
+성문 밖에서 왕삼이 아이를 내려 주었다. 아이는 제 엄마를 쫓아가면서도
+왕삼 어깨를 자꾸 돌아봤다. 〔kid6≠pack〕 성문 밖에서 보따리를
+돌려주었다. 여자는 그걸 한 번에 번쩍 지고 앞서 걸어갔다. 〔kid6=pack〕
+
 뒤에서 적이 온다는 말이 행렬을 타고 번지자, 아이 손을 잡고 걷던 사내
 하나가 짐을 길가에 내려놓고 아이부터 들쳐 업었다. 내려놓은 짐은 아무도
 줍지 않았다. 〔4장 살림〕
@@ -271,14 +277,15 @@ b6_gy=send〕 군의가 짐말에는 태워도 된다고 해서, 철단을 관 �
 나: “옷은 몸에 걸치고, 들 수 있는 곡식만 가져가시오. 나머지는 여기 두고
 갑니다.”
 
-주인은 곡식 자루를 끌어안은 채 비켜서지 않았다.
+주인은 곡식 자루를 끌어안은 채 비켜서지 않았다. 병사 넷이 상자를 내리고
+빈 수레를 길 옆으로 밀어 냈다.
 
 글 쓸 줄 아는 병사를 불러 붓을 쥐여 주었다.
 
 나: “이 집 곡식은 내가 버리라고 했다고 적어. 내 이름도 넣고.”
 
 병사가 주인에게 이름이 뭐고 어느 동네 사람이고 식구가 몇인지 물어 받아
-적는 동안, 뒤의 행렬은 옆으로 비켜 지나갔다.
+적는 동안, 막혔던 행렬이 다시 지나갔다.
 
 주인: “그렇게 적으면, 줍니까?” 나: “배급 군관한테 이걸 보여 주겠소. 버린
 만큼 다 돌려받을지는 나도 모르오.”
@@ -396,7 +403,8 @@ b6_gy=send〕 군의가 짐말에는 태워도 된다고 해서, 철단을 관 �
 
 조조: “운장은 언덕 아래 보병 쪽을 막아 주시오. 문추에게는 온후를
 보내겠소.” 조조: “전위, 온후 곁에 붙어 있어라.” 〔4장 spare=dianwei, 3장
-전위 생존, !전위 근신〕
+전위 생존, !전위 근신〕 조조: “허저, 온후 곁에 붙어 있어라.” 〔4장
+spare=leash 또는 4장 spare=future 또는 (4장 spare=dianwei, 전위 근신)〕
 
 관우는 두말없이 예를 올리고 물러섰다.
 
@@ -903,6 +911,8 @@ caoang≠idea〕 왕삼이 웃으며 돌아왔다. 〔caoang=heart 또는 caoang
 길바닥에는 뒤집힌 수레와 터진 상자가 뒹굴었고, 말발굽 자국 사이로 비단
 자락과 낟알이 흩어져 있었다.
 
+짐꾼이 숨었던 수레 밑은 비어 있었다. 〔!3장 조앙 생존, sortie≠front〕
+
 [선택] (값 이름: loot6) 〔sortie≠front〕 - ▸ 비단 한 자락을 챙긴다
 (silk) - ▸ 낟알을 투구에 퍼 담는다 (grain) - ▸ 손대지 않는다 (none)
 
@@ -970,7 +980,10 @@ caoang≠idea〕 왕삼이 웃으며 돌아왔다. 〔caoang=heart 또는 caoang
 믿었겠다고.” 〔caoang=idea〕
 
 늦게 달아난 짐꾼 하나가 다리에 화살을 맞아, 조앙이 그를 직접 업고 군의
-막사로 갔다. 저녁에 조앙이 나를 찾아왔다. 〔caoang=respect〕
+막사로 갔다. 저녁에 조앙이 나를 찾아왔다. 〔caoang=respect,
+sortie=front〕 수레 밑에 숨었던 짐꾼이 늦게 기어 나오다 다리에 화살을
+맞아, 조앙이 그를 직접 업고 군의 막사로 갔다. 저녁에 조앙이 나를
+찾아왔다. 〔caoang=respect, sortie≠front〕
 
 조앙: “그 짐꾼, 다리는 건진다 하오.” 〔caoang=respect〕
 
@@ -989,9 +1002,31 @@ caoang≠idea〕 왕삼이 웃으며 돌아왔다. 〔caoang=heart 또는 caoang
 조노: “이게 어디서 났소?” 〔sortie≠front, loot6=grain〕 나: “주웠소.”
 〔sortie≠front, loot6=grain〕
 
-조노는 흙을 일어 내고 솥에 전부 부었다. 〔sortie≠front, loot6=grain〕
+조노는 낟알을 물에 일어 흙을 걸러 내고 솥에 전부 부었다. 〔sortie≠front,
+loot6=grain〕
 
 조노: “내일도 좀 주우시오.” 〔sortie≠front, loot6=grain〕
+
+밥이 다 됐는데 왕삼이 불가로 오지 않았다. 조금 떨어진 데 앉아, 낮에 죽은
+방패병의 방패를 닦고 있었다. 〔sortie=front〕
+
+[선택] (값 이름: meal6) 〔sortie=front〕 - ▸ 밥을 가져다준다 (bring) - ▸
+옆에 앉아 같이 닦는다 (wash)
+
+왕삼 앞에 밥그릇을 내려놓았다. 〔sortie=front, meal6≠wash〕
+
+왕삼: “이것만 마저 닦고 먹겠습니다. 내일 다른 애한테 줘야 합니다.”
+〔sortie=front, meal6≠wash〕 나: “그럼 나도 그때 먹겠소.”
+〔sortie=front, meal6≠wash〕
+
+왕삼이 내 밥그릇을 한 번 보더니 방패를 내려놓았다. 〔sortie=front,
+meal6≠wash〕 지푸라기를 한 움큼 쥐고 옆에 앉아 방패를 문질렀다.
+〔sortie=front, meal6=wash〕
+
+왕삼: “나리, 그렇게 살살 문지르면 안 지워집니다. 내일 다른 애한테 줘야
+하는데요.” 〔sortie=front, meal6=wash〕
+
+소매를 걷고 다시 문질렀다. 〔sortie=front, meal6=wash〕
 
 군의 막사에서 사람이 와서, 먼저 옮겨 둔 부상병 하나가 숨을 거뒀다고
 했다.
@@ -1081,8 +1116,8 @@ caoang≠idea〕 왕삼이 웃으며 돌아왔다. 〔caoang=heart 또는 caoang
 
 관우는 끈을 쥔 채 듣기만 했다. 〔stand=advance〕
 
-나: “넷이면 될 줄 알았습니다. 그 넷한테 할 수 있겠느냐고 한 번도 안
-물었습니다.” 〔stand=advance〕 관우: “같이 남았던 병사들은?”
+나: “넷이면 될 줄 알았습니다. 들것이 모자란다는 말을 듣고도 그냥
+갔습니다.” 〔stand=advance〕 관우: “같이 남았던 병사들은?”
 〔stand=advance〕 나: “셋은 살았습니다. 제가 돌아갔을 때 하나는 숨진
 병사 곁에 주저앉아 있었습니다.” 〔stand=advance〕 관우: “그 셋은 오늘 밤
 잠 못 잘 거요. 그대가 먼저 가서 곁에 앉아 있으시오.” 〔stand=advance〕
@@ -1203,7 +1238,7 @@ caoang≠idea〕 왕삼이 웃으며 돌아왔다. 〔caoang=heart 또는 caoang
 
 [선택] (값 이름: parting) - ▸ 다른 깃발 밑에서 만나도 나를
 알아보겠느냐고 묻는다 (ask) - ▸ 나는 여기 남아 병사들을 지키겠다고 한다
-(tell)
+(tell) - ▸ 유비 공을 꼭 만나시라고 한다 (wish)
 
 나: “다음에 다른 깃발 밑에서 만나도, 저를 알아보시겠습니까?”
 〔parting=ask〕 관우: “조 군후 얼굴을 벌써 잊을 만큼 늙지는 않았소.”
@@ -1211,6 +1246,13 @@ caoang≠idea〕 왕삼이 웃으며 돌아왔다. 〔caoang=heart 또는 caoang
 
 나: “저는 여기 남아, 제 병사들을 지키겠습니다.” 〔parting=tell〕 관우가
 고개를 한 번 끄덕였다. 〔parting=tell〕
+
+나: “부디 유비 공을 만나십시오.” 〔parting=wish〕
+
+옆에서 장료가 헛기침을 했다. 〔parting=wish〕
+
+관우: “문원, 방금 그 말은 못 들은 걸로 하시오.” 〔parting=wish〕 장료:
+“무슨 말 말이오?” 〔parting=wish〕
 
 관우: “백마에서 다친 그 병사 말이오.” 나: “철단 말씀이십니까?” 관우: “그
 병사에게 전해 주시오. 다 낫기도 전에 창부터 잡을 생각은 말라고.” 나:
@@ -1234,7 +1276,7 @@ caoang≠idea〕 왕삼이 웃으며 돌아왔다. 〔caoang=heart 또는 caoang
 내밀었다. 방패로 그 창을 밀어내고 찔렀지만, 내 창끝은 그의 방패를 긁고
 미끄러졌다.
 
-왕삼이 방패를 들어 올리려다 이를 악물었다. 왼팔에 감은 헝겊이 벌써
+왕삼이 방패를 들어 올리려다 이를 악물었다. 급히 감은 왼팔의 헝겊이 벌써
 붉었다. 〔fall=carry 또는 (fall=wang, 장수 군 앙금)〕
 
 적 군관이 뭐라 소리치며 뒤를 가리키자 그 부대의 깃발이 물러났고,
@@ -1299,8 +1341,8 @@ caoang≠idea〕 왕삼이 웃으며 돌아왔다. 〔caoang=heart 또는 caoang
 
 나: “하나 붙어서 조노한테 데려가. 팔부터 묶고.”
 
-깃대를 넘기고 손을 펴 보니 손바닥 껍질이 벗겨져 있었다. 왕삼이 내민 창을
-쥐는 순간, 자루가 까진 데를 쓸었다.
+옆 병사에게 깃대를 넘기고 손을 펴 보니 손바닥 껍질이 벗겨져 있었다.
+왕삼이 내민 창을 쥐는 순간, 자루가 까진 데를 쓸었다.
 
 〔b7_grip=let〕
 
@@ -1743,22 +1785,26 @@ battle=press〕 언덕 뒤에 두었던 짐수레를 저녁에 숙영지로 끌�
 내려놓았다.
 
 [선택] (값 이름: tale6) - ▸ 본 대로 말해 준다 (true) - ▸ 조금 보태서
-말해 준다 (more)
+말해 준다 (more) - ▸ 온후께 직접 물어보라고 한다 (ask) 〔b7_wc≠warn〕
 
 나: “온후 몸이 안장 옆으로 확 기울었어. 버티면서 문추를 찌르는데 칼등이
-어깨를 때리더라.” 〔tale6≠more, b7_wc=hold〕 나: “칼이 내려올 때 온후가
-말 목에 납작 붙었어.” 〔tale6≠more, b7_wc=follow〕 병사: “맞고도 안
-떨어졌습니까?” 〔tale6≠more, b7_wc=hold〕 왕삼: “맞고도 벴잖아. 네가
-그랬으면 벌써 떨어졌다.” 〔tale6≠more, b7_wc=hold〕 병사: “거 보십시오.
-떨어질 뻔했다니까요!” 〔tale6≠more, b7_wc=follow〕 왕삼: “붙었다고 했지,
-떨어질 뻔했다고는 안 했다!” 〔tale6≠more, b7_wc=follow〕 나: “관 장군
-기병이 온후 옆을 막았어.” 〔tale6≠more, b7_wc=warn〕 병사: “관 장군이
-그쪽으로 말을 돌리길래, 문추도 관 장군이 벤 줄 알았는데요.”
-〔tale6≠more, b7_wc=warn〕 왕삼: “귀를 씻고 들어라. 벤 건 온후고, 길을
-연 게 관 장군이다.” 〔tale6≠more, b7_wc=warn〕 나: “문추 칼이 어찌나
-큰지, 내려오는데 해가 다 가려지더라.” 〔tale6=more〕 병사: “오늘 먼지
-때문에 해도 안 보였는데요.” 〔tale6=more〕 왕삼: “가만히 좀 들어라.
-지금이 제일 좋은 데다.” 〔tale6=more〕
+어깨를 때리더라.” 〔tale6≠more, tale6≠ask, b7_wc=hold〕 나: “칼이 내려올
+때 온후가 말 목에 납작 붙었어.” 〔tale6≠more, tale6≠ask, b7_wc=follow〕
+병사: “맞고도 안 떨어졌습니까?” 〔tale6≠more, tale6≠ask, b7_wc=hold〕
+왕삼: “맞고도 벴잖아. 네가 그랬으면 벌써 떨어졌다.” 〔tale6≠more,
+tale6≠ask, b7_wc=hold〕 병사: “거 보십시오. 떨어질 뻔했다니까요!”
+〔tale6≠more, tale6≠ask, b7_wc=follow〕 왕삼: “붙었다고 했지, 떨어질
+뻔했다고는 안 했다!” 〔tale6≠more, tale6≠ask, b7_wc=follow〕 나: “관
+장군 기병이 온후 옆을 막았어.” 〔tale6≠more, tale6≠ask, b7_wc=warn〕
+병사: “관 장군이 그쪽으로 말을 돌리길래, 문추도 관 장군이 벤 줄
+알았는데요.” 〔tale6≠more, tale6≠ask, b7_wc=warn〕 왕삼: “귀를 씻고
+들어라. 벤 건 온후고, 길을 연 게 관 장군이다.” 〔tale6≠more, tale6≠ask,
+b7_wc=warn〕 나: “문추 칼이 어찌나 큰지, 내려오는데 해가 다 가려지더라.”
+〔tale6=more〕 병사: “오늘 먼지 때문에 해도 안 보였는데요.”
+〔tale6=more〕 왕삼: “가만히 좀 들어라. 지금이 제일 좋은 데다.”
+〔tale6=more〕 나: “그렇게 궁금하면 내일 온후께 직접 여쭤 봐.”
+〔tale6=ask〕 병사: “제가요?” 〔tale6=ask〕 나: “떨어질 뻔한 건 내가
+아니잖아.” 〔tale6=ask〕
 
 그중 하나가 온후께서 우리 방패 쪽을 돌아봤다고 우겼다. 아무도 믿지
 않기에 한마디 거들었다. 〔b7_wc=follow〕
