@@ -52,7 +52,7 @@ $('mu').onclick=e=>{e.stopPropagation();audio();quiet^=1;master.gain.value=quiet
 function bg(k){if(cur===k)return;const b=st.querySelectorAll('.bg'),n=b[0].classList.contains('on')?1:0;b[n].style.backgroundImage=`url(${A.img[k]})`;b[n].classList.add('on');b[1-n].classList.remove('on');cur=k}
 function put(w,t){const p=A.po[w];$('who').textContent=w||'';const s=$('say');s.textContent=w?`“${t}”`:t;s.classList.remove('in');void s.offsetWidth;s.classList.add('in');if(p)$('po').src=p;$('po').className=p?'on':''}
 /* 말: [이름, 글]은 한 화면, 함수는 바로 실행, 숫자는 그만큼 기다림 */
-function line(){while(q.length&&mode==='talk'){const f=q.shift();if(typeof f==='function'){f();continue}if(typeof f==='number'){mode='wait';$('ct').hidden=true;put('','');const q0=q;setTimeout(()=>{if(q===q0&&mode==='wait'){mode='talk';$('ct').hidden=false;line()}},f);return}put(...f);return}}
+function line(){while(q.length&&mode==='talk'){const f=q.shift();if(typeof f==='function'){const q0=q;f();if(q!==q0)return;continue}if(typeof f==='number'){mode='wait';$('ct').hidden=true;put('','');const q0=q;setTimeout(()=>{if(q===q0&&mode==='wait'){mode='talk';$('ct').hidden=false;line()}},f);return}put(...f);return}}
 let last=0;function talk(a,then){mode='talk';document.activeElement?.blur();ht.innerHTML='';$('ch').innerHTML='';$('tx').className='';$('ct').hidden=false;q=[...a];if(then)q.push(then);line()}
 function play(m){mode=m;$('ct').hidden=true}
 let pm='';addEventListener('pointerdown',()=>pm=mode,true);

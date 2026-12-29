@@ -144,7 +144,7 @@ const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:
   '10:막간 · 오소가 습격받았다':'ch12_yuan',
   '10:목책 위':'ch12_redsky',
   '10:막간 · 서쪽 진지':'ch12_west',
-  '10:막간 · 같은 밤, 오소':'ch12_wuchao',
+  '10:막간 · 같은 밤, 오소':'ch8_night',
   '10:내 진지 뒤':'ch12_second_stakes',
   '10:막간 · 고람의 언덕':'ch12_hill',
   '11:막간 · 북 세 통':'ch13_yuan_court',
