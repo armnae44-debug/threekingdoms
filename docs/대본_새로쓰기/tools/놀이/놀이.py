@@ -337,13 +337,13 @@ function begin(){FXD.gul()}
 """)
 
 # ---- 5장 안량의 군기(여포가 죽은 판). 아직 체험판(체험판5.py)에만 쓴다 ----
-PLAY['yanl']=dict(ch=5,IMG={},PO={'왕삼':'wangsam'},W={'fld':('그림/백마들판.webp',0,2),'flag':('그림/안량기.webp',0,2),'men':('그림/안량군사.webp',0,2),'yan':('그림/안량.webp',0,2),'안량격돌':('그림/안량격돌.webp',0,2),'안량패주':('그림/안량패주.webp',0,2)},FT={'SM':'이름'},LOOP=dict(hoof=7.6,drum5=3.690,war5=10),SND='cloth wind hoof near neigh slam thud bolt silk crack cheer drum5 war5 clash1 clash2',CSS=_C11+_R('연출5.css'),JS=_J11+_R('연출5.js')+r"""
+PLAY['yanl']=dict(ch=5,IMG={},PO={'왕삼':'wangsam'},W={'fld':('그림/백마들판.webp',0,2),'flag':('그림/안량기.webp',0,2),'men':('그림/안량군사.webp',0,2),'yan':('그림/안량.webp',0,2),'안량격돌':('그림/안량격돌.webp',0,2),'안량패주':('그림/안량패주.webp',0,2),'관우질주':('그림/관우질주.webp',0,2),'들판흐름':('그림/들판흐름.webp',0,2)},FT={'SM':'이름'},LOOP=dict(hoof=7.6,drum5=3.690,war5=10),SND='cloth wind hoof near neigh slam thud bolt silk crack cheer drum5 war5 clash1 clash2',CSS=_C11+_R('연출5.css'),JS=_J11+_R('연출5.js')+r"""
 const CUE=[
- ['안량의 군기가 다시',t=>{const[a,b]=cut(t,'안량이 긴 칼을');return[a,fx('push5'),b]}],
- ['그때, 붉은 말이',t=>[fx('red5'),t]],
- ['전령의 말을 듣고',t=>{const[a,b]=cut(t,'그 틈에');return[a,n=>ride(n,run),b]}],
- ['우리가 창병들을',t=>{const[a,b]=cut(t,'방패 사이로');return[n=>ride(n,run),a,fx('graze'),b]}],
- ['적병들이 양옆으로',t=>[t,n=>duel(n,run)]],
+ ['안량의 군기가 다시',t=>{const[a,b]=cut(t,'안량이 대도를');return[a,fx('push5'),b]}],
+ ['그때, 붉은 말이',t=>[n=>come(n,run),t]],
+ ['전령의 말을 듣고',t=>{const[a,b]=cut(t,'그 틈에');return[a,n=>come(n,run),b]}],
+ ['우리가 창병들을',t=>{const[a,b]=cut(t,'방패 사이로');return[a,fx('graze'),b]}],
+ ['적병들이 양옆으로',t=>[fx('gone5'),t,n=>duel(n,run)]],
  ['관우가 말에서 내려',t=>[fx('down5'),t]],
  ['안량의 군기가 바닥',t=>[n=>fell(n,run),t]],
  ['군기 옆에 있던',t=>[fx('rout5'),t]],
