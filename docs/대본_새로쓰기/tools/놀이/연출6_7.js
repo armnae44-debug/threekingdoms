@@ -50,7 +50,8 @@ function horse(g,x,y,s,dir,al,bl){const i=IM.horse,w=i.width*s,h=i.height*s,far=
 /* 연출 도중에 화면을 누르면 건너뛴다. 처음 0.5초는 앞 글을 넘기던 손짓일 수 있어 받지 않는다 */
 /* 글을 먼저 넘기면 아직 날아오던 돌은 바로 떨어뜨려 글과 그림을 맞춘다 */
 function soon(ms,f){const o=W;if(!o)return;const p={f};(o.P=o.P||[]).push(p);setTimeout(()=>{if(W!==o||p.z)return;p.z=1;f()},ms)}
-function settle(){const o=W;if(!o||!o.hill)return;for(let k=0;k<4;k++){const P=(o.P||[]).filter(p=>!p.z);o.P=[];P.forEach(p=>{p.z=1;p.f()});const S=o.S.filter(s=>!s.z);o.S=[];S.forEach(s=>{s.z=1;s.f()})}}
+let HUSH=null;{const s0=snd;snd=(k,...a)=>{if(HUSH){if(k!=='launch')HUSH.x=[k,...a];return}return s0(k,...a)}}
+function settle(){const o=W;if(!o||!o.hill)return;HUSH={};for(let k=0;k<4;k++){const P=(o.P||[]).filter(p=>!p.z);o.P=[];P.forEach(p=>{p.z=1;p.f()});const S=o.S.filter(s=>!s.z);o.S=[];S.forEach(s=>{s.z=1;s.f()})}const x=HUSH.x;HUSH=null;if(x)snd(...x)}
 /* 건너뛰면 무너지는 동안을 한꺼번에 돌려 다 무너진 모습으로 둔다 */
 function done7(){settle();const o=W;if(o&&o.ff)o.ff(5200)}
 let SK=null;function skipper(){const o={on:0,go:null},t0=performance.now(),h=e=>{if(performance.now()-t0<500||(e.type==='keydown'&&(e.repeat||(e.key!==' '&&e.key!=='Enter')))||(e.target.closest&&e.target.closest('button')))return;o.on=1;last=Date.now()+300;o.go&&o.go()};addEventListener('pointerdown',h,true);addEventListener('keydown',h,true);
@@ -153,7 +154,7 @@ function side(T,k){const o=W;if(!o)return;if(k==='rail'){T.st.filter(s=>s.p.gp==
 else{const t0=performance.now(),A0=T.rf||{a:0,y:0};o.dust(T.x-20,T.y-240*T.s,6,.6);snd('rail',.8);const f=()=>{if(W!==o)return;const u=cl((performance.now()-t0)/520);T.rf={a:-.34*u*u,y:22*u*u,x:0};if(u<1)requestAnimationFrame(f)};f();T.st.filter(s=>s.p.gp==='roof'&&!s.off).slice(1,3).forEach(s=>o.drop(T,s.p,-30,-20))}}
 const flee=T=>T&&T.men.forEach((m,i)=>setTimeout(()=>{m.to=0;setTimeout(()=>m.out=1,500)},i*160));
 async function boom(f,r){const o=W;if(!o)return f();play('hit');const sk=skipper();say(OVER);const alive=()=>r===run&&W===o;o.can=0;snd('launch',.85);buzz(25);shake(3,240);await sk.wait(330);if(!alive())return;
-shot(HX-46,HY-170,()=>fall(),1120);duck(o.M,0);await sk.wait(1190);if(!alive())return;cam(...V.near());await sk.wait(3000);sk.end();if(!alive())return;if(sk.on)done7();$('say').textContent='';play('');last=Date.now()+(sk.on?350:200);f()}
+shot(HX-46,HY-170,()=>fall(),1120);duck(o.M,0);await sk.wait(140);if(!alive())return;cam(...V.near());await sk.wait(4050);sk.end();if(!alive())return;if(sk.on)done7();$('say').textContent='';play('');last=Date.now()+(sk.on?350:200);f()}
 async function boom3(f,r){const o=W;if(!o)return f();play('hit');const sk=skipper();say(OVER);const alive=()=>r===run&&W===o;o.can=0;snd('launch',.85);snd('launch',.6,.34);buzz(25);cam(...V.wide());await sk.wait(300);if(!alive())return;
 shot(HX-46,HY-170,()=>fall(),1120);shot(o.T[1].x+70,HY+8,()=>{o.dust(o.T[1].x+70,HY+6,6,.7);snd('miss',.5)},1240,420);await sk.wait(1450);if(!alive())return;flee(o.T[0]);await sk.wait(2700);sk.end();if(!alive())return;if(sk.on)done7();play('');last=Date.now()+(sk.on?350:200);f()}
 const FXD={road(){road();cam(...RC(),true);W.want=.12;amb({wind:.25,hoof:.05})},cross,
@@ -163,8 +164,9 @@ hill(){hill();cam(...V.wide(),true);W.arr=1;amb({wind:.28})},
 one(){const o=W;if(!o)return;snd('launch',.7);soon(260,()=>shot(HX-94,HY+2,()=>miss()))},
 two(){const o=W;if(!o)return;snd('launch',.7);soon(260,()=>shot(HX-20,HY-177,()=>rail()))},
 face(){const o=W;if(!o)return;cam(...V.men());for(let i=0;i<8;i++)snd('thud',.3,i*.17+.3);snd('bow',.3,.1);snd('bow',.26,.4)},
+still7(){amb({wind:.34})},
 cheer(){snd('cheer',.8);const o=W;if(o)cam(...V.wide())},
-tri(){const o=W;if(!o)return;snd('launch',.7);snd('launch',.5,.25);const T=o.T;soon(260,()=>{shot(HX-20,HY-177,()=>rail(),1100);shot(T[0].x,T[0].y-150,()=>side(T[0],'rail'),1150,330);shot(T[1].x+10,250,()=>{o.dust(T[1].x+40,HY-4,5,.6);snd('miss',.35)},1000,700)})},
+tri(){const o=W;if(!o)return;snd('launch',.7);snd('launch',.5,.33);snd('launch',.42,.74);const T=o.T;soon(260,()=>{shot(HX-20,HY-177,()=>rail(),1100);shot(T[0].x,T[0].y-150,()=>side(T[0],'rail'),1150,330);shot(T[1].x+66,HY-6,()=>{o.dust(T[1].x+66,HY-8,6,.7);snd('miss',.35)},1000,700)})},
 hush(){const o=W;if(o){o.can=0;o.T.forEach(T=>duck(T,0))}},
 third(){if(W)cam(...(port()?[1190,420,470]:[1130,410,860]))},
 throw3(){const o=W;if(!o)return;const T=o.T[1];snd('launch',.5);soon(200,()=>{shot(T.x-95,HY+10,()=>{o.dust(T.x-95,HY+6,5,.6);snd('miss',.45)},1000);shot(T.x-6,T.y-200*T.s,()=>side(T,'rail'),1000,620);shot(T.x-20,T.y-262*T.s,()=>{side(T,'roof');flee(T)},1000,1350)})},

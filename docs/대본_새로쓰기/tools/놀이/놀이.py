@@ -116,21 +116,21 @@ function on(w,t){
 from pathlib import Path as _P
 _T=_P(__file__).resolve().parent
 _W=(_T/'그림위.js').read_text(encoding='utf8');_C=(_T/'그림위.css').read_text(encoding='utf8')
-PLAY['dig8']=dict(ch=8,IMG={'night':('bg/ch9_night.webp',None,1500)},PO={},SND='ax1 ax2 dig1 dig2 wind cloth',CSS=r"""
+PLAY['dig8']=dict(ch=8,IMG={'night':('bg/ch9_night.webp',None,1500)},PO={},LOOP=dict(sleep=4.45),SND='ax1 ax2 dig1 dig2 wind cloth sleep',CSS=r"""
 #dk{position:absolute;inset:0;z-index:5;background:#040506;animation:dk 1.6s;overflow:hidden}@keyframes dk{from{opacity:0}}#dk.out{opacity:0;transition:opacity 1.4s}
 #br{position:absolute;left:-10%;right:-10%;bottom:-35%;height:90%;background:radial-gradient(closest-side,#9fb0bd42,transparent);animation:br 3.4s ease-in-out infinite;transition:opacity .5s;transform-origin:50% 100%}@keyframes br{0%,100%{transform:scaleY(.62);opacity:.35}42%{transform:scaleY(1.05);opacity:1}}#dk.hold #br{animation-play-state:paused;opacity:0!important;filter:opacity(0)}
 #wd span{position:absolute;font-weight:800;color:#e9edef;line-height:1.2;white-space:nowrap;transition:opacity 1.6s;opacity:.26}#wd span.n{opacity:1;transition:none;animation:kn .16s 2 alternate}@keyframes kn{to{transform:translateY(5px)}}#wd span.r{animation:rs .5s cubic-bezier(.2,.9,.3,1)}@keyframes rs{from{transform:translateY(-22px);opacity:0}40%{transform:translateY(5px);opacity:1}}
 """,JS=r"""
 const dk=document.createElement('div');dk.id='dk';dk.hidden=true;dk.innerHTML='<i id="br"></i><div id="wd"></div>';$('sh').after(dk);$('tx').style.zIndex=6;$('top').style.zIndex=7;
 const say=t=>{const s=$('say');s.textContent=t;s.classList.remove('in');void s.offsetWidth;s.classList.add('in')};let DUG='나무를 찍는 소리가 잠깐 멎더니 흙 파는 소리가 뒤따랐다.';
-/* 꾹 누르는 동안만 숨을 참고, 그동안만 땅 밑이 들린다. 손을 떼도 들은 데까지는 남는다 */
-function hear(){play('hear');put('','');amb({});dk.className='';dk.hidden=false;const w=$('wd');w.innerHTML='';
+/* 꾹 누르는 동안만 숨을 참고, 그동안만 땅 밑이 들린다(모두 6초). 손을 떼면 숨을 쉬고, 다시 누르면 멈춘 데서 이어진다. 건너뛰기는 늘 보인다 */
+function hear(){play('hear');put('','');amb({sleep:.3});dk.className='';dk.hidden=false;const w=$('wd');w.innerHTML='';
 const word=(t,x,y,s,c)=>{const e=document.createElement('span');e.textContent=t;e.style.cssText=`left:${x}%;top:${y}%;font-size:${s}`;e.className='n '+(c||'');w.append(e);setTimeout(()=>e.classList.remove('n'),c?1300:420)};
 const knock=k=>{snd(k,1);try{navigator.vibrate&&navigator.vibrate(22)}catch(e){}};
-const E=[[1300,()=>{word('딱.',30,44,'clamp(38px,6vw,64px)');knock('ax1')}],[2900,()=>{word('딱.',52,35,'clamp(46px,7.4vw,82px)');knock('ax2')}],[4500,()=>say(DUG)],[6000,()=>{word('푹.',36,14,'clamp(40px,6.2vw,68px)','r');knock('dig1')}],[8200,()=>{word('푹.',57,17,'clamp(44px,6.8vw,76px)','r');knock('dig2')}],[10500,null]];
+const E=[[800,()=>{word('딱.',30,44,'clamp(38px,6vw,64px)');knock('ax1')}],[1700,()=>{word('딱.',52,35,'clamp(46px,7.4vw,82px)');knock('ax2')}],[2600,()=>say(DUG)],[3300,()=>{word('푹.',36,14,'clamp(40px,6.2vw,68px)','r');knock('dig1')}],[4600,()=>{word('푹.',57,17,'clamp(44px,6.8vw,76px)','r');knock('dig2')}],[6000,null]];
 let i=0,t=0,h=0,p=0,iv,tip=0;const HT='화면을 꾹 누르고 있으면 숨을 참는다';
-const rest=()=>{dk.classList.remove('hold');if(i<3)say('내 숨소리만 크게 들렸다.');hint(HT,done)};
-const down=e=>{if(h||e.target.closest&&e.target.closest('button'))return;audio();h=1;p=performance.now();dk.classList.add('hold');if(i<3)say('숨을 참았다.');ht.innerHTML='<span>그대로 누르고 있는다</span>'},upx=()=>{if(!h)return;h=0;t=i?E[i-1][0]+300:0;rest()};
+const rest=()=>{dk.classList.remove('hold');amb({sleep:.3});if(i<3)say('내 숨소리만 크게 들렸다.');hint(HT,done)};
+const down=e=>{if(h||e.target.closest&&e.target.closest('button'))return;audio();h=1;p=performance.now();dk.classList.add('hold');amb({});if(i<3)say('숨을 참았다.');hint('그대로 누르고 있는다',done)},upx=()=>{if(!h)return;h=0;rest()};
 const kd=e=>{if((e.key===' '||e.key==='Enter')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();if(!e.repeat)down(e)}},ku=e=>{if(e.key===' '||e.key==='Enter')upx()},cm=e=>e.preventDefault();
 const L=[['pointerdown',down],['pointerup',upx],['pointercancel',upx],['blur',upx],['keydown',kd],['keyup',ku],['contextmenu',cm]];L.forEach(([a,b])=>addEventListener(a,b));
 const off=()=>{clearInterval(iv);L.forEach(([a,b])=>removeEventListener(a,b))};
@@ -138,7 +138,8 @@ function done(){off();if(mode==='gone')return;ht.innerHTML='';play('');put('',''
 iv=setInterval(()=>{if(mode==='gone'){off();return}if(!h)return;const n=performance.now();t+=Math.min(200,n-p);p=n;while(i<E.length&&t>=E[i][0]){const g=E[i++][1];if(!g)return done();g()}},40);rest()}
 function begin(){bg('night');amb({wind:.25})}
 /* '딱.' 두 번은 화면 가운데에 소리와 같이 뜬다. 글은 기록에만 남기고 바로 다음 줄을 받는다 */
-function on(w,t){if(t.startsWith('딱')){play('');return later(30,()=>up({t:'next'}))}
+function on(w,t){if(t.startsWith('천막은 목책에서')){const i=t.indexOf(' 내 숨소리만');if(i>0)t=t.slice(0,i)}   /* 숨소리와 숨 참는 글은 누를 때 나온다 */
+ if(t.startsWith('딱')){play('');return later(30,()=>up({t:'next'}))}
  if(t.startsWith('나무를 찍는')){DUG=t.replace(/(\s*푹\.)+$/,'');return hear()}
  show(w,t)}
 """)
@@ -245,8 +246,8 @@ const CUE=[
  ['등 뒤에서 다시 구령이',t=>{const[a,b,c]=cut(t,'가장 가까운','곁의 망루에서는');return[n=>{OVER=a;boom3(n,run)},b,c]}],
  ['세 번째 망루는 버텼다',t=>[fx('third'),...cut(t,'군관 하나가')]],
  ['유엽의 전령이',t=>{const[a,b]=cut(t,'처음 몇 발은');return[a,fx('throw3'),b]}],
- ['우리 앞의 사격이 멎었다',t=>[fx('wide','hush'),t]],
- ['왕삼이 방패를 치켜든',t=>[fx('cheer'),t]]];
+ ['우리 앞의 사격이 멎었다',t=>[fx('wide','hush','still7'),t]],
+ ['왕삼이 방패를 치켜든',t=>{const[a,b]=cut(t,'그 뒤를 따라');return[a,fx('cheer'),b]}]];
 function begin(){FXD.hill()}
 """)
 _LE=lambda k:"document.documentElement.style.setProperty('--le',`url(${A.w['"+k+"']})`);\n"
@@ -285,7 +286,8 @@ function begin(){FXD.sleep()}
 _J11=_R('연출6_7.js')+_E+_R('연출11.js');_C11=_C+_R('연출6_7.css')+_R('연출11.css')+_R('연출.css')
 PLAY['silk']=dict(ch=11,IMG={},PO={'조조':'caocao'},W=_P('gatebg','jong','guan'),FT={'SM':'이름'},SND='cloth wind silk bolt',CSS=_C11,JS=_J11+r"""
 const CUE=[
- ['관우는 말에서 내리지',t=>{const[a,b]=cut(t,'종자가 비단을');return[n=>blade(n,run),a,n=>take(n,run),b]}],
+ ['관우는 말에서 내리지',t=>[n=>blade(n,run),t]],
+ ['종자가 비단을 받아',t=>[n=>take(n,run),t]],
  ['조조의 호위 하나가',t=>{const[a,b]=cut(t,'조조가 손을 들어');return[fx('hilt'),a,fx('back'),b]}],
  ['받았으면 됐소',t=>[fx('cao'),t]]];
 function begin(){FXD.silk()}
