@@ -68,7 +68,7 @@
   html ${A}.hud139 #stage #bottom #trail75{display:none!important}
   ${M} #sg139{top:118px;font-size:13px;white-space:nowrap}
   ${M} #in139 .sp{width:34px;height:34px;font-size:17px}${M} #in139 .sp b{display:none}
-  ${M} #ct139{font-size:15px;gap:7px}${M} #ct139 button{padding:0 11px}
+  ${M} #stage #bottom #ct139{font-size:15px;gap:7px;margin-bottom:calc(14px + env(safe-area-inset-bottom))}${M} #ct139 button{padding:0 11px}
   ${M} #zm139 button{height:36px;font-size:14px;padding:0 10px}
 
   /* ---------- 휴대폰 가로: 그림은 왼쪽, 글은 오른쪽 ---------- */
