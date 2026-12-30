@@ -69,6 +69,7 @@ A=ROOT/'assets/play';J=lambda x:json.dumps(x,ensure_ascii=False).replace('</','<
 BASE=(T/'체험판11.py').read_text(encoding='utf8').split("H='''",1)[1].split("'''",1)[0]
 strip=''.join(re.findall(r':root\{--s1:url\([^)]*\)\}',(A/'banner.html').read_text(encoding='utf8')))
 W.append(('4-5장','4~5장 연출',W[0][2][:3]))
+W.append(('6-7장','6~7장 연출',W[0][2][3:]+W[1][2][:2]))
 if len(sys.argv)>2:W=[w for w in W if w[0] in sys.argv[2:]]   # 묶음 이름을 주면 그것만 만든다
 for f,h1,L in W:
     for x in L:x.setdefault('o',{})
