@@ -1,5 +1,5 @@
 """4~12장 연출을 세 파일로 묶는다(4~6장, 7~9장, 10~12장). 화면은 본편의 assets/play 것 그대로, 글은 게임데이터.json 에서 읽는다. 1~3장은 체험판1_3.py.
-쓰는 법: python3 체험판묶음.py 본명조.ttf (fontTools 필요)"""
+쓰는 법: python3 체험판묶음.py 본명조.ttf [4-5장 ...] (fontTools 필요)"""
 import sys
 from pathlib import Path
 T=Path(__file__).resolve().parent;src=(T/'체험판7_8.py').read_text(encoding='utf8')
@@ -68,6 +68,8 @@ W=[('4-6장','4~6장 연출',[
 A=ROOT/'assets/play';J=lambda x:json.dumps(x,ensure_ascii=False).replace('</','<\\/').replace('<!--','<\\!--')
 BASE=(T/'체험판11.py').read_text(encoding='utf8').split("H='''",1)[1].split("'''",1)[0]
 strip=''.join(re.findall(r':root\{--s1:url\([^)]*\)\}',(A/'banner.html').read_text(encoding='utf8')))
+W.append(('4-5장','4~5장 연출',W[0][2][:3]))
+if len(sys.argv)>2:W=[w for w in W if w[0] in sys.argv[2:]]   # 묶음 이름을 주면 그것만 만든다
 for f,h1,L in W:
     for x in L:x.setdefault('o',{})
     slim=len(L)>5
