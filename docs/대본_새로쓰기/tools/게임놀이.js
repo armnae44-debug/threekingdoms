@@ -15,7 +15,7 @@
   const LINES={
     names1:[2,'맨 뒷장을 펴고, 숯 토막으로','소칠을 적으려다 손이 멈췄다','석두까지 적고 나니','조평이라고 적었다. 여기서는','비워 뒀다. 조평이라고 적으면'],
     names2:[2,'책 맨 뒷장에 적은 이름도','숯만 번지고 석두라는'],
-    book1:[1,'이날 밤, 조조의 군중에서 ▒▒▒','하필','지하철에서 눈을 감았다가'],
+    book1:[1,'이날 밤, 조조의 군중에서 ▒▒▒','하필','이런 줄은 없었다'],
     list4:[4,'다음 사다리 순서를 다시 짜면서'],
     book5:[5,'하비에서 확인했을 때만','전에 읽을 때는 안량을','오늘은 관우 앞에','여포.','원소가 안량을 보내 백마를 치니, 조조가','두 사람이 출전한다는','여포 하나 살렸다고'],
     yanl:[5,'안량의 군기가 다시','그때, 붉은 말이 보인다','전령의 말을 듣고 돌아선','우리가 창병들을 막고','적병들이 양옆으로 밀려난다','두 말이 엇갈리는 순간','관우가 말에서 내려','안량의 군기가 바닥으로','군기 옆에 있던 병사들부터','적은 달아나는데 우리 앞줄은','내가 방패를 내리자','이제 내려도 돼','알겠습니다.','대답만 하고 방패는','나리, 쫓습니까','쫓지 마시오. 흩어진'],
@@ -86,7 +86,8 @@
     c.wait=cb; post(c,{t:'say',who:label||who||'',text:t});
     try{ logPush(label||who||'',who?q96(who,t):t); }catch(e){} };
   MSG.choose=function(list,timer,cb,info){
-    if(cur&&!(info&&(ASKS[cur.k]||[]).includes(info.key))) close();
+    if(cur&&!(info&&(ASKS[cur.k]||[]).includes(info.key))){ close(); const L=LOG[LOG.length-1];   /* 놀이에서 마지막으로 읽은 줄을 글 칸에 놓는다 */
+      if(L&&L.who!=='선택'){ dom.who.textContent=L.who||''; dom.body.innerHTML=fmt(L.text); dom.narr.classList.add('show'); } }
     const c=cur; if(!c) return CHOOSE.apply(this,arguments);
     c.pick=i=>{ const o=list[i]; if(!o) return; try{ logPush('선택',plain(o.text)); }catch(e){} cb(o); };
     post(c,{t:'ask',list:list.map(o=>plain(o.text))}); };

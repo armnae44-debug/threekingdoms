@@ -37,6 +37,11 @@ const MSG={
     say(label||who, kind==='book'?text:q96(who,text), ()=>read74Ready(cb));
   },
   render:()=>render(),
+  /* 뒤로 가기: 그 줄이 뜨기 직전의 배경과 지난 글로 되돌린다 */
+  mark:()=>({bg:bgKey76,log:LOG.length}),
+  unmark:v=>{ if(!v) return; clearInterval(urgTimer); urgTimer=null; dom.choices.classList.remove('show'); document.getElementById('urgent').className='';
+    if(v.bg&&v.bg!==bgKey76) setBg(v.bg); LOG.length=Math.min(LOG.length,v.log); trail75Clear();
+    LOG.slice(-4).forEach(l=>trail75Add(l.who==='선택'?'':l.who,l.text,l.who==='선택')); render(); },
   death:(epitaph,note,cb)=>{ setActor(null); deathScene('', [], epitaph||'여기서 끝났다.', cb); },
   engrave:(lines,cb)=>{ setActor(null); engrave(lines.map(l=>['',l]), cb); },
   scene:(bg,title,cb)=>{ setActor(null); document.getElementById('a74Location').textContent=title.replace(/<[^>]+>/g,' · ').replace(/\s+·\s+$/,''); scene(bg,title,()=>read74Ready(cb)); },

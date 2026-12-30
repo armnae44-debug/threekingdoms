@@ -79,12 +79,12 @@ function fill(text){ if(TEST&&TEST.slots) return String(text).replace(/\{([^{}]+
 
 const BGK=[[/불|화염|불길/, 'fire'],[/강|물속|육수|나루|개울|둑/, 'river'],[/연회|술/, 'feast'],[/새벽|동틀/, 'dawn'],[/군막|막사|천막|막간|본영 안|처소/, 'tent'],[/궁|허도|대궐/, 'palace'],[/들|길|평원|백마|연진/, 'field'],[/싸움|전장|목책|토산|성벽|사다리|진지/, 'battlefield'],[/밤/, 'night']];
 /* 장면마다 따로 그린 배경. 장 번호(새 번호)와 장면 제목 → 그림 파일 이름 */
-const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '1:5. 땅 밑의 물길':'ch1_ditch_dawn', '6:3. 연진 남쪽 언덕':'ch7_hill',
+const SCENEBG={ '1:2. 도랑':'ch1_ditch_night', '1:4. 물':'ch1_ditch_day', '6:3. 연진 남쪽 언덕':'ch7_hill',
   '2:4. 빗':'ch2_ration_line', '2:8. 지렁이 같은 것':'ch2_camp_dusk', '2:6. 십장':'ch2_camp_autumn',
   '3:10. 모닥불':'ch4_campfire', '6:11. 철단':'ch7_medic_morning', '5:7. 백마 성 밖':'ch6_battlefield', '5:12. 장료의 군막 앞':'ch6_night', '10:빈 군막':'ch12_decoy', '3:6. 새벽':'ch4_campfire', '6:7. 숙영지':'ch7_night', '4:4. 순유의 막사':'ch3_tent',
   '7:2. 벽력':'ch8_workshop_old', '8:발밑':'ch9_night',
  '12:원소의 본진 앞':'ch14_battlefield',
-  '1:3. 첫날 밤':'ch1_ditch_search', '1:6. 조(曹) 자 깃발':'ch1_ditch_dawn', '1:7. 책갈피':'ch1_road_back',
+  '1:3. 첫날 밤':'ch1_ditch_search', '1:5. 조(曹) 자 깃발':'ch1_ditch_dawn', '1:6. 책갈피':'ch1_road_back',
   '2:2. 배급 줄의 덩치':'ch2_ration_line', '2:3. 지게':'ch2_earthwork', '4:1. 백 명':'ch5_drill', '4:3. 사다리':'ch5_ladder', '12:종점':'ch1_subway',
   '4:11. 백문루':'ch5_baimen', '5:1. 동쪽 문':'ch6_east_gate', '6:7. 누구의 군사인가':'ch7_lvbu_halt',
   '2:9. 가벼운 자루':'ch2_tuntian', '2:12. 품 안의 종이':'ch2_sleepless', '4:14. 하비를 떠나기 전날 밤':'ch5_pot_night',
@@ -201,7 +201,7 @@ function sceneName(ev,idx){ const t=ev[idx].title; let n=0; for(let j=0;j<=idx;j
 function sceneAt(ch,name){ const ev=MS_DATA[ch], k=name.lastIndexOf('#'), t=name.slice(0,k); let n=+name.slice(k+1), last=-1;
   for(let j=0;j<ev.length;j++) if(ev[j].t==='scene'&&ev[j].title===t){ last=j; if(--n===0) return j; } return last; }
 /* 원고에서 없어진 장면은 바로 뒤 장면으로 보낸다 */
-const GONE={ '12:막간 · 나루':'원소군 진영 입구#1' };
+const GONE={ '1:5. 땅 밑의 물길':'5. 조(曹) 자 깃발#1', '1:6. 조(曹) 자 깃발':'5. 조(曹) 자 깃발#1', '1:7. 책갈피':'6. 책갈피#1', '12:막간 · 나루':'원소군 진영 입구#1' };
 /* 이름표가 없던 때의 저장: MS_OLDSC(옛 원고의 줄 번호 → 이름표)로 이름표를 찾는다 */
 function oldName(ch,i,at){
   if(typeof MS_OLDSC==='undefined') return null;
@@ -229,6 +229,13 @@ function place(s,at){ const ch=s.ch, ev=MS_DATA[ch]; S=s; s.choices=s.choices||{
         if(q<0||(+c===ch&&q>=s.i)||!(E[q].c||[]).every(x=>expr(x,+c))) continue; s.choices[c][k]=PASSED[c][k]; } } }
   delete s.sc; return s; }
 
+/* 뒤로 가기: 화면에 글이나 선택지를 띄우기 직전의 자리를 쌓아 둔다. 선택을 고르면 비워서, 고른 선택 앞으로는 못 간다 */
+let HIST=[], TOK=0;
+const put=i=>{ HIST.push({s:clone(Object.assign({},S,{i})), g:clone(game.state()), v:game.mark&&game.mark()}); if(HIST.length>80) HIST.shift(); };
+const nx=()=>{ const k=++TOK; return ()=>{ if(k===TOK) run(); }; };
+function back(){ if(HIST.length<2) return false;
+  HIST.pop(); const h=HIST.pop(); TOK++; S=clone(h.s); const st=game.state(); for(const k of Object.keys(st)) delete st[k]; Object.assign(st, clone(h.g)); API.F=game.flags(); syncNames(); game.unmark&&game.unmark(h.v); run(); return true; }
+
 function run(){ const ev=MS_DATA[S.ch];
   while(S.i<ev.length){
     if(S.jump&&S.i===S.jump.at){ S.i=S.jump.to; S.jump=null; continue; }   /* 옮겨 온 막간을 읽었으니 저장했던 자리로 */
@@ -245,14 +252,14 @@ function run(){ const ev=MS_DATA[S.ch];
     if(!ok(e)) continue;
     if(e.t==='page') continue;
     if(e.t==='scene'){ syncNames(); if(e.title) revealIn(e.title); game.save&&game.save(JSON.parse(JSON.stringify(Object.assign({},S,{i:idx,sc:sceneName(ev,idx)})))); if(e.title){ const lo=locOf(e); return game.scene(bgOf(e.title,lo,idx), e.title+(lo?'<br><small>'+lo+'</small>':''), run); } continue; }
-    if(e.t==='line'){
+    if(e.t==='line'){ put(idx);
       let text=fill(e.text);
       if(e.who===''&&!e.book){ /* 이어지는 서술 문단은 한 화면에 모은다 */
         let n=0; while(S.i<ev.length&&n<2){ if((S.loop&&S.i===S.loop.end)||(S.again&&S.i===S.again.at)) break; const f=ev[S.i]; if(f.t!=='line'||f.who!==''||f.book) break; if(typeof MS_BREAK==='function'&&MS_BREAK(f.text)) break;   /* 배경이 바뀌는 문단은 새 화면에서 시작한다 */ if(!ok(f)){ S.i++; continue; } text+='\n\n'+fill(f.text); S.i++; n++; }
       }
-      if(e.book){ return game.say('', '<span class=msBook>'+text+'</span>', run, 'book'); }   /* 따옴표를 쓰면 화면 쪽(fmt)이 대사 따옴표로 보고 태그를 깨뜨린다 */
+      if(e.book){ return game.say('', '<span class=msBook>'+text+'</span>', nx(), 'book'); }   /* 따옴표를 쓰면 화면 쪽(fmt)이 대사 따옴표로 보고 태그를 깨뜨린다 */
       revealIn(text);
-      return game.say(e.who, text, run, undefined, known(e.who)&&!veiled(e.who,text)?undefined:'???');
+      return game.say(e.who, text, nx(), undefined, known(e.who)&&!veiled(e.who,text)?undefined:'???');
     }
     if(e.t==='engrave'){ const ls=e.lines.filter(ok).map(x=>fill(x.text)); if(!ls.length) continue; return game.engrave(ls, run); }
     if(e.t==='card') return game.scene('camp', e.text, run);
@@ -299,7 +306,8 @@ function doChoice(e,idx){
   };
   /* 고를 것이 하나뿐이면 버튼을 띄우지 않고 그대로 이어 간다 */
   if(!rep&&list.length===1&&!list[0].need&&!list[0].lock) return onPick(list[0]);
-  game.choose(list, e.mode==='timer', onPick, {ch,key});
+  put(idx); if(e.mode==='timer') HIST=[];   /* 시간이 걸린 선택에서는 되돌아가지 않는다 */
+  const k=++TOK; game.choose(list, e.mode==='timer', p=>{ if(k!==TOK) return; TOK++; HIST=[]; onPick(p); }, {ch,key});
 }
 
 function endCh(){ const ch=S.ch;
@@ -309,7 +317,8 @@ function endCh(){ const ch=S.ch;
 }
 
 return {
-  start(g,saved,ch,at){ game=g; API.F=g.flags(); S=saved||fresh(); if(ch){ S.ch=ch; S.i=0; S.loop=null; } else if(saved) S=place(S,at); if(!saved||ch){ if(ch&&ch>1){ RU.start(1,API); RU.start(2,API); } RU.start(S.ch,API); } syncNames(); run(); },
+  back, canBack:()=>HIST.length>1,
+  start(g,saved,ch,at){ HIST=[]; TOK++; game=g; API.F=g.flags(); S=saved||fresh(); if(ch){ S.ch=ch; S.i=0; S.loop=null; } else if(saved) S=place(S,at); if(!saved||ch){ if(ch&&ch>1){ RU.start(1,API); RU.start(2,API); } RU.start(S.ch,API); } syncNames(); run(); },
   stopAtEnd:false,
   test(spec){ TEST=spec?{flags:new Set(spec.flags),vals:spec.vals,slots:spec.slots}:null; },
   state:()=>S, expr:(s,ch)=>expr(s,ch||S.ch), label, value, warns:()=>[...warnSet]
