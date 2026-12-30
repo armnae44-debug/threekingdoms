@@ -1015,9 +1015,9 @@ body:not(.pc75) #card86 .hz{font-size:34px;}
     <div class="chip" id="woundChip"><b>몸</b><span class="v" id="cWound">성함</span></div>
     <div class="chip" id="recogChip" style="border-color:#5d4a2a"><b>계급</b><span class="v" id="cRecog">졸</span></div>
     <div class="chip" id="silverChip" style="display:none;border-color:#7a7a6a"><b>은</b><span class="v" id="cSilver">0</span></div>
-    <div class="chip" id="knowChip" style="border-color:#3d5566"><b>아는 것</b><span class="v" id="cKnow">0</span></div>
+    <div class="chip" id="knowChip" style="border-color:#3d5566"><b>앞날</b><span class="v" id="cKnow">0</span></div>
     <div class="menuBtns">
-      <div class="mbtn" id="bKnow">아는 것</div>
+      <div class="mbtn" id="bKnow">앞날</div>
       <div class="mbtn" id="bSquad">휘하</div>
       <div class="mbtn" id="bChron">연대기</div>
     </div>
@@ -17732,7 +17732,7 @@ function formHTML120(){
   const nav=document.createElement('div'); nav.id='nav123';
   const bR=mk('nR123','명부','C','roster',()=>tabGo('roster'));
   const bS=mk('nS123','휘하','','squad',()=>tabGo('squad'));
-  const bK=mk('nK123','아는 것','','know',()=>tabGo('know'));
+  const bK=mk('nK123','앞날','','know',()=>tabGo('know'));
   const bC=mk('nC123','사서','','chron',()=>tabGo('chron'));
   const bM=mk('nM123','메뉴','','menu',()=>tabGo('me'));
   [bR,bK,bC,bM].forEach(b=>nav.appendChild(b)); if(tb) tb.appendChild(nav);
@@ -17821,7 +17821,7 @@ function formHTML120(){
     ['me','나','menu',()=>menu75Open(),()=>has('menu75','show'),()=>menu75Close()],
     ['roster','명부','roster',()=>{ const p=$i('pplBtn110'); if(p && !has('roster110','on')) p.click(); },()=>has('roster110','on'),()=>{ if(has('roster110','on')) $i('roster110').click(); }],
     ['squad','휘하','squad',()=>{ renderSquad(); $i('ovSquad').classList.add('show'); },()=>has('ovSquad','show'),()=>$i('ovSquad').classList.remove('show')],
-    ['know','아는 것','know',()=>{ $i('bKnow').click(); },()=>has('ovKnow','show'),()=>$i('ovKnow').classList.remove('show')],
+    ['know','앞날','know',()=>{ $i('bKnow').click(); },()=>has('ovKnow','show'),()=>$i('ovKnow').classList.remove('show')],
     ['chron','사서','chron',()=>{ renderChron(); $i('ovChron').classList.add('show'); },()=>has('ovChron','show'),()=>$i('ovChron').classList.remove('show')],
     ['log','지나간 본문','log',()=>logOpen(),()=>has('logWrap','show'),()=>logClose()],
     ['save','기록','save',()=>save82Open('both'),()=>has('save82','show'),()=>save82Close()],
@@ -17929,7 +17929,7 @@ function formHTML120(){
     let f=$i('fate123'); if(!f){ f=document.createElement('div'); f.id='fate123'; list.insertAdjacentElement('beforebegin',f); }
     f.innerHTML='<div class="t">책에 적힌 결말</div>'+FATE101.map(x=>{ const d=x.done(), ok=d&&x.ok();
       return `<div class="r${d?(ok?' ch':' kp'):''}"><b>${x.who}</b><span class="w">${x.w}</span><div class="tx">${x.t}</div>${d?`<div class="st">${ok?'바뀌었다. 살았다.':'책대로 되었다.'}</div>`:''}</div>`; }).join('')
-      +'<div class="r"><b>조노 · 왕삼 · 소칠</b><div class="tx">책에 이름이 없다. 어떻게 될지 책도 모른다.</div></div><div class="t" style="margin-top:18px">그 밖에 아는 것</div>';
+      +'<div class="r"><b>조노 · 왕삼 · 소칠</b><div class="tx">책에 이름이 없다. 어떻게 될지 책도 모른다.</div></div><div class="t" style="margin-top:18px">그 밖에 떠오른 것</div>';
     const em=list.querySelector('.emptyNote'); if(em) em.textContent='아직 더 떠오른 것이 없다.';
   }
   const st4=document.createElement('style'); st4.textContent=`
@@ -19033,6 +19033,7 @@ dev75Go=function(r,c){
   #map132 svg.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   #map132 svg.path polyline{fill:none;stroke:#3a2414;stroke-width:.55;stroke-dasharray:1.4 1;stroke-linecap:round;opacity:.85}
   #map132 .hint{font-size:12px;letter-spacing:.2em;color:#8b816e}
+  #map132 .hint,#map132 .x{transition:opacity .5s} #map132.hold .hint,#map132.hold .x{opacity:0}
   #map132 .x{position:absolute;top:14px;right:18px;font-size:14px;color:#bdb196;cursor:pointer;letter-spacing:.2em}
   `;
   const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
@@ -19042,8 +19043,9 @@ dev75Go=function(r,c){
   let seen={}; try{ seen=JSON.parse(localStorage.getItem('map132')||'{}'); }catch(e){}
   const mark=k=>{ seen[k]=1; try{ localStorage.setItem('map132',JSON.stringify(seen)); }catch(e){} };
   const newCh=()=>OLD2NEW[state.chapter]||1;
-  let onClose=null;
-  function close(){ box.classList.remove('on'); const f=onClose; onClose=null; if(f) f(); }
+  /* 장이 열리며 저절로 뜬 지도는 글을 넘기던 손에 바로 닫히지 않게, 잠깐은 눌러도 그대로 둔다 */
+  const HOLD=3500; let onClose=null, holdTill=0, holdT=0;
+  function close(){ if(Date.now()<holdTill) return; box.classList.remove('on'); const f=onClose; onClose=null; if(f) f(); }
   box.addEventListener('click',e=>{ if(e.target.closest('.tabs')) return; close(); });
   document.addEventListener('keydown',e=>{ if(box.classList.contains('on')&&(e.key==='Escape'||e.key===' '||e.key==='Enter')){ e.preventDefault(); e.stopImmediatePropagation(); close(); } },true);
 
@@ -19064,7 +19066,7 @@ dev75Go=function(r,c){
     requestAnimationFrame(()=>{ const vp=box.querySelector('.vp'), n=box.querySelector('.pl.now'); if(vp&&n) vp.scrollLeft=Math.max(0,n.offsetLeft-vp.clientWidth/2); else if(vp) vp.scrollLeft=(vp.scrollWidth-vp.clientWidth)/2; });
   }
   const lastNow={};
-  window.showMap132=function(id,now,cb){ id=id||'route'; if(now) lastNow[id]=now; draw(id,now||lastNow[id]); onClose=cb||null; box.classList.add('on'); };
+  window.showMap132=function(id,now,cb){ id=id||'route'; if(now) lastNow[id]=now; draw(id,now||lastNow[id]); onClose=cb||null; holdTill=cb?Date.now()+HOLD:0; box.classList.toggle('hold',!!cb); clearTimeout(holdT); if(cb) holdT=setTimeout(()=>box.classList.remove('hold'),HOLD); box.classList.add('on'); };
 
   /* 장면이 열릴 때: 장 첫 장면이면 행군로, 그다음 장면 지도 */
   let lastCh=null;
@@ -19150,6 +19152,8 @@ dev75Go=function(r,c){
   ${P} #stage #bottom #choices.show .ch.lock{color:#b3a789!important}
 
   /* ---- 휴대폰 배치 ---- */
+  /* 펼친 폴드·태블릿처럼 520보다 넓은 화면: 그림은 화면 끝까지, 글과 선택지만 가운데 700 안에. (520에 갇혀 있으면 명부·사서 두루마리의 양옆이 잘린다) */
+  ${M} #stage{max-width:none!important}
   ${M} #stage{--cap138:calc(var(--fs138) * var(--k138) * var(--lh138) * 3 + 100px)}
   ${M} #stage #visual{position:absolute!important;left:0;right:0;top:0;bottom:calc(var(--cap138) - 20px);height:auto!important}
   ${M} #visual::after{content:'';position:absolute;inset:0;z-index:30;pointer-events:none;background:linear-gradient(180deg,rgba(6,5,4,.78) 0,rgba(6,5,4,.5) 60px,rgba(6,5,4,0) 124px,rgba(7,6,5,0) 94%,rgba(7,6,5,.95) 100%)}
@@ -19157,7 +19161,7 @@ dev75Go=function(r,c){
   ${M} #stage #bottom #pan131{top:-46px!important}
   ${M} #card86{top:104px!important}
 
-  ${M} #stage #bottom{position:absolute!important;left:0;right:0;bottom:0;top:auto!important;height:auto!important;min-height:var(--cap138)!important;padding:4px 20px 0!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;overflow:visible!important;background:none!important}
+  ${M} #stage #bottom{position:absolute!important;left:0;right:0;bottom:0;top:auto!important;height:auto!important;min-height:var(--cap138)!important;padding:4px max(20px,calc(50% - 350px)) 0!important;display:flex!important;flex-direction:column!important;justify-content:flex-end!important;overflow:visible!important;background:none!important}
   ${M} #stage #bottom::before,${M} #stage #bottom::after{display:none!important}
   ${M} #stage #bottom #narr{padding:0!important}
   ${M} #stage #bottom #ctl75{margin:6px 0 0!important;border-top:1px solid rgba(199,164,110,.22)!important}
