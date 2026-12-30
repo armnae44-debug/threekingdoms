@@ -220,7 +220,7 @@ _R=lambda f:(_T/f).read_text(encoding='utf8')
 _E=_R('연출.js')
 _P=lambda *k:{x:(f'그림/{x}.webp',0,2) for x in k}
 _PO7={'왕삼':'wangsam','조노':'jono'}
-PLAY['moor']=dict(ch=6,IMG={},PO=_PO7,W=_P('road','host','horse','hoof','spear','mud'),FT={'SM':'이름'},LOOP=dict(hoof=7.6),SND='cloth wind bow thud bolt hoof near neigh stomp slam',CSS=_C+_R('연출6_7.css')+_R('연출.css'),JS=_R('연출6_7.js')+_E+r"""
+PLAY['moor']=dict(ch=6,IMG={},PO=_PO7,W=_P('road','host','horse','hoof','spear','mud'),FT={'SM':'이름'},LOOP=dict(hoof=7.6),SND='cloth wind bow thud bolt hoof near neigh stomp slam',CSS=_C+_R('연출6_7.css')+_R('연출.css')+_R('연출6_7고침.css'),JS=_R('연출6_7.js')+_E+r"""
 const CUE=[
  ['발밑에서 땅이',t=>[act(()=>{W.want=.55;amb({hoof:.42,wind:.2});shake(3,1600)}),t]],
  ['창끝 낮춰!',t=>[act(()=>{W.lw=1;W.want=.8;buzz(20);snd('cloth',.5);snd('cloth',.35,.09);snd('bolt',.22,.16);shake(4,300);amb({hoof:.6,wind:.15})}),t]],
@@ -231,7 +231,7 @@ const CUE=[
  ['왕삼이 양옆에 붙으라고',t=>{const[a,b]=cut(t,'꽂아 둔 창을');return[a,fx('stand'),b]}],['부상자를 넘기고',t=>{const[a,b]=cut(t,'꽂아 둔 창을');return[a,fx('stand'),b]}]];
 function begin(){FXD.road()}
 """)
-PLAY['tower']=dict(ch=7,IMG={},PO=_PO7,W=_P('hill','sol','flag'),FT={'SM':'이름'},SND='cloth wind bow thud launch stone crack fall rail miss cheer',CSS=_C+_R('연출6_7.css')+_R('연출.css'),JS=_R('연출6_7.js')+_E+r"""
+PLAY['tower']=dict(ch=7,IMG={},PO=_PO7,W=_P('hill','sol','flag')|{'towerAtlas':('그림/망루네벌.webp',0,2)},FT={'SM':'이름'},SND='cloth wind bow thud launch stone crack fall rail miss cheer',CSS=_C+_R('연출6_7.css')+_R('연출.css')+_R('연출6_7고침.css'),JS=_R('연출6_7.js')+_E+r"""
 const CUE=[
  ['아침 사격이 시작되자',t=>cut(t,'그 뒤에서')],
  ['장인이 마지막으로 물러나자',t=>[fx('one'),...cut(t,'돌은 가죽')]],
@@ -248,7 +248,7 @@ const CUE=[
  ['우리 앞의 사격이 멎었다',t=>[fx('wide','hush','still7'),t]],
  ['왕삼이 방패를 치켜든',t=>{const[a,b]=cut(t,'그 뒤를 따라');return[a,fx('cheer'),b]}]];
 function begin(){FXD.hill()}
-""")
+"""+_R('연출7망루.js'))
 _LE=lambda k:"document.documentElement.style.setProperty('--le',`url(${A.w['"+k+"']})`);\n"
 PLAY['feast']=dict(ch=12,IMG={},PO={'순유':'xunyou','조조':'caocao','허유':'xuyou'},W=_P('feast','bowl','b1','b2','b3','letter','편지'),FT={'SM':'이름','BR':'화로 쪽으로 돌아서서'},LOOP=dict(fire=7.6,crowd=22),SND='cloth page1 fire=fire12 crowd catch sigh bowl',CSS=_R('연출12.css')+_R('연출.css'),JS=_LE('편지')+_R('연출12.js')+_E+r"""
 const CUE=[
