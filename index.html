@@ -19063,7 +19063,7 @@ dev75Go=function(r,c){
     h+=`</div></div><div class="hint">아무 데나 누르면 닫힌다</div>`;
     box.innerHTML=h;
     box.querySelectorAll('.tabs button').forEach(b=>b.onclick=e=>{ e.stopPropagation(); draw(b.dataset.m, b.dataset.m==='route'?null:(lastNow[b.dataset.m]||null)); });
-    requestAnimationFrame(()=>{ const vp=box.querySelector('.vp'), n=box.querySelector('.pl.now'); if(vp&&n) vp.scrollLeft=Math.max(0,n.offsetLeft-vp.clientWidth/2); else if(vp) vp.scrollLeft=(vp.scrollWidth-vp.clientWidth)/2; });
+    requestAnimationFrame(()=>{ const vp=box.querySelector('.vp'), n=box.querySelector('.pl.now'); const hi=box.querySelector('.hint'); if(vp&&hi&&vp.scrollWidth>vp.clientWidth+4) hi.textContent='옆으로 밀면 더 보인다 · 누르면 닫힌다'; if(vp&&n) vp.scrollLeft=Math.max(0,n.offsetLeft-vp.clientWidth/2); else if(vp) vp.scrollLeft=(vp.scrollWidth-vp.clientWidth)/2; });
   }
   const lastNow={};
   window.showMap132=function(id,now,cb){ id=id||'route'; if(now) lastNow[id]=now; draw(id,now||lastNow[id]); onClose=cb||null; holdTill=cb?Date.now()+HOLD:0; box.classList.toggle('hold',!!cb); clearTimeout(holdT); if(cb) holdT=setTimeout(()=>box.classList.remove('hold'),HOLD); box.classList.add('on'); };
@@ -19298,6 +19298,49 @@ dev75Go=function(r,c){
     proGen101++; pi=PRO.length; contCB=null; dom.cont.classList.remove('show'); dom.center.innerHTML=''; proNext(); };
 })();
 </script>
+<!-- v141 · 작은 폰: 폭 320 까지 메뉴·선택지가 잘리거나 겹치지 않게 -->
+<style id="css141">
+/* 설정·명부는 위쪽 메뉴 줄 아래에서 시작하고, 길면 안에서 민다 */
+html body.ui110.v138:not(.pc75).tab123 #set110.on{padding-top:54px;box-sizing:border-box;align-items:flex-start}
+html body.ui110.v138:not(.pc75).tab123 #set110 .p{box-sizing:border-box;max-height:calc(100dvh - 66px)!important;overflow-y:auto}
+html body.ui110.v138:not(.pc75) #devOpen{display:none!important}  /* 메뉴의 '개발 도구'와 같은 단추라 폰에서는 뺀다 */
+html body.ui110.v138:not(.pc75) .sv82.has-th::before{display:none}
+@media (max-width:480px){
+  html body.ui110.v138:not(.pc75) .ov,html body.ui110.v138:not(.pc75) #logWrap,html body.ui110.v138:not(.pc75) #set110 .p{border-width:22px 24px 26px!important;border-image-width:22px 24px 26px!important}
+  html body.ui110.v138:not(.pc75) .ov,html body.ui110.v138:not(.pc75) #logWrap{left:2vw!important;right:2vw!important;padding:8px 12px 12px!important}
+  html body.ui110.v138:not(.pc75) #set110 .p{width:96vw;padding:10px 14px 12px!important}
+  html body.ui110.v138:not(.pc75) .ov h3{letter-spacing:.03em!important;font-size:17px!important}
+  html body.ui110.v138:not(.pc75) .sv82.has-th{padding-left:84px!important;padding-right:10px!important}
+  html body.ui110.v138:not(.pc75) .sv82.has-th .th123{width:62px;bottom:auto;height:92px}
+  html body.ui110.v138:not(.pc75) .sv82Top{flex-wrap:wrap;gap:0 10px}
+  html body.ui110.v138:not(.pc75) .sv82Lab,html body.ui110.v138:not(.pc75) .sv82Time,html body.ui110.v138:not(.pc75) .sv82Btns button{white-space:nowrap}
+  html body.ui110.v138:not(.pc75) .sv82Btns button{padding:7px 10px}
+  html body.ui110.v138:not(.pc75) #tabs123 button{flex:1 1 auto;gap:0;padding:0 4px;font-size:14px}
+  html body.ui110.v138:not(.pc75) #tabs123 button svg{display:none}
+  html body.ui110.v138:not(.pc75) #roster110 .x{letter-spacing:.06em}
+  html body.ui110.v138:not(.pc75) #set110 input[type=range]{width:140px}
+}
+@media (max-height:740px){
+  html body.ui110.v138:not(.pc75) #roster110 .me131{display:none}
+  html body.ui110.v138:not(.pc75) #roster110{gap:14px}
+  html body.ui110.v138:not(.pc75) #roster110 .slip{height:min(44vh,420px)!important}
+  html body.ui110.v138:not(.pc75) #roster110 .slip:not(.dead):has(.jd123) .st{display:none}  /* 짧은 대쪽에서는 신뢰를 구슬로만 보인다 */
+}
+/* 낮은 가로 화면: 명부는 대쪽 왼쪽, 조공의 시선 오른쪽 */
+@media (max-height:500px){
+  html body.ui110.v138.land139:not(.pc75) #roster110 h2,html body.ui110.v138.land139:not(.pc75) #roster110 .me131{display:none}
+  html body.ui110.v138.land139:not(.pc75).tab123 #roster110.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);grid-auto-rows:min-content;align-content:center;align-items:center;justify-items:center;gap:8px 20px;padding:52px 16px 6px}
+  html body.ui110.v138.land139:not(.pc75) #roster110>*{grid-column:2;max-width:100%;min-width:0;box-sizing:border-box}
+  html body.ui110.v138.land139:not(.pc75) #roster110 .bund{grid-column:1;grid-row:1/span 6;margin-top:30px}
+  html body.ui110.v138.land139:not(.pc75) #roster110 .slip{height:calc(100dvh - 104px)!important;padding-top:46px!important}
+  html body.ui110.v138.land139:not(.pc75) #roster110 .x{letter-spacing:.02em;padding:0}
+}
+@media (max-width:760px) and (max-height:500px){
+  html body.ui110.v138.land139:not(.pc75) #stage #bottom{padding-left:12px!important;padding-right:calc(10px + env(safe-area-inset-right))!important}
+  html body.ui110.v138.land139:not(.pc75) #stage #bottom #qb123 .b123{min-width:0;flex:1 1 0;padding:0}
+  html body.ui110.v138.land139:not(.pc75) #stage #bottom #choices.show .ch{font-size:16px!important;line-height:1.35!important;padding:6px 12px 7px 36px!important;margin-bottom:0!important}
+}
+</style>
 <!--S139_BEGIN-->
 <script>
 /* ==========================================================
