@@ -49,8 +49,11 @@ function line11(){const o=world(1672,940);pic('line');const c=document.createEle
 
 /* ---- 6장: 수레 뒤에서 기다리다 ---- */
 const V6=()=>port()?{cart:[900,560,620],near:[1020,600,480],chg:[760,420,760],chg2:[745,330,560]}:{cart:[860,500,1500],near:[960,560,1180],chg:[860,500,1660],chg2:[850,400,1360]};
-function cart(){const o=world(1672,941);o.a=pic('cart');o.b=pic('charge');o.b.style.opacity=0;const c=document.createElement('canvas');wo.append(c);c.className='fx';const g=c.getContext('2d');o.d=[];o.cl=[];let raf,pt=performance.now();
- const loop=t=>{if(W!==o)return;raf=requestAnimationFrame(loop);const w=innerWidth,h=innerHeight,k=Math.min(1,1280/Math.max(w,h)),X=Math.round(w*k),Y=Math.round(h*k);if(c.width!==X||c.height!==Y){c.width=X;c.height=Y}g.setTransform(k,0,0,k,0,0);const dt=o.dt=Math.min(50,t-pt);pt=t;g.clearRect(0,0,w,h);
+function cart(){const o=world(1672,941);o.a=pic('cart');o.b=pic('charge');o.b.style.opacity=0;const v=document.createElement('canvas');v.className='fx';v.style.cssText='pointer-events:none;transition:opacity .28s';wo.append(v);o.cover=v;const fg=v.getContext('2d');const c=document.createElement('canvas');wo.append(c);c.className='fx';const g=c.getContext('2d');o.d=[];o.cl=[];let raf,pt=performance.now();
+ const loop=t=>{if(W!==o)return;raf=requestAnimationFrame(loop);const w=innerWidth,h=innerHeight,k=Math.min(1,1280/Math.max(w,h)),X=Math.round(w*k),Y=Math.round(h*k);if(c.width!==X||c.height!==Y){c.width=X;c.height=Y}
+  /* 앞을 가린 방패: 뒤 그림만 움직이고 이것은 그대로 있다 */
+  if(IM.shield&&IM.shield.width&&(v.width!==X||v.height!==Y)){v.width=X;v.height=Y;fg.setTransform(k,0,0,k,0,0);const z=h/940;fg.drawImage(IM.shield,port()?-105*z:0,500*z,540*z,440*z)}
+  g.setTransform(k,0,0,k,0,0);const dt=o.dt=Math.min(50,t-pt);pt=t;g.clearRect(0,0,w,h);
   if(o.run&&Math.random()<dt/1000*16)o.d.push({x:rnd(-.05,1.05)*w,y:rnd(.34,.86)*h,vx:rnd(-70,70),vy:rnd(-70,-10),r:rnd(.07,.16)*Math.max(w,h),k:rnd(1,1.9),a:0,l:rnd(1100,2300),o:rnd(.3,.6)*o.run,q:rnd(0,6),w:rnd(-.3,.3),c:Math.random()*3|0});
   o.low=cl((o.low||0)+(o.lw?dt/380:-dt/300));if(o.low>0){const n=port()?5:8;for(let i=0;i<n;i++){const u=o.low,s=u*u*(3-2*u),x=w*((i+.5)/n*1.06-.03),j=i%3-1,by=h*1.02,tx=lerp(x+j*12,lerp(x,w*.5,.26)+j*10,s),ty=lerp(h*(1.02-.1*u),h*(port()?.45:.47)+i*5%4*h*.014,s)+Math.sin(t/420+i*1.7)*3,a=Math.atan2(ty-by,tx-x),L=Math.max(4,Math.hypot(tx-x,ty-by)),H=Math.max(26,w*.021)*(land()?.8:1),tp=Math.min(L,H*6.2);g.save();g.translate(x,by);g.rotate(a);g.drawImage(IM.spear,0,0,300,66,0,-H/2,L-tp+1,H);g.drawImage(IM.spear,300,0,464,66,L-tp,-H*.46,tp,H*.92);g.restore()}}
   if(o.H)o.H(g,t,w,h);o.d=step(o.d,dt);dusty(o,g,o.d,w,h,'d1');
@@ -59,13 +62,13 @@ function cart(){const o=world(1672,941);o.a=pic('cart');o.b=pic('charge');o.b.st
   if(o.bk>0){g.fillStyle=`rgba(8,6,5,${o.bk})`;g.fillRect(0,0,w,h);o.bk-=dt/(o.bd||420)}};raf=requestAnimationFrame(loop);o.off=()=>{cancelAnimationFrame(raf);wo.style.translate=wo.style.scale=''};return o}
 
 /* 화살 하나가 귀 옆 방패에 박힌다 */
-async function shaft(f,r){const o=W;if(!o)return f();play('hit');const sk=skipper(),ok=()=>r===run&&W===o;put('','');snd('bow',.3);await sk.wait(260);if(!ok())return;o.ar=performance.now();await sk.wait(250);if(!ok())return;snd('thud',1);snd('bolt',.45,.01);buzz([45]);shake(17,300);o.bk=.8;o.bd=230;const w=innerWidth,h=innerHeight;for(let i=0;i<16;i++)o.cl.push({...mkc(w*.86,h*.42,rnd(1.5,5),rnd(-900,-80),rnd(-620,120)),c:['#5a4634','#70583f','#3a2c20'][i%3]});await sk.wait(560);sk.end();if(!ok())return;play('');last=Date.now()+250;f()}
+async function shaft(f,r){const o=W;if(!o)return f();play('hit');const sk=skipper(),ok=()=>r===run&&W===o;put('','');snd('bow',.3);await sk.wait(260);if(!ok())return;o.ar=performance.now();await sk.wait(250);if(!ok())return;snd('thud',.62);snd('bolt',.27,.01);buzz([45]);shake(7,260);o.bk=.8;o.bd=230;const w=innerWidth,h=innerHeight;for(let i=0;i<16;i++)o.cl.push({...mkc(w*.86,h*.42,rnd(1.5,5),rnd(-900,-80),rnd(-620,120)),c:['#5a4634','#70583f','#3a2c20'][i%3]});await sk.wait(560);sk.end();if(!ok())return;play('');last=Date.now()+250;f()}
 /* 아군 기병이 머리 위로 뛰어넘어 비탈을 쏟아져 내려간다 */
 async function pour(f,r){const o=W;if(!o)return f();play('hit');const sk=skipper(),ok=()=>r===run&&W===o;put('','');o.bk=0;o.lw=0;amb({hoof:.75});snd('near',.95);cam(...V6().near);
 await sk.wait(420);if(!ok())return;const t0=performance.now(),J=[[0,.9,-.26],[.36,1.15,-.44]];snd('near',.8,.3);snd('neigh',.35,.5);
 if(!sk.on)o.H=(g,t,w,h)=>{const u=(t-t0)/1000;g.fillStyle=`rgba(9,7,6,${.34*Math.min(1,u*4)})`;g.fillRect(0,0,w,h);for(const[d,k,yy]of J){const p=(u-d)/.66;if(p<0||p>1)continue;const s=Math.max(h/1104*k,w/1284*.42*k),x=lerp(-.6*w-280*s,1.55*w+280*s,p),y=h*(yy-.10*Math.sin(Math.PI*p));horse(g,x,y,s,1,1,w*.12);if(Math.random()<.9*o.dt/16.7)for(let i=0;i<3;i++)o.cl.push(mkc(x-rnd(0,260)*s,h*rnd(.05,.42),rnd(2,9),rnd(-120,420),rnd(-60,260)));if(Math.random()<.3*o.dt/16.7)o.d.push({x:x-220*s,y:h*rnd(.2,.6),vx:rnd(-60,160),vy:rnd(-40,60),r:rnd(.1,.18)*Math.max(w,h),k:1.2,a:0,l:rnd(500,900),o:.5,q:rnd(0,6),w:.3,c:Math.random()<.6?3:1})}};
 for(const m of[200,560])setTimeout(()=>{if(ok()&&!sk.on){snd('stomp',.6);buzz(25)}},m);
-await sk.wait(1020);if(!ok())return;o.H=null;o.bk=1;o.bd=520;o.b.style.transition='none';o.b.style.opacity=1;o.run=.8;jump(...V6().chg);slow(5200,...V6().chg2);amb({hoof:.62,wind:.12});snd('cheer',.55);shake(5,1300);await sk.wait(2600);sk.end();if(!ok())return;play('');last=Date.now()+300;f()}
+await sk.wait(1020);if(!ok())return;o.H=null;o.bk=1;o.bd=520;o.b.style.transition='none';o.b.style.opacity=1;if(o.cover)o.cover.style.opacity=0;o.run=.8;jump(...V6().chg);slow(5200,...V6().chg2);amb({hoof:.62,wind:.12});snd('cheer',.55);shake(5,1300);await sk.wait(1300);sk.end();if(!ok())return;play('');last=Date.now()+300;f()}
 
 Object.assign(FXD,{
 silk(){silk();amb({wind:.22})},

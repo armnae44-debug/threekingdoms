@@ -302,7 +302,7 @@ const CUE=[
  ['조조가 계단을 오르자',t=>[fx('again'),t]]];
 function begin(){FXD.line()}
 """)
-PLAY['cart']=dict(ch=6,IMG={},PO={'왕삼':'wangsam','조노':'jono','조조':'caocao','전위':'dianwei'},W=_P('cart','charge','spear')|{'horse':('그림/말그늘.webp',0,2)},FT={'SM':'이름'},LOOP=dict(hoof=7.6),SND='cloth wind hoof near neigh stomp slam bow thud bolt cheer',CSS=_C11,JS=_J11+r"""
+PLAY['cart']=dict(ch=6,IMG={},PO={'왕삼':'wangsam','조노':'jono','조조':'caocao','전위':'dianwei'},W=_P('cart','charge','spear')|{'horse':('그림/말그늘.webp',0,2),'shield':('그림/수레방패.webp',0,2)},FT={'SM':'이름'},LOOP=dict(hoof=7.6),SND='cloth wind hoof near neigh stomp slam bow thud bolt cheer',CSS=_C11,JS=_J11+r"""
 const CUE=[
  ['수레를 지나친 기병',t=>[fx('nearer'),t]],
  ['적장 뒤의 기병들이',t=>[fx('nearer'),t]],

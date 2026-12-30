@@ -12,10 +12,11 @@ function startTableau(){
   if(T.stage<3&&f<.83){
    if(f){g.rotate(-.53*f*f);g.translate(-34*f,34*f*f);g.scale(1,1-.48*f*f);g.globalAlpha=1-cl((f-.63)/.2)}
    const lv=T.stage,frame=Math.min(2,lv);
-   if(!T.empty&&lv<3&&IM.sol.width){for(let i=0;i<3;i++){const x=(-83+i*75)*z;g.drawImage(IM.sol,x-13*z,-452*z,55*z,55*z)}}
    if(T.roof){g.drawImage(im,frame*543,185,543,539,-271.5*z,-455*z,543*z,539*z);g.save();g.translate(80*z,-455*z);g.rotate(-.23);g.drawImage(im,frame*543,0,543,185,-351.5*z,-160*z,543*z,185*z);g.restore()}
    else g.drawImage(im,frame*543,0,543,724,-271.5*z,-640*z,543*z,724*z);
    if(T===o.M&&IM.flag.width){g.drawImage(IM.flag,-16*z,-692*z,95*z,172*z)}
+   /* 난간과 지붕 사이로 보이는 궁수들 */
+   if(!T.empty&&lv<3&&IM.sol.width){g.save();g.beginPath();g.moveTo(-128*z,-470*z);g.lineTo(88*z,-486*z);g.lineTo(88*z,-426*z);g.lineTo(-128*z,-410*z);g.clip();for(let i=0;i<3;i++){const x=-88+i*68;g.drawImage(IM.sol,(x-37)*z,(-474-x*.07)*z,74*z,79*z)}g.restore()}
   }
   g.restore();
   if(T.stage===3||f>.63){g.save();g.globalAlpha=T.stage===3?1:cl((f-.63)/.28);g.drawImage(im,1629,0,543,724,T.x-271.5*z,T.y-640*z,543*z,724*z);if(T===o.M&&IM.flag.width){g.translate(T.x+30*z,T.y-24*z);g.rotate(-1.2);g.drawImage(IM.flag,-16*z,-153*z,95*z,172*z)}g.restore()}
@@ -33,26 +34,33 @@ function startTableau(){
  }
  raf=requestAnimationFrame(loop);o.off=()=>cancelAnimationFrame(raf);
 }
-function strikeRows(w,t,cues,focus,after){
- const o=tableau;if(!o||W!==o)return roll(w,[t]);const first=fit(w,t),now=performance.now();let ended=false,timer;
- mode='hit';$('tx').className='cinematic';$('ct').hidden=true;ht.innerHTML='';$('ch').innerHTML='';put(w,first[0]);if(focus)cam(...focus);
+/* pre: 돌이 날아가기 전에 읽는 앞 문장. 맞은 뒤의 글은 돌이 맞고 나서 나온다 */
+function strikeRows(w,t,cues,focus,after,key){
+ const o=tableau;if(!o||W!==o)return roll(w,[t]);if(focus)cam(...focus);const[a,b]=key?cut(t,key):['',t];
+ if(a&&b){const pg=fit(w,a);return talk(pg.map(x=>[w,x]),()=>strikeHit(w,pg[pg.length-1],b,cues,after))}strikeHit(w,'',t,cues,after);
+}
+function strikeHit(w,pre,t,cues,after){
+ const o=tableau;if(W!==o||mode==='gone')return;const first=fit(w,t),now=performance.now();let ended=false,timer;
+ mode='hit';$('tx').className='';$('ct').hidden=true;$('ch').innerHTML='';put(w,pre);
  const shots=cues.map(([i,k,delay])=>{const T=o.T[i];return{T,kind:k,t:now+delay,d:760,x:T.x+(k==='miss'?85:k==='tear'?-68:0),y:T.y-(k==='miss'||k==='tear'?0:k==='roof'?230:154)*T.s}});
  o.shoots=shots;
- function finish(skip){if(ended)return;ended=true;clearTimeout(timer);removeEventListener('keydown',keys,true);if(W!==o||mode==='gone')return;for(const s of shots){if(!s.done)o.impact(s,true);if(s.kind==='fall'){s.T.stage=3;s.T.fall=0}}if(skip)o.d=[];o.shoots=[];if(after)after();last=Date.now()+180;talk(first.map(x=>[w,x]),nx)}
+ function finish(skip){if(ended)return;ended=true;clearTimeout(timer);removeEventListener('keydown',keys,true);removeEventListener('pointerdown',tap,true);if(W!==o||mode==='gone')return;for(const s of shots){if(!s.done)o.impact(s,true);if(s.kind==='fall'){s.T.stage=3;s.T.fall=0}}if(skip)o.d=[];o.shoots=[];if(after)after();last=Date.now()+180;talk(first.map(x=>[w,x]),nx)}
  function keys(e){if(mode==='hit'&&!e.repeat&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();finish(true)}}
- addEventListener('keydown',keys,true);hint('',()=>finish(true));timer=setTimeout(()=>finish(false),Math.max(...shots.map(s=>s.t-now+s.d+(s.kind==='fall'?1150:350)))+200);
+ /* 화면을 누르면 건너뛴다. 넘기려고 연달아 누른 것은 0.5초 동안 세지 않는다 */
+ function tap(e){if(performance.now()-now<500||(e.target.closest&&e.target.closest('button')))return;finish(true)}
+ addEventListener('keydown',keys,true);addEventListener('pointerdown',tap,true);if(!strikeHit.said){strikeHit.said=1;hint('화면을 누르면 건너뜁니다')}else ht.innerHTML='';timer=setTimeout(()=>finish(false),Math.max(...shots.map(s=>s.t-now+s.d+(s.kind==='fall'?1150:350)))+200);
  if(calm)finish(true);
 }
 begin=function(){startTableau()};
 on=function(w,t){
  const o=tableau, M=o.M, wide=V.wide(),near=V.near();
- if(t.startsWith('장인이 마지막으로'))return strikeRows(w,t,[[2,'tear',0]],near);
+ if(t.startsWith('장인이 마지막으로'))return strikeRows(w,t,[[2,'tear',0]],near,null,'돌은 가죽 가장자리');
  if(t.startsWith('두 번째 큰 돌은'))return strikeRows(w,t,[[2,'rail',0]],near);
  if(t.startsWith('돌은 가죽째 난간을'))return strikeRows(w,t,[[2,'fall',0]],near,()=>{o.active=false});
  if(t.startsWith('큰 돌 하나가 가죽'))return strikeRows(w,t,[[2,'rail',0],[0,'rail',400],[1,'miss',800]],wide);
- if(t.startsWith('등 뒤에서 다시 구령이'))return strikeRows(w,t,[[2,'fall',0],[0,'miss',320]],wide,()=>{o.T[0].empty=true});
+ if(t.startsWith('등 뒤에서 다시 구령이'))return strikeRows(w,t,[[2,'fall',0],[0,'miss',320]],wide,()=>{o.T[0].empty=true},'가장 가까운');
  if(t.startsWith('세 번째 망루는')){o.T[1].empty=false;o.active=true;cam(...(port()?[1222,405,440]:[1190,403,740]))}
- if(t.startsWith('유엽의 전령이'))return strikeRows(w,t,[[1,'miss',0],[1,'rail',470],[1,'roof',950]],port()?[1222,405,440]:[1190,403,740],()=>{o.active=false});
+ if(t.startsWith('유엽의 전령이'))return strikeRows(w,t,[[1,'miss',0],[1,'rail',470],[1,'roof',950]],port()?[1222,405,440]:[1190,403,740],()=>{o.active=false},'처음 몇 발은');
  if(t.startsWith('적은 한꺼번에 활을')||t.startsWith('우리 앞의 사격이')){o.active=false;o.ar=[]}
  if(t.startsWith('적 보병들이 뒤를')||t.startsWith('왕삼이 방패를 치켜든')){cam(...wide);snd('cheer',.44)}
  if(t.startsWith('세 번째 돌을 준비하는'))cam(...V.men());
