@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>관도지로 첫 장면 시안</title>
+<style>
+@font-face{font-family:NS;src:url(@@NS);font-weight:600}@font-face{font-family:SM;src:url(@@SM)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;background:#050607;overflow:hidden}
+body{font:600 21px/1.8 NS,serif;color:#f1ede5;word-break:keep-all;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}[hidden]{display:none!important}
+#st{position:fixed;inset:0}
+/* 객차: 졸고 있는 사람이 화면 폭이 바뀌어도 잘리지 않게, 그림 비율 그대로 놓고 사람 쪽에 맞춘다 */
+#car{position:absolute;opacity:0;transition:opacity 1.6s,filter 1.4s;transform-origin:78% 45%}#car.on{opacity:1}@media(orientation:portrait){#car{-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}}#car.far{filter:blur(7px) brightness(.42)}
+#car .i,#car .w,#car .r{position:absolute;inset:0;background-size:100% 100%}
+#car .i{background-image:url(@@SUB);transition:filter 1.2s}
+#car .w{-webkit-mask:url(@@MASK) 0 0/100% 100%;mask:url(@@MASK) 0 0/100% 100%;opacity:0;transition:opacity 4.5s;overflow:hidden}
+#car .w b{position:absolute;top:-22%;height:92%;left:0;width:330%;background:url(@@FIRE) 0 0/auto 100% repeat-x;filter:blur(3px) saturate(1.1);animation:go 9s linear infinite}@keyframes go{to{transform:translateX(-50%)}}
+#car .r{background:radial-gradient(60% 55% at 62% 42%,#ff6a2a66,transparent 75%);mix-blend-mode:screen;opacity:0;transition:opacity 4.5s}
+#car.fire .w{opacity:.9}#car.fire .r{opacity:.9;animation:fl .23s steps(2) infinite alternate}@keyframes fl{to{opacity:.62}}
+#car.dim .i{filter:brightness(.22) contrast(1.1)}
+#car.ride{animation:ride 1.9s ease-in-out infinite}@keyframes ride{0%,100%{transform:none}48%{transform:translateY(1px)}52%{transform:translate(1px,-2px)}56%{transform:translateY(1px)}}
+#car.hit{animation:hit .3s linear 3}@keyframes hit{25%{transform:translate(-9px,6px)}75%{transform:translate(8px,-6px)}}
+#sh{position:absolute;inset:0;background:linear-gradient(0deg,#050607f2 0,#050607c4 20%,transparent 46%);pointer-events:none}
+#tx{position:absolute;left:50%;bottom:max(46px,6vh);transform:translateX(-50%);width:min(720px,100vw - 48px);min-height:3.6em;text-shadow:0 1px 4px #000}
+#tx p{animation:in .7s both;white-space:pre-line}@keyframes in{from{opacity:0;transform:translateY(5px)}}
+#nx{position:absolute;right:24px;bottom:22px;width:0;height:0;border:6px solid transparent;border-top:8px solid #d8d3c8;border-bottom:0;animation:nx 1.4s infinite}@keyframes nx{50%{transform:translateY(4px);opacity:.3}}
+#st:has(#bk.on) #sk{background:#0c0d0fcc;border-radius:4px}#st:has(#bk.on) #nx{border-top-color:#7a3a30}#sk{position:absolute;right:16px;top:14px;padding:10px 12px;font-size:15px;color:#d7d2c8;z-index:9;text-shadow:0 1px 3px #000}
+/* 휴대전화 */
+#ph{position:absolute;left:50%;top:44%;width:min(330px,82vw);height:min(560px,66vh);transform:translate(-50%,-50%);background:#101317;border-radius:30px;border:1px solid #353a40;box-shadow:0 0 0 6px #050607,0 24px 90px #000,0 0 120px #9fc0e022;overflow:hidden;font:400 15px/1.5 system-ui,-apple-system,"Noto Sans KR",sans-serif;color:#e9ecef;display:flex;flex-direction:column;transition:transform .7s,opacity .7s}
+#ph.off{transform:translate(-50%,20%);opacity:0;pointer-events:none}
+#ph .s{display:flex;justify-content:space-between;padding:12px 22px 6px;font-size:13px;color:#aab1b8}#ph .h{padding:6px 18px 11px;font-weight:600;font-size:16px;border-bottom:1px solid #23282e}
+#ph .m{flex:1;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;overflow:hidden}
+#ph .b{max-width:84%;padding:9px 13px;border-radius:16px;background:#262b31;align-self:flex-start;animation:in .35s both}#ph .b.f{font-size:14px;color:#c4cbd2}#ph .b.o{align-self:flex-end;background:#3a5f86}
+#ph .t{display:flex;gap:8px;padding:10px 12px 16px;border-top:1px solid #23282e;align-items:center}#ph .t div{flex:1;min-height:38px;padding:8px 14px;border-radius:19px;background:#1b1f24}#ph .t div:after{content:'';display:inline-block;width:1.5px;height:1.05em;background:#8fb6dd;vertical-align:-2px;margin-left:1px;animation:cr 1s steps(2) infinite}@keyframes cr{50%{opacity:0}}
+#ph .t button{padding:8px 14px;border-radius:19px;background:#3a5f86;opacity:.3;transition:opacity .3s}#ph .t button.on{opacity:1;animation:pu 1.3s infinite}@keyframes pu{50%{box-shadow:0 0 0 6px #3a5f8655}}
+#ph .p{position:absolute;left:10px;right:10px;top:38px;padding:12px 15px;border-radius:16px;background:#2d333af5;font-size:14px;animation:pd .5s both}@keyframes pd{from{transform:translateY(-90px)}}#ph .p b{display:block;font-weight:600}
+/* 책: 화면을 채우는 진짜 책 한 쪽 */
+#bk{position:absolute;inset:0;perspective:2200px;opacity:0;transition:opacity .8s;pointer-events:none}#bk.on{opacity:1;pointer-events:auto}
+.pg{position:absolute;left:50%;top:50%;width:min(660px,100vw);height:min(900px,100vh);margin:0;transform:translate(-50%,-50%);background:linear-gradient(90deg,#1a120a59 0,#1a120a1f 5%,transparent 13%,transparent 95%,#1a120a1c),#d9d3c6 url(@@PAPER) center/cover;color:#211c17;box-shadow:6px 0 0 -2px #b9b2a3,11px 0 0 -4px #a29b8d,0 0 90px #000}
+.pg.turn{transform-origin:0 50%;animation:tn .95s ease-in both}@keyframes tn{0%{transform:translate(-50%,-50%) rotateY(0)}100%{transform:translate(-50%,-50%) rotateY(-100deg)}}
+.pg .hd{position:absolute;left:13%;right:9%;top:max(22px,4.6%);display:flex;justify-content:space-between;font:400 14px/1.4 SM,NS;color:#5b5246;padding-right:96px}
+.pg .bd{position:absolute;left:13%;right:9%;top:max(62px,11%);font:400 clamp(17.5px,min(3vh,5vw),25px)/1.92 SM,NS;word-break:normal;text-align:justify}.pg .bd p{text-indent:1em}
+.pg .no{position:absolute;left:0;right:0;bottom:max(16px,3%);text-align:center;font:400 14px SM,NS;color:#5b5246}
+.pg .rb{position:absolute;top:0;left:9.5%;width:7px;height:0;background:linear-gradient(90deg,#6d1d1b,#97302b 50%,#6d1d1b);box-shadow:1px 1px 3px #0006;transition:height 1.1s cubic-bezier(.3,.8,.4,1)}.pg .rb.on{height:97%}
+#bk.zz .bd{animation:zz 5.2s both}@keyframes zz{0%{filter:none}30%{filter:blur(2.6px);opacity:.75}45%{filter:none;opacity:1}72%{filter:blur(4px);opacity:.6}84%{filter:blur(1.2px)}100%{filter:blur(9px);opacity:.15}}
+#bk.rd .bd{filter:brightness(.6);opacity:.55;transition:.8s}
+#bk.nar:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#050607f5 0,#050607d8 24%,transparent 48%)}
+.lid{position:absolute;left:-10%;right:-10%;height:0;background:#020303;z-index:7;filter:blur(9px)}.lid.a{top:-20px}.lid.b{bottom:-20px}.sl .lid{animation:ld 5.2s both}@keyframes ld{0%,8%{height:0}30%{height:36%}45%{height:4%}72%{height:46%}84%{height:22%}100%{height:62%}}
+#bl{position:absolute;inset:0;background:#020303;opacity:1;transition:opacity 1.2s;pointer-events:none;z-index:6}#bl.off{opacity:0}#bl.red{background:radial-gradient(circle at 50% 55%,#7d1f0d,#250603 70%);animation:hb .9s ease-in-out infinite alternate}@keyframes hb{to{filter:brightness(1.5)}}
+#ed{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:24px}#ed button{padding:12px 26px;border:1px solid #ffffff4d;font-size:18px}#ed small{font-size:16px;color:#c3beb4}#hot{font-size:38px;animation:in 1.4s both}
+@media(max-width:480px){body{font-size:18.5px}}@media(max-height:480px){body{font-size:16.5px;line-height:1.6}#ph{height:80vh;top:46%;left:27%}#tx{bottom:16px}.ph #tx{left:auto;right:28px;transform:none;width:44vw;bottom:36vh}.pg{width:min(760px,100vw)}.pg .hd{top:12px}.pg .bd{top:40px;font-size:14.5px;line-height:1.62}.pg .no{bottom:5px}}
+</style></head><body><div id="st">
+<div id="car"><div class="i"></div><div class="w"><b></b></div><div class="r"></div></div><div id="sh"></div>
+<div id="bk"></div>
+<div id="ph" class="off"><div class="s"><span>23:40</span><span>LTE</span></div><div class="h" id="ph_h"></div><div class="m" id="ph_m"></div><div class="t"><div id="ph_t"></div><button id="ph_b">보내기</button></div></div>
+<div id="tx"></div><i id="nx" hidden></i><i class="lid a"></i><i class="lid b"></i><div id="bl"></div><button id="sk" hidden>건너뛰기</button>
+<div id="ed"><small>1장 첫 장면 시안입니다. 소리를 켜고 봐 주세요.</small><button id="go">시작</button></div></div>
+<script>
+const SND=@@SND,$=i=>document.getElementById(i),st=$('st'),car=$('car'),bk=$('bk');let AC,B={},N={},run=0;
+const W=ms=>new Promise((r,j)=>{const k=run;setTimeout(()=>k===run?r():0,ms)});
+async function snd(){if(AC)return;AC=new(window.AudioContext||webkitAudioContext)();for(const k in SND){const b=atob(SND[k]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);try{B[k]=await AC.decodeAudioData(u.buffer)}catch(e){}}}
+function loop(k,v,t=1.2,rate=1){if(!AC||!B[k])return;let n=N[k];if(!n){if(!v)return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=B[k];s.loop=true;s.loopStart=.05;s.loopEnd=B[k].duration-.08;g.gain.value=0;s.connect(g).connect(AC.destination);s.start();n=N[k]={s,g}}const c=AC.currentTime;n.g.gain.cancelScheduledValues(c);n.g.gain.setValueAtTime(n.g.gain.value,c);n.g.gain.linearRampToValueAtTime(v,c+t)}
+function hit(k,v=.7){if(!AC||!B[k])return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=B[k];g.gain.value=v;s.connect(g).connect(AC.destination);s.start()}
+const mute=()=>{for(const k in N){try{N[k].s.stop()}catch(e){}}N={}};
+/* 객차 그림을 화면에 꽉 채우되 사람(가로 78%)이 화면 안에 들어오게 */
+let seat=0;function fit(){const w=innerWidth,h=innerHeight,r=1672/941;let H=Math.max(h,w/r),X=H*r;if(w<h){H=h*.8;X=H*r;if(X<w){X=w;H=X/r}}let l;if(seat){X=Math.max(X,w/.56);H=X/r;l=Math.min(0,Math.max(w-X*.57,w*.5-X*.33))}else l=Math.min(0,Math.max(w-X,w*.5-.755*X));Object.assign(car.style,{width:X+'px',height:H+'px',left:l+'px',top:(H>h?(h-H)*(seat?.3:.5):0)+'px'})}addEventListener('resize',fit);fit();
+let tapR=null;addEventListener('click',e=>{if(e.target.closest('button'))return;if(tapR){const r=tapR;tapR=null;$('nx').hidden=true;r()}});
+const tap=()=>new Promise(r=>{$('nx').hidden=false;tapR=r});
+const say=t=>{$('tx').innerHTML='';if(t){const p=document.createElement('p');p.textContent=t;$('tx').append(p)}};
+const line=async t=>{say(t);await W(450);await tap()};
+const bub=(t,c='')=>{const d=document.createElement('div');d.className='b '+c;d.textContent=t;$('ph_m').append(d);while($('ph_m').scrollHeight>$('ph_m').clientHeight+2&&$('ph_m').children.length>1)$('ph_m').firstChild.remove()};
+const type=async(t,d=95)=>{for(const c of t){$('ph_t').textContent+=c;await W(d)}},del=async(d=70)=>{while($('ph_t').textContent){$('ph_t').textContent=$('ph_t').textContent.slice(0,-1);await W(d)}};
+const send=()=>new Promise(r=>{const b=$('ph_b');b.classList.add('on');b.onclick=()=>{b.onclick=null;b.classList.remove('on');bub($('ph_t').textContent,'o');$('ph_t').textContent='';r()}});
+const P=[`<p>조조는 날랜 군사 오천을 뽑아 원소군의 깃발을 들렸다. 군사들은 저마다 장작과 마른풀을 졌다. 말은 주둥이를 묶고, 사람은 소리가 새지 않게 입에 나무를 물었다.</p><p>해가 지자 조조가 앞장서 오소로 향했다. 원소군 영채를 지날 때 파수병이 길을 막았다.</p><p>“어디 군마냐?”</p><p>“장기 장군의 명을 받고 오소로 군량을 지키러 가오.”</p><p>제 편 깃발을 본 파수병은 의심하지 않고 길을 내주었다.</p>`,
+`<p>밤이 깊어 오소에 닿자 조조가 불을 놓으라 명했다. 북소리와 함성이 한꺼번에 일었다. 그때 창고를 맡은 순우경은 술에 취해 장막에 누워 있었다.</p><p>“무슨 소란이냐!”</p><p>말이 끝나기도 전에 갈고리가 날아들어 순우경을 쓰러뜨렸다. 불길이 하늘에 닿았고, 원소의 군량은 그 밤에 다 타 버렸다.</p><p>군량을 잃은 원소의 군사는 싸워 보지도 못하고 무너졌다.</p>`];
+const pg=(i)=>{const d=document.createElement('div');d.className='pg';d.innerHTML=`<i class="rb"></i><div class="hd"><span>삼국지연의</span><span>제30회</span></div><div class="bd">${P[i]}</div><div class="no">${[214,215][i]}</div>`;return d};
+async function play(){const k=++run;seat=0;fit();$('ed').hidden=true;$('sk').hidden=false;mute();st.className='ph';car.className='ride on far';bk.className='';bk.innerHTML='';$('bl').className='off';$('ph_m').innerHTML='';$('ph_t').textContent='';loop('train',.5,2);
+ // 1. 팀장
+ $('ph_h').textContent='팀장님';$('ph').className='';await W(700);for(const f of['수정본_최종.dwg','수정본_최종2.dwg','진짜최종.dwg']){bub(f,'f');await W(420)}await W(500);bub('전체적으로 조금만 더 다듬어주세요.');await W(1100);await type('어디를요?');await W(900);await del();await W(500);await type('네. 알겠습니다.');await send();await W(500);await line('일곱 해 동안 제일 많이 한 말이다.');
+ // 2. 지은, 어머니
+ say('');$('ph_m').innerHTML='';$('ph_h').textContent='지은';await W(400);bub('우리 부모님 뵙는 거 다음 달이야. 까먹은 거 아니지?');await W(1100);await type('안 까먹었어. 양복도 맡겼어.',70);await send();await W(900);bub('조심히 들어가. 또 졸다가 종점 가지 말고');await W(1300);const n=document.createElement('div');n.className='p';n.innerHTML='<b>어머니</b>부재중 전화 2통';$('ph').append(n);await W(700);await line('이 시간이면 주무시겠지. 전화는 내일 드리자.');n.remove();
+ // 3. 객차
+ $('ph').className='off';st.className='';seat=1;fit();car.className='ride on';say('');await W(1100);await line('막차 이 칸에는 나밖에 없다. 가방에서 책을 꺼낸다.');await line('전위도 여포도 앞 권에서 죽었다.\n이제 관도다.');
+ // 4. 책
+ say('');car.className='ride on far';const b=pg(1),a=pg(0);bk.append(b,a);bk.classList.add('on');hit('page1',.6);await W(1200);await tap();hit('page2',.7);a.classList.add('turn');await W(950);a.remove();await W(500);await tap();
+ bk.classList.add('nar','rd');await line('이걸 왜 못 막았지. 창고에 사람만 제대로 세웠어도 됐잖아.');await line('나 같으면 막았다.');
+ // 5. 졸음
+ say('');bk.classList.remove('nar','rd');await W(500);b.querySelector('.rb').classList.add('on');hit('rub',.25);await W(1300);bk.classList.add('zz');st.classList.add('sl');loop('train',.32,4);await W(5200);$('bl').className='';await W(1300);
+ // 6. 창밖
+ bk.className='';bk.innerHTML='';st.className='';seat=0;fit();car.className='ride on';$('bl').className='off';loop('train',.55,1);await W(1500);car.classList.add('fire');loop('hoof',.0001,.1);await W(1600);say('터널인데, 창밖이 벌겋다.');loop('hoof',.55,5);loop('fire',.45,5);loop('train',.12,5);await W(4300);say('');car.className='on fire dim hit';hit('slam',.8);await W(900);$('bl').style.transition='opacity .15s';$('bl').className='';loop('train',0,.2);loop('hoof',.8,.4);await W(1900);$('bl').style.transition='';
+ // 7. 1장으로
+ $('bl').className='red';loop('hoof',.3,2);$('ed').innerHTML='<div id="hot">뜨겁다.</div>';$('ed').hidden=false;$('sk').hidden=true;await W(3200);loop('fire',.15,3);loop('hoof',0,3);const s=document.createElement('small'),r=document.createElement('button');s.textContent='여기서 1장 첫 줄로 이어집니다.';r.textContent='다시 보기';r.onclick=play;$('ed').append(s,r)}
+$('go').onclick=async()=>{$('go').textContent='여는 중';await snd();AC&&AC.resume();play()};
+$('sk').onclick=()=>{run++;tapR=null;$('nx').hidden=true;say('');$('ph').className='off';bk.className='';st.className='';$('bl').className='red';loop('train',0,.3);loop('fire',.4,.5);$('ed').innerHTML='<div id="hot">뜨겁다.</div>';const r=document.createElement('button');r.textContent='다시 보기';r.onclick=play;$('ed').append(r);$('ed').hidden=false;$('sk').hidden=true};
+</script></body></html>
