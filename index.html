@@ -19326,6 +19326,10 @@ html body.ui110.v138:not(.pc75) .sv82.has-th::before{display:none}
   html body.ui110.v138:not(.pc75) #roster110 .slip{height:min(44vh,420px)!important}
   html body.ui110.v138:not(.pc75) #roster110 .slip:not(.dead):has(.jd123) .st{display:none}  /* 짧은 대쪽에서는 신뢰를 구슬로만 보인다 */
 }
+/* 장 제목: PC의 오른쪽 글 기둥 자리를 비우느라 왼쪽으로 밀리던 것을 폰에서는 가운데로 */
+html body.ui110.v138:not(.pc75) #title110{padding-left:0!important;padding-right:0!important}
+html body.ui110.v138:not(.pc75) #title110::before{background:radial-gradient(ellipse 45% 45% at 50% 50%,rgba(0,0,0,.6),rgba(0,0,0,0))}
+html body.ui110.v138:not(.pc75) #title110 .sub{white-space:nowrap;letter-spacing:.3em}
 /* 낮은 가로 화면: 명부는 대쪽 왼쪽, 조공의 시선 오른쪽 */
 @media (max-height:500px){
   html body.ui110.v138.land139:not(.pc75) #roster110 h2,html body.ui110.v138.land139:not(.pc75) #roster110 .me131{display:none}
