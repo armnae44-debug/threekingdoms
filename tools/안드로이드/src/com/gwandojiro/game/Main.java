@@ -80,8 +80,8 @@ public class Main extends Activity {
         | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
   }
 
-  @Override protected void onPause() { web.onPause(); super.onPause(); }     // 다른 앱으로 가면 음악도 멈춘다
-  @Override protected void onResume() { super.onResume(); web.onResume(); }
+  @Override protected void onPause() { web.evaluateJavascript("window.hush141&&hush141(true)", null); web.onPause(); super.onPause(); }     // 다른 앱으로 가면 음악도 멈춘다
+  @Override protected void onResume() { super.onResume(); web.onResume(); web.evaluateJavascript("window.hush141&&hush141(document.hidden)", null); }
   @Override public void onBackPressed() { moveTaskToBack(true); }            // 뒤로 가기에 읽던 자리가 날아가지 않게
   @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
 }

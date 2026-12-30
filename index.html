@@ -19034,6 +19034,7 @@ dev75Go=function(r,c){
   #map132 svg.path polyline{fill:none;stroke:#3a2414;stroke-width:.55;stroke-dasharray:1.4 1;stroke-linecap:round;opacity:.85}
   #map132 .hint{font-size:12px;letter-spacing:.2em;color:#8b816e}
   #map132 .hint,#map132 .x{transition:opacity .5s} #map132.hold .hint,#map132.hold .x{opacity:0}
+  body.open141 #center .ct.card{visibility:hidden}
   #map132 .x{position:absolute;top:14px;right:18px;font-size:14px;color:#bdb196;cursor:pointer;letter-spacing:.2em}
   `;
   const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
@@ -19072,13 +19073,32 @@ dev75Go=function(r,c){
   let lastCh=null;
   if(typeof MSG!=='undefined'&&MSG.scene){
     const sc132=MSG.scene;
+    /* 장이 열리는 순서: 장 제목(붓글씨) → 지도 → 본문. 한 번에 하나씩, 앞의 것이 걷힌 뒤에 다음 것이 뜬다.
+       장 첫 장면은 장 제목이 있으니 장면 제목("1. 백 명")을 따로 띄우지 않는다.
+       1장은 "살이 타는 냄새였다"에서 바로 "뜨겁다"로 잇고, 여기가 복양인 걸 안 다음(첫날 밤)에 장 제목을 띄운다. 지도는 관도까지 여섯 해라고 헤아리는 책갈피 장면에서 */
+    const CH1TITLE='3. 첫날 밤', CH1MAP='7. 책갈피';
+    const firstOf=ch=>{ const e=(typeof MS_DATA!=='undefined'&&MS_DATA[ch]||[]).find(e=>e.t==='scene'&&e.title); return e&&e.title; };
+    const early1=()=>{ try{ const s=MS.state(); return !!s&&s.ch===1&&s.i<=MS_DATA[1].findIndex(e=>e.t==='scene'&&e.title===CH1TITLE); }catch(e){ return false; } };
+    const tt141=window.title110; if(typeof tt141==='function') window.title110=function(n,now){ if(n===1&&!now&&early1()) return; return tt141.call(this,n); };
+    let woke=false; const pw141=pro_wake; pro_wake=function(){ woke=true; return pw141.apply(this,arguments); };
+    const sc141=scene; let quick=false;
+    scene=function(bg,line,cb){ if(!quick) return sc141.apply(this,arguments); quick=false; const ep=a73Epoch; setBg(bg); dom.black.classList.add('hide'); setTimeout(()=>{ if(ep===a73Epoch&&cb) cb(); },700); };
+    const wait=ms=>new Promise(r=>setTimeout(r,ms));
+    const titleGone=async()=>{ const el=document.getElementById('title110'); if(!el||!document.body.classList.contains('t110')) return; while(document.body.classList.contains('t110')) await wait(80); await wait(600); };
     MSG.scene=function(bg,title,cb){
+      const ch0=newCh(), t0=String(title||'').split('<br>')[0].trim(), first=t0===firstOf(ch0), own=first||ch0!==lastCh||(ch0===1&&t0===CH1TITLE);
+      document.body.classList.toggle('open141',own);
+      quick=woke&&ch0===1&&first; woke=false;
+      if(ch0===1&&t0===CH1TITLE) window.title110(1,true);
       return sc132.call(this,bg,title,function(){
         const ch=newCh(), t=String(title||'').split('<br>')[0].trim(); const q=[];
-        if(ch!==lastCh){ lastCh=ch; if(!seen['r'+ch]) q.push(()=>new Promise(r=>{ mark('r'+ch); showMap132('route',null,r); })); }
-        const sm=SCENEMAP[ch+':'+t]; if(sm&&!seen['s'+ch+':'+t]) q.push(()=>new Promise(r=>{ mark('s'+ch+':'+t); showMap132(sm[0],sm[1],r); }));
-        const args=arguments, self=this;
-        (async()=>{ for(const f of q) await f(); cb.apply(self,args); })();
+        const sm=SCENEMAP[ch+':'+t], smNew=sm&&!seen['s'+ch+':'+t];
+        /* 여정 지도는 자리를 옮긴 장에서만. 그 장면의 지도가 따로 있으면 그것만 띄운다 */
+        const route=ch===1?t===CH1MAP:ch!==lastCh&&NOWR[ch]!==NOWR[ch-1]&&!smNew; lastCh=ch;
+        if(route&&!seen['r'+ch]) q.push(()=>new Promise(r=>{ mark('r'+ch); showMap132('route',null,r); }));
+        if(smNew) q.push(()=>new Promise(r=>{ mark('s'+ch+':'+t); showMap132(sm[0],sm[1],r); }));
+        const args=arguments, self=this, ep=a73Epoch;
+        (async()=>{ await titleGone(); for(const f of q){ if(ep!==a73Epoch) return; await f(); } document.body.classList.remove('open141'); if(ep!==a73Epoch) return; cb.apply(self,args); })();
       });
     };
   }
@@ -19296,6 +19316,23 @@ dev75Go=function(r,c){
   const sk=document.createElement('button'); sk.type='button'; sk.id='skip138'; sk.textContent='건너뛰기'; document.body.appendChild(sk);
   sk.onclick=e=>{ e.stopPropagation(); if(proGen101<0||!document.querySelector('#center .pro101')) return;
     proGen101++; pi=PRO.length; contCB=null; dom.cont.classList.remove('show'); dom.center.innerHTML=''; proNext(); };
+})();
+</script>
+<script>
+/* v141 · 앱이나 창이 뒤로 가면(휴대폰 홈 화면, 다른 앱, 화면 끔) 노래를 모두 멈추고, 돌아오면 멈춘 자리부터 잇는다 */
+(function(){
+  const on=new Set(); let away=document.hidden;
+  const P=HTMLMediaElement.prototype, play=P.play, pause=P.pause, held=new Set();
+  P.play=function(){ if(away){ held.add(this); return Promise.resolve(); } on.add(this); return play.apply(this,arguments); };
+  P.pause=function(){ held.delete(this); on.delete(this); return pause.apply(this,arguments); };
+  const hush=v=>{ if(v===away) return; away=v;
+    if(v) on.forEach(a=>{ if(!a.paused&&!a.ended){ if(a.loop) held.add(a); pause.call(a); } on.delete(a); });
+    else { const h=[...held]; held.clear(); h.forEach(a=>{ on.add(a); play.call(a).catch(()=>{}); }); } };
+  window.hush141=hush;
+  document.addEventListener('visibilitychange',()=>hush(document.hidden));
+  window.addEventListener('pagehide',()=>hush(true)); window.addEventListener('pageshow',()=>hush(document.hidden));
+  /* 이미 틀어 둔 곡도 잡아 둔다 */
+  try{ if(bgmEl85) on.add(bgmEl85); Object.values(BGMCACHE86).forEach(a=>on.add(a)); }catch(e){}
 })();
 </script>
 <!-- v141 · 작은 폰: 폭 320 까지 메뉴·선택지가 잘리거나 겹치지 않게 -->
