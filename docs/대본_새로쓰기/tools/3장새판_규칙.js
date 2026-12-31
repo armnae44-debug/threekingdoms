@@ -48,7 +48,7 @@ V[3]['미행']=R=>R.has('thief','follow')||R.has('thief','shout')?'성공':undef
 V[3]['tail']=R=>R.V('미행',3)==='성공'?'go':undefined;
 V[3]['ca']=R=>R.L('말을 얻음',3)?'horse':(R.has('dusk','ang')?'warn':undefined);
 V[3]['경고']=R=>R.has('dusk','ang')?'성공':undefined;
-V[3]['dw']=R=>(R.has('dusk','jeon')||R.has('first','dianwei')||R.has('thief','shout')||R.has('thief','call'))?'tell':undefined;
+V[3]['dw']=R=>(R.has('dusk','jeon')||R.has('first','dianwei')||R.has('thief','shout'))?'tell':undefined;
 S[3]['빠진사람']=R=>R.V('빠진 사람',3)||'석두';
 S[3]['다친사람']=R=>R.V('다친 사람',3)||'왕삼';
 
