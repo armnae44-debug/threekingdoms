@@ -1,6 +1,7 @@
 /* ---------- 3장 (새 원고, 주사위 없음) ---------- */
 const prep3=R=>{ const p=R.v('prep'); return Array.isArray(p)?p.filter(x=>x!=='stop'):(p&&p!=='stop'?[p]:[]); };
 V[3]['둘째 준비']=R=>prep3(R)[1];
+V[3]['셋째 준비']=R=>prep3(R)[2];
 L[3]['말을 얻음']=R=>prep3(R).includes('caoang');
 L[3]['몰래 남김']=R=>R.L('말을 얻음',3)&&!R.c('2장 use=hold',3)&&!R.c('2장 담판=성공',3);
 L[3]['말을 몰래 끌어냄']=R=>R.L('몰래 남김',3);
